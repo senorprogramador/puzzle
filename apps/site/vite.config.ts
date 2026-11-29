@@ -95,6 +95,8 @@ export default defineConfig({
   },
   build: {
     cssMinify: "esbuild",
+    // Fumadocs' lazy MDX source chunks are text-heavy but gzip to roughly 52 kB.
+    chunkSizeWarningLimit: 600,
 
     rolldownOptions: {
       output: {

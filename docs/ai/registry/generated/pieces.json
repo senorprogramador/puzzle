@@ -3906,6 +3906,38 @@
       "aliases": []
     },
     {
+      "name": "PiecesLibrary",
+      "package": "@puzzle-ui/pieces",
+      "entryPoints": [
+        "./library"
+      ],
+      "category": "library",
+      "subcategory": "library",
+      "description": "Browse, search, and select canonical Puzzle Pieces from a responsive visual library with isolated previews.",
+      "documentation": "apps/site/content/docs/pieces/components/library.mdx",
+      "source": "packages/pieces/src/components/library/pieces-library.tsx",
+      "useCases": [
+        "data-display"
+      ],
+      "pageTypes": [
+        "dashboard",
+        "workspace",
+        "generic"
+      ],
+      "capabilities": [
+        "responsive",
+        "interactive",
+        "keyboard-navigation",
+        "media",
+        "composable"
+      ],
+      "composition": {
+        "kind": "utility",
+        "family": "library"
+      },
+      "aliases": []
+    },
+    {
       "name": "AnnouncementSection",
       "package": "@puzzle-ui/pieces",
       "entryPoints": [

@@ -6,13 +6,15 @@ Provides composable, accessible React page sections for marketing, product, comm
 
 ## 2. Public API
 
-Family indexes are re-exported from [`src/index.ts`](./src/index.ts) and imported by named exports from `@puzzle-ui/pieces`. The package exposes only its root; do not rely on family subpath imports. Check the live family index and docs before assuming an export or variant exists.
+Family indexes are re-exported from [`src/index.ts`](./src/index.ts) and imported by named exports from `@puzzle-ui/pieces`. The package also exposes the optional-Zod `@puzzle-ui/pieces/zod` schema API and the `@puzzle-ui/pieces/library` visual picker; do not rely on family subpath imports. The package root remains independent of Zod. Check the live family index and docs before assuming an export or variant exists.
 
 ## 3. Architecture
 
 Families live under `src/components/`, with family-specific indexes, types, implementations, and CSS. Discover components through the [Pieces docs catalog](../../apps/site/content/docs/pieces/index.mdx), category pages, then the family index and `*.types.ts`. Search family types for supported layouts, content contracts, and variants; there is no universal variant or item type.
 
 Compose several families where the page needs them, with visual and layout variety. Reuse UI primitives and section layouts; avoid repeating the same section pattern. Keep copy/media ownership with the consumer and accept consumer-provided React actions and links rather than assuming app routes.
+
+The visual picker is implemented under `src/components/library/` and its exhaustive, static preview registry under `src/library/`. Each canonical Zod Piece must have exactly one preview definition that renders its real exported component; aliases are not separate entries.
 
 ## 4. Dependencies
 
@@ -31,6 +33,8 @@ caller-authorized. Reuse public UI media, navigation, table, and overlay
 components rather than implementing duplicates.
 Webhook management receives sanitized caller-owned projections and callbacks;
 secret values and references must remain server-side.
+
+The `@puzzle-ui/pieces/library` subpath uses the optional Zod peer dependency to discover canonical Pieces and templates. Keep that dependency isolated to the library subpath so importing `@puzzle-ui/pieces` alone does not require Zod.
 
 ## 6. Testing
 

@@ -26,7 +26,7 @@
     --font-sans: var(--puzzle-font-family-body);
 }
 
-.puzzle-site-header {
+.puzzle-site-docs-header {
     position: sticky;
     top: 0;
     z-index: var(--puzzle-z-index-navigation);

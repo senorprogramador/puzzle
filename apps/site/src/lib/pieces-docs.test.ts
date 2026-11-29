@@ -393,6 +393,9 @@ describe("Pieces documentation coverage", () => {
     );
 
     expect(entries).toHaveLength(componentDocs.length);
+    expect(entries.map((entry) => entry.href)).not.toContain(
+      "/docs/pieces/components/library",
+    );
     expect(new Set(entries.map((entry) => entry.href)).size).toBe(
       componentDocs.length,
     );

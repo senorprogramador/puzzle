@@ -323,7 +323,7 @@ function Page() {
       className="puzzle-site-docs-layout"
       sidebarPlacement={{ mobile: "below", tablet: "beside", desktop: "beside" }}
     >
-      <PageLayout.Header className="puzzle-site-header">
+      <PageLayout.Header className="puzzle-site-docs-header">
         <Header />
       </PageLayout.Header>
 

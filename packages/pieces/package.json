@@ -37,6 +37,16 @@
         "default": "./dist/index.cjs"
       }
     },
+    "./library": {
+      "import": {
+        "types": "./dist/library/index.d.ts",
+        "default": "./dist/library/index.js"
+      },
+      "require": {
+        "types": "./dist/library/index.d.cts",
+        "default": "./dist/library/index.cjs"
+      }
+    },
     "./zod": {
       "import": {
         "types": "./dist/zod/index.d.ts",

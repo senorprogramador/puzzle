@@ -19,9 +19,10 @@ npm install @puzzle-ui/pieces @puzzle-ui/ui @puzzle-ui/theme @puzzle-ui/cms
 
 React and React DOM `^19.0.0` are peer dependencies. Pieces depends on Puzzle
 Core, CMS (for the CMS authoring family), Hooks, Icons, Theme, and UI. Zod 4 is
-an optional peer dependency used only by the `@puzzle-ui/pieces/zod` subpath;
-install it if you use the schema API. Component-only consumers do not need
-Zod. No router, database, authentication, payment, booking, or map-service
+an optional peer dependency used by the `@puzzle-ui/pieces/zod` and
+`@puzzle-ui/pieces/library` subpaths; install it if you use either API.
+Component-only consumers importing from `@puzzle-ui/pieces` do not need Zod.
+No router, database, authentication, payment, booking, or map-service
 dependency is required.
 
 ## Usage
@@ -130,6 +131,9 @@ Their documented contracts are intended to remain backward-compatible within
 a major version; breaking changes require a major release. Stable describes API
 compatibility, not production readiness or suitability for a particular
 application.
+
+`PiecesLibrary` is a separate Beta picker utility, not a canonical Piece
+definition; its public API may evolve while usage is validated.
 
 The accommodation sections are presentation-only: compose them with the
 existing `AccommodationHero`, `GallerySection`, `TestimonialsSection`, and
@@ -250,6 +254,51 @@ runtime `value` and `onChange` contracts; callbacks never enter serialized
 schemas. `SerializableContentSchema`, `SerializableActionSchema`, the media
 schemas, and `SerializableStyleSchema` are shared building blocks for schema
 authors.
+
+## Visual Pieces library
+
+`@puzzle-ui/pieces/library` provides a compact, responsive picker with
+representative previews of every canonical Piece. It discovers canonical
+Pieces and templates from the existing Zod registry; it does not edit or save
+page configurations. Set `sectionsOnly` to show only complete hero and section
+compositions; the default `false` includes all canonical Pieces. Install Zod 4
+when using this optional subpath:
+
+```sh
+bun add @puzzle-ui/pieces zod
+```
+
+```tsx
+import { useState } from "react";
+import {
+  PiecesLibrary,
+  type PieceLibrarySelection,
+} from "@puzzle-ui/pieces/library";
+
+function InsertPiecePicker() {
+  const [selection, setSelection] =
+    useState<PieceLibrarySelection | null>(null);
+
+  return (
+    <>
+      <PiecesLibrary initialTemplate="saas" onChange={setSelection} />
+      {selection && (
+        <p>
+          Selected {selection.type} for the {selection.template} template.
+        </p>
+      )}
+    </>
+  );
+}
+```
+
+`initialTemplate` chooses the starting filter; users can switch templates or
+show all Pieces. Search matches each readable name and canonical identifier.
+Selecting a card calls `onChange` with its canonical `type`, the active
+template (or the Piece's first supported template when showing all), and its
+Zod `definition`. Preview props are static demonstration content, not saved
+configuration defaults. Interactive controls inside previews are isolated,
+and the library does not perform backend, routing, upload, or editor actions.
 
 ## Development
 

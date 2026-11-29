@@ -5,6 +5,7 @@
       "directory": "packages/pieces",
       "entryPoints": {
         ".": "src/index.ts",
+        "./library": "src/library/index.ts",
         "./zod": "src/zod/index.ts"
       },
       "aliases": {
@@ -64,6 +65,7 @@
         "HouseRulesSection": "apps/site/content/docs/pieces/components/house-rules.mdx",
         "OpeningHoursSection": "apps/site/content/docs/pieces/components/opening-hours.mdx",
         "PaymentMethodSelector": "apps/site/content/docs/pieces/components/payment-method-selector.mdx",
+        "PiecesLibrary": "apps/site/content/docs/pieces/components/library.mdx",
         "AssetDetailsPanel": "apps/site/content/docs/pieces/components/asset-details-panel.mdx",
         "AssetPickerDialog": "apps/site/content/docs/pieces/components/asset-picker-dialog.mdx",
         "AuditLogViewer": "apps/site/content/docs/pieces/components/audit-log-viewer.mdx",
@@ -196,6 +198,18 @@
             "composable"
           ],
           "composition": "primitive"
+        },
+        "library": {
+          "useCases": ["data-display"],
+          "pageTypes": ["dashboard", "workspace", "generic"],
+          "capabilities": [
+            "responsive",
+            "interactive",
+            "keyboard-navigation",
+            "media",
+            "composable"
+          ],
+          "composition": "utility"
         }
       }
     },
