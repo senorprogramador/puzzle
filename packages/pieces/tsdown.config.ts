@@ -1,7 +1,7 @@
 import { defineConfig } from "tsdown";
 
 export default defineConfig({
-  entry: ["src/index.ts"],
+  entry: ["src/index.ts", "src/zod/index.ts"],
   unbundle: true,
   format: ["esm", "cjs"],
   fixedExtension: false,
@@ -18,6 +18,7 @@ export default defineConfig({
       "@puzzle-ui/icons",
       "@puzzle-ui/hooks",
       "@puzzle-ui/ui",
+      "zod",
     ],
   },
   suppressWarnings: [/MODULE_LEVEL_DIRECTIVE/],

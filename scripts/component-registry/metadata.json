@@ -4,7 +4,8 @@
     "@puzzle-ui/pieces": {
       "directory": "packages/pieces",
       "entryPoints": {
-        ".": "src/index.ts"
+        ".": "src/index.ts",
+        "./zod": "src/zod/index.ts"
       },
       "aliases": {
         "AccommodationHero": "FullScreenHero",
@@ -19,7 +20,27 @@
         "StatGroup": "DashboardStatGroup",
         "StoreHero": "SplitHero"
       },
-      "nonComponentExports": [],
+      "nonComponentExports": [
+        "PageSchema",
+        "PieceSchema",
+        "SerializableActionSchema",
+        "SerializableContentSchema",
+        "SerializableImageSchema",
+        "SerializableMediaSchema",
+        "SerializableStyleSchema",
+        "SerializableTextContentSchema",
+        "SerializableVideoSchema",
+        "TemplateSchema",
+        "definePiece",
+        "getPieceDefinition",
+        "getPieceTemplates",
+        "getPieceTypes",
+        "getPiecesByTemplate",
+        "isPieceType",
+        "pieceRegistry",
+        "validatePage",
+        "validatePiece"
+      ],
       "documentationOverrides": {
         "AccommodationDetailsSection": "apps/site/content/docs/pieces/components/accommodation-details.mdx",
         "AccommodationOverviewSection": "apps/site/content/docs/pieces/components/accommodation-overview.mdx",

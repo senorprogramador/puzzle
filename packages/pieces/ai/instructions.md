@@ -139,3 +139,33 @@ The CMS authoring family uses public, serializable `@puzzle-ui/cms` types.
 Keep that package's service implementations and storage adapters out of client
 code; Pieces renders field types and supplied values without calling CMS
 services.
+
+## Serializable schema API
+
+The optional `@puzzle-ui/pieces/zod` subpath exports the Zod 4 schema system for
+page-editor and content configuration use. Install Zod 4 when using this
+subpath; component-only consumers do not need it. `PieceDefinition` metadata
+declares a unique `type`, a non-empty list of supported `template` identifiers,
+and an explicit strict `props` schema. The registry includes canonical Pieces,
+not duplicate compatibility aliases; use `PieceSchema` for the typed
+discriminator union and `PageSchema` for page-level validation.
+
+Schema props are a separate serializable contract, not a mirror of every React
+prop. Represent content with the structured serializable content nodes,
+actions with data descriptors, and media with references. Do not put
+`ReactNode`, React elements/components, callbacks, refs, DOM values, files,
+server-only data, or arbitrary records in stored configuration. Keep each
+component's nested objects strict, assign only templates matching its actual
+purpose, and reserve `general` for genuinely reusable components.
+
+Use `getPieceDefinition`, `getPieceTypes`, `getPiecesByTemplate`, and
+`getPieceTemplates` to discover definitions. `validatePiece` and `validatePage`
+return safe-parse results. `PieceEditorProps<TValue>` and
+`PieceEditorPropsFor<TType>` are runtime-only controlled-editor contracts;
+never add their callbacks to a Zod schema or serialized page.
+
+When adding a canonical component, add its definition and schema to its
+family-owned `src/zod/components/` module, include it in that family's
+definitions record and schema tuple, and update the central registry,
+completeness tests, and serializable examples. Keep aliases out of the
+discriminated union unless they represent a genuinely distinct configuration.

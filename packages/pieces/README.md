@@ -18,8 +18,11 @@ npm install @puzzle-ui/pieces @puzzle-ui/ui @puzzle-ui/theme @puzzle-ui/cms
 ```
 
 React and React DOM `^19.0.0` are peer dependencies. Pieces depends on Puzzle
-Core, CMS (for the CMS authoring family), Hooks, Icons, Theme, and UI; no router, database, authentication,
-payment, booking, or map-service dependency is required.
+Core, CMS (for the CMS authoring family), Hooks, Icons, Theme, and UI. Zod 4 is
+an optional peer dependency used only by the `@puzzle-ui/pieces/zod` subpath;
+install it if you use the schema API. Component-only consumers do not need
+Zod. No router, database, authentication, payment, booking, or map-service
+dependency is required.
 
 ## Usage
 
@@ -196,6 +199,57 @@ Components use semantic HTML and native links, forms, time elements, and
 controls where appropriate. Supply meaningful image alternatives and labels
 for caller-provided controls, keep heading levels appropriate to the page, and
 manage application-owned state and validation in your app.
+
+## Serializable page schemas
+
+The `@puzzle-ui/pieces/zod` subpath exports a Zod 4 schema layer for describing
+serializable Piece configurations. Install Zod 4 when using this subpath. Its
+`PieceDefinition` metadata contains a stable
+`type`, supported `template` identifiers, and a strict `props` schema.
+`PieceSchema` is the discriminated union of canonical component configurations;
+`PageSchema` validates a page and checks that each section supports its page
+template.
+
+Serialized props are deliberately distinct from React component props. Text,
+actions, images, and supported styles use explicit data contracts. React
+elements, callbacks, refs, DOM objects, files, and arbitrary object shapes are
+not persisted. A host editor maps the data descriptions to consumer-owned
+components and behavior.
+
+```ts
+import {
+  PageSchema,
+  getPiecesByTemplate,
+  type PageConfig,
+} from "@puzzle-ui/pieces/zod";
+
+const page: PageConfig = {
+  title: "Product",
+  template: "saas",
+  sections: [
+    {
+      type: "split-hero",
+      template: ["saas"],
+      props: {
+        title: "A clearer way to plan",
+        description: "Bring the next step into focus.",
+      },
+    },
+  ],
+};
+
+const validatedPage = PageSchema.parse(page);
+const restoredPage = PageSchema.parse(JSON.parse(JSON.stringify(validatedPage)));
+const saasPieces = getPiecesByTemplate("saas");
+```
+
+Use `getPieceDefinition`, `getPieceTypes`, and `getPieceTemplates` to inspect
+the registry. `validatePiece` and `validatePage` return Zod safe-parse results.
+`PieceEditorProps<TValue>` and `PieceEditorPropsFor<TType>` describe optional
+runtime `value` and `onChange` contracts; callbacks never enter serialized
+schemas. `SerializableContentSchema`, `SerializableActionSchema`, the media
+schemas, and `SerializableStyleSchema` are shared building blocks for schema
+authors.
 
 ## Development
 

@@ -114,3 +114,48 @@ All 131 canonical public component APIs and their published aliases are
 describes API maturity, not production readiness. Check each component
 reference for its supported props and variants, and review the
 [API maturity guide](/docs/tutorials#api-maturity).
+
+## Serializable page schemas
+
+The optional `@puzzle-ui/pieces/zod` subpath exports a Zod 4 schema layer for
+editor and content-configuration workflows. Install Zod 4 only if you use this
+subpath. `PieceSchema` is a discriminated union of canonical Piece
+configurations, while `PageSchema` validates page metadata, sections, and
+template compatibility. The schema registry describes data; it does not
+render a page or make React elements serializable.
+
+Serialized values use explicit content, action, media, and style contracts.
+Callbacks, refs, React elements, DOM objects, files, and arbitrary object
+shapes remain runtime-only and are not persisted.
+
+```ts
+import {
+  PageSchema,
+  getPiecesByTemplate,
+  type PageConfig,
+} from "@puzzle-ui/pieces/zod";
+
+const page: PageConfig = {
+  title: "Product",
+  template: "saas",
+  sections: [
+    {
+      type: "split-hero",
+      template: ["saas"],
+      props: {
+        title: "A clearer way to plan",
+        description: "Bring the next step into focus.",
+      },
+    },
+  ],
+};
+
+const validated = PageSchema.parse(page);
+const restored = PageSchema.parse(JSON.parse(JSON.stringify(validated)));
+const availableSections = getPiecesByTemplate("saas");
+```
+
+Use `getPieceDefinition`, `getPieceTypes`, and `getPieceTemplates` to inspect
+the registry. `validatePiece` and `validatePage` return safe-parse results.
+`PieceEditorProps<TValue>` and `PieceEditorPropsFor<TType>` keep runtime
+`value`/`onChange` contracts separate from persisted configurations.

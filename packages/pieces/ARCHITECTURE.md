@@ -514,3 +514,49 @@ Consumers own links, application data, forms, persistence, media alternatives,
 and domain behavior. Marquees do not auto-animate; numeric stat animation
 respects `prefers-reduced-motion`. Empty optional collections omit their
 collection markup.
+
+## Serializable Zod schema system
+
+The schema layer is exported from the optional `@puzzle-ui/pieces/zod` subpath
+and does not change the main React component entry or introduce a page
+renderer. Zod 4 is an optional peer dependency and remains external in the
+package build so consumers need it only when importing the schema subpath.
+
+Each canonical component definition exposes a kebab-case `type`, a non-empty
+array of supported template identifiers, and a strict Zod props schema. A
+component's stored configuration is `{ type, template, props }`; its `template`
+is a non-empty subset of the definition's supported templates. The central
+`pieceRegistry` contains definitions only, and `PieceSchema` is the static
+discriminated union of their configuration schemas. Compatibility aliases do
+not create duplicate definitions; behaviorally meaningful presets remain
+separate configurations with their own identifiers.
+
+`PageSchema` stores page metadata, a single template identifier, and validated
+Piece configurations. It also checks that each section's selected template
+includes the page template. `getPieceDefinition`, `getPieceTypes`,
+`getPiecesByTemplate`, `getPieceTemplates`, and `isPieceType` provide
+non-mutating registry discovery; `validatePiece` and `validatePage` expose
+safe-parse results. `PieceEditorProps<TValue>` and
+`PieceEditorPropsFor<TType>` keep controlled editor callbacks outside the
+serializable configuration.
+
+React props are not copied blindly. Each family schema explicitly retains
+serializable values, maps supported content slots to structured content
+nodes, and models actions, media, and a controlled style subset as data.
+Callbacks, refs, React values, DOM objects, files, class instances, cycles,
+unknown keys, and non-JSON values are rejected or excluded. Nested data
+objects use strict schemas; application behavior and rendering remain the
+consumer's responsibility.
+
+The template catalog is centralized in `src/zod/templates.ts`: restaurant,
+accommodation, saas, product, store, agency, business, portfolio, blog,
+content, dashboard, app, campaign, event, print-shop, and general. Family
+assignments follow component purpose; `general` is used only for reusable
+compositions. Shared contracts live under `src/zod/shared/`; each family owns
+its schemas under `src/zod/components/`, and the central registry composes
+them without importing React component implementations.
+
+The schema tests verify family coverage, unique discriminators, valid template
+metadata, JSON round trips, type narrowing, and rejection of runtime-only or
+unsupported values. Update the family inventory, tests, and package docs
+together whenever a canonical component or its serializable contract changes.
