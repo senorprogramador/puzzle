@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.22.0 - 2026-11-29
+
+- No changes; version bumped in lockstep.
+
 ## 0.21.0 - 2026-11-25
 
 - No changes; version bumped in lockstep.

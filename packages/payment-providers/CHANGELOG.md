@@ -4,6 +4,10 @@ All notable changes to `@puzzle-ui/payment-providers` are documented in this
 file. Puzzle packages are released in lockstep; versions without package
 changes are noted as such.
 
+## 0.22.0 - 2026-11-29
+
+- No changes; version bumped in lockstep.
+
 ## 0.21.0 - 2026-11-25
 
 - No changes; version bumped in lockstep.

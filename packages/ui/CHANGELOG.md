@@ -3,6 +3,12 @@
 All notable changes to `@puzzle-ui/ui` are documented in this file.
 Puzzle packages are released in lockstep; versions without package changes are noted as such.
 
+## 0.22.0 - 2026-11-29
+
+- Changed `ZodSchemaForm` field groups to default to two columns on desktop and one on mobile and tablet; a group's `columns` setting now overrides the containing object's `columns` setting.
+- Improved `ZodSchemaForm` array item layout, with the remove and row actions aligned beside each item's fields.
+- Changed `ZodSchemaForm` to import Zod from `zod/v4`, so it works with Zod 4 schemas, including from the Zod 3 package's `zod/v4` entry.
+
 ## 0.21.0 - 2026-11-25
 
 - Added the controlled `ZodSchemaForm` at the optional `@puzzle-ui/ui/zod` entry point for Zod 4 schemas, with automatic field rendering and validation. Zod is an optional peer dependency and importing the package root does not load it.
