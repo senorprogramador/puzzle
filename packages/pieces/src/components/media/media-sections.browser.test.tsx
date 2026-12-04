@@ -126,6 +126,40 @@ it("clips grid preview images to their media frame", async () => {
   }
 });
 
+it("renders video library thumbnails as muted, inline video previews", async () => {
+  await page.viewport(375, 800);
+  const asset: MediaLibraryAsset = {
+    ...assets[0]!,
+    id: "hero-video",
+    originalName: "hero.mp4",
+    displayName: "Hero video",
+    kind: "video",
+    mimeType: "video/mp4",
+    previewUrl: "/hero-poster.jpg",
+    videoUrl: "/hero.mp4",
+  };
+  const { container } = render(<MediaLibrary assets={[asset]} />);
+  const frame = container.querySelector<HTMLElement>(
+    ".puzzle-media-library__asset-card .puzzle-media-frame__viewport",
+  );
+  const video = frame?.querySelector<HTMLVideoElement>(
+    ".puzzle-media-library__video",
+  );
+
+  expect(video).not.toBeNull();
+  expect(video).toHaveAttribute("src", "/hero.mp4");
+  expect(video).toHaveAttribute("poster", "/hero-poster.jpg");
+  expect(video).toHaveProperty("muted", true);
+  expect(video).toHaveProperty("autoplay", true);
+  expect(video).toHaveAttribute("playsinline");
+  expect(frame?.querySelector("img")).toBeNull();
+
+  const frameBounds = frame!.getBoundingClientRect();
+  const videoBounds = video!.getBoundingClientRect();
+  expect(videoBounds.width).toBeCloseTo(frameBounds.width);
+  expect(videoBounds.height).toBeCloseTo(frameBounds.height);
+});
+
 it("uses the Drawer on narrow viewports and closes on Escape", async () => {
   await page.viewport(375, 800);
   const user = userEvent.setup();

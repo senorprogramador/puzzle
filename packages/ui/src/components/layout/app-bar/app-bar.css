@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-app-bar {
     top: 0;
     position: var(--puzzle-app-bar-sticky, sticky);
@@ -214,4 +217,6 @@
     .puzzle-app-bar__navigation {
         transition: none;
     }
+}
+
 }

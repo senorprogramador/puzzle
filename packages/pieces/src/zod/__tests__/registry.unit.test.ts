@@ -233,4 +233,57 @@ describe("Piece schema registry", () => {
       }).success,
     ).toBe(false);
   });
+
+  it("allows local guide sections on campaign pages", () => {
+    const page = {
+      title: "Campaign with a local guide",
+      template: "campaign",
+      sections: [
+        {
+          type: "local-guide-section",
+          template: ["campaign"],
+          props: { places: [] },
+        },
+      ],
+    };
+
+    expect(PageSchema.parse(page)).toEqual(page);
+  });
+
+  it("allows content sections on campaign pages", () => {
+    const page = {
+      title: "Campaign with a content section",
+      template: "campaign",
+      sections: [
+        {
+          type: "content-section",
+          template: ["campaign"],
+          props: { columns: ["Campaign introduction"] },
+        },
+      ],
+    };
+
+    expect(PageSchema.parse(page)).toEqual(page);
+  });
+
+  it("allows sections from different templates on the same page", () => {
+    const page = {
+      title: "Campaign with a product grid",
+      template: "campaign",
+      sections: [
+        {
+          type: "content-section",
+          template: ["campaign"],
+          props: { columns: ["Campaign introduction"] },
+        },
+        {
+          type: "product-grid-section",
+          template: ["product"],
+          props: { items: [] },
+        },
+      ],
+    };
+
+    expect(PageSchema.parse(page)).toEqual(page);
+  });
 });

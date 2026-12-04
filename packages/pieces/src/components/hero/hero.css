@@ -2,6 +2,9 @@
     --puzzle-hero-background: var(--puzzle-color-background);
     --puzzle-hero-foreground: var(--puzzle-color-text);
     --puzzle-hero-muted: var(--puzzle-color-text-muted);
+    --puzzle-hero-overlay-subtle: color-mix(in srgb, var(--puzzle-overlay-backdrop) 60%, transparent);
+    --puzzle-hero-overlay-strong: color-mix(in srgb, var(--puzzle-overlay-backdrop), black 40%);
+    --puzzle-hero-overlay-medium: color-mix(in srgb, var(--puzzle-hero-overlay-subtle), var(--puzzle-hero-overlay-strong));
 
     --puzzle-hero-padding-inline: var(--puzzle-space-5);
     --puzzle-hero-padding-block: var(--puzzle-space-12);
@@ -63,6 +66,7 @@
 .puzzle-hero__background-video,
 .puzzle-hero__background-media {
     position: absolute;
+    z-index: 0;
     inset: 0;
 
     width: 100%;
@@ -99,18 +103,22 @@
 }
 
 .puzzle-hero[data-overlay="subtle"] .puzzle-hero__overlay {
-    background: var(--puzzle-color-overlay-subtle);
+    background: var(--puzzle-hero-overlay-subtle);
+}
+
+.puzzle-hero[data-overlay="medium"] .puzzle-hero__overlay {
+    background: var(--puzzle-hero-overlay-medium);
 }
 
 .puzzle-hero[data-overlay="strong"] .puzzle-hero__overlay {
-    background: var(--puzzle-color-overlay-strong);
+    background: var(--puzzle-hero-overlay-strong);
 }
 
 .puzzle-hero[data-overlay="gradient"] .puzzle-hero__overlay {
     background: linear-gradient(
         90deg,
-        var(--puzzle-color-overlay-strong) 0%,
-        var(--puzzle-color-overlay-subtle) 65%,
+        var(--puzzle-hero-overlay-strong) 0%,
+        var(--puzzle-overlay-backdrop) 65%,
         transparent 100%
     );
 }
@@ -350,8 +358,10 @@
         min-height: auto;
     }
 
-    .puzzle-hero[data-layout="split"][data-has-media="true"]:not([data-media-position="background"]) .puzzle-hero__media,
-    .puzzle-hero[data-layout="asymmetric"][data-has-media="true"]:not([data-media-position="background"]) .puzzle-hero__media {
+    .puzzle-hero[data-layout="split"][data-has-media="true"]:not([data-media-position="background"])
+        .puzzle-hero__media,
+    .puzzle-hero[data-layout="asymmetric"][data-has-media="true"]:not([data-media-position="background"])
+        .puzzle-hero__media {
         aspect-ratio: 4 / 3;
     }
 }
@@ -392,8 +402,8 @@
     .puzzle-hero[data-overlay="gradient"] .puzzle-hero__overlay {
         background: linear-gradient(
             180deg,
-            var(--puzzle-color-overlay-strong) 0%,
-            var(--puzzle-color-overlay-subtle) 65%,
+            var(--puzzle-hero-overlay-strong) 0%,
+            var(--puzzle-overlay-backdrop) 65%,
             transparent 100%
         );
     }

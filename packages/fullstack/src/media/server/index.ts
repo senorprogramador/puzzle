@@ -1227,6 +1227,7 @@ export const createMediaServer = (options: MediaServerOptions): MediaServer => {
       "image/webp",
       "image/avif",
       "video/mp4",
+      "video/webm",
       "audio/mpeg",
       "application/pdf",
     ]).map((value) => value.toLowerCase()),

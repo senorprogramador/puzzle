@@ -10,6 +10,7 @@ export type PieceLibrarySelection = Readonly<{
 
 export type PiecesLibraryProps = Readonly<{
   initialTemplate?: Template;
+  requiredTemplate?: Template;
   sectionsOnly?: boolean;
   onChange?: (selection: PieceLibrarySelection) => void;
   className?: string;

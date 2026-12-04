@@ -19,6 +19,11 @@ Prefer semantic HTML, keyboard-accessible native behavior, visible focus,
 existing Theme tokens, and the documented controlled/uncontrolled API. Keep
 server/client imports separate and do not access browser APIs at module load.
 
+UI styles are in the `components` cascade layer. Tailwind utilities passed via
+`className` override them when the standard `theme, base, components, utilities`
+layer order is established first. Inline styles set by component props still
+take precedence; `className` applies to the component's documented element.
+
 Use `AppBar` for a responsive application header with branding and navigation.
 Its `navigationItems` support `prefixIcon` and `suffixIcon` React nodes; a
 string value is interpreted as an icon name from `@puzzle-ui/icons`. These
@@ -31,6 +36,12 @@ export image files, upload assets, persist values, or depend on a media package.
 Use the same image coordinate space when composing both controls.
 `ImageBox` accepts `unoptimized` to forward that option to configured
 framework image components; native image elements ignore it.
+`ImageBox` defaults to `eager="none"`; use `"first"` for an eagerly loaded main
+image and `"all"` only when all rendered tiles are needed immediately. Eager
+images default to synchronous decoding and high fetch priority, but each
+`ImageBoxImage` can override `decoding` and `fetchPriority`; prefer async
+decoding or lower priorities for supporting images when they should not compete
+with critical page work.
 
 Use `ImageUpload` when an image input needs local resize, optional named
 variants, preview metadata, and crop/hotspot composition. It builds on

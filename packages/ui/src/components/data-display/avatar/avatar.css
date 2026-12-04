@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-avatar {
     display: inline-flex;
     align-items: center;
@@ -31,4 +34,6 @@
     text-rendering: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+}
+
 }

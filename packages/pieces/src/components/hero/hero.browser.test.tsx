@@ -10,11 +10,18 @@ import {
   AgencyHero,
   CenteredHero,
   SplitHero,
+  VideoHero,
 } from "./index";
 
 afterEach(() => {
   cleanup();
 });
+
+const getColorAlpha = (color: string) => {
+  const match = color.match(/(?:\/\s*|,\s*)([\d.]+)\s*\)$/);
+  if (!match) throw new Error(`Could not read computed color alpha: ${color}`);
+  return Number(match[1]);
+};
 
 describe("Hero browser behavior", () => {
   it("renders the hero heading and description", async () => {
@@ -169,6 +176,72 @@ describe("Hero browser behavior", () => {
     expect(video).toHaveProperty("muted", true);
     expect(video).toHaveAttribute("loop");
     expect(video).toHaveAttribute("playsinline");
+  });
+
+  it("renders the default gradient overlay above a background video", async () => {
+    render(
+      <VideoHero
+        testId="video-overlay-hero"
+        backgroundVideo={{ src: "/hero.mp4", type: "video/mp4" }}
+      />,
+    );
+
+    const hero = screen.getByTestId("video-overlay-hero");
+    hero.style.setProperty("--puzzle-overlay-backdrop", "rgb(0 0 0 / 0.35)");
+
+    const video = hero.querySelector("video")!;
+    const overlay = hero.querySelector(".puzzle-hero__overlay")!;
+    const background = hero.querySelector("[data-hero-background]")!;
+
+    expect(getComputedStyle(video).zIndex).toBe("0");
+    expect(getComputedStyle(overlay).zIndex).toBe("1");
+    expect(getComputedStyle(overlay).backgroundImage).not.toBe("none");
+
+    for (const width of [390, 768, 1280]) {
+      await page.viewport(width, 800);
+
+      const backgroundRect = background.getBoundingClientRect();
+      const overlayRect = overlay.getBoundingClientRect();
+
+      expect(overlayRect.width).toBe(backgroundRect.width);
+      expect(overlayRect.height).toBe(backgroundRect.height);
+    }
+  });
+
+  it("renders medium overlay at the exact midpoint between subtle and strong", () => {
+    render(
+      <>
+        <Hero
+          testId="subtle-overlay"
+          backgroundImage="/hero.jpg"
+          overlay="subtle"
+        />
+        <Hero
+          testId="medium-overlay"
+          backgroundImage="/hero.jpg"
+          overlay="medium"
+        />
+        <Hero
+          testId="strong-overlay"
+          backgroundImage="/hero.jpg"
+          overlay="strong"
+        />
+      </>,
+    );
+
+    const getOverlayAlpha = (testId: string) => {
+      const hero = screen.getByTestId(testId);
+      hero.style.setProperty("--puzzle-overlay-backdrop", "rgb(0 0 0 / 0.35)");
+      const overlay = hero.querySelector(".puzzle-hero__overlay")!;
+
+      return getColorAlpha(getComputedStyle(overlay).backgroundColor);
+    };
+
+    const subtleAlpha = getOverlayAlpha("subtle-overlay");
+    const mediumAlpha = getOverlayAlpha("medium-overlay");
+    const strongAlpha = getOverlayAlpha("strong-overlay");
+
+    expect(mediumAlpha).toBeCloseTo((subtleAlpha + strongAlpha) / 2, 5);
   });
 
   it("supports custom accessible labels", () => {

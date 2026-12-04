@@ -59,6 +59,21 @@ const App = () => (
 );
 ```
 
+## Customize with Tailwind CSS
+
+UI styles are in the `components` cascade layer, so Tailwind utilities on
+`className` override them without `!important` or arbitrary selectors:
+
+```tsx
+<Button className="rounded-none bg-red-500 hover:bg-blue-500">Save</Button>
+```
+
+Use Tailwind's standard layer order (`theme, base, components, utilities`).
+If you import individual Tailwind layers or define a custom layer order,
+declare that order before any of those layers are created. Unlayered
+application CSS also overrides UI styles. Utilities apply to the element
+receiving `className`; styles set inline by component props take precedence.
+
 ## Live component preview
 
 This example combines a card, typography, layout, and actions. Open **Code** in

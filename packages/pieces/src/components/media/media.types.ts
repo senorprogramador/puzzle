@@ -80,6 +80,8 @@ export type MediaLibraryAsset = {
   readonly status: MediaLibraryAssetStatus;
   /** Caller-provided ephemeral authorized image/poster URL; never derived here. */
   readonly previewUrl?: string | null;
+  /** Caller-provided ephemeral authorized video URL for media-library previews. */
+  readonly videoUrl?: string | null;
   readonly width?: number;
   readonly height?: number;
   readonly duration?: number;

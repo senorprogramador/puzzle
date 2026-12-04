@@ -79,6 +79,7 @@ export default defineConfig({
   },
   resolve: {
     tsconfigPaths: true,
+    dedupe: ["react", "react-dom"],
     // MDX importers must share source modules and contexts with TSX importers.
     alias: ["ui", "pieces", "icons"].map((name) => ({
       find: `@puzzle-ui/${name}`,
@@ -86,12 +87,9 @@ export default defineConfig({
         new URL(`../../packages/${name}/src`, import.meta.url),
       ),
     })),
-    noExternal: [
-      "fumadocs-core",
-      "fumadocs-ui",
-      "fumadocs-openapi",
-      "@fumadocs/base-ui",
-    ],
+  },
+  ssr: {
+    noExternal: ["@iconify/react"],
   },
   build: {
     cssMinify: "esbuild",

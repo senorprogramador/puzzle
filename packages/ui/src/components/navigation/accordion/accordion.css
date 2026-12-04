@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-accordion {
     --puzzle-accordion-border-color: var(--puzzle-color-border, #e5e0d6);
     --puzzle-accordion-trigger-padding-block: var(--puzzle-space-4, 1rem);
@@ -126,4 +129,6 @@
     .puzzle-accordion__content {
         transition: none;
     }
+}
+
 }

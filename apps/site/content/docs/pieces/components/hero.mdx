@@ -347,19 +347,20 @@ Hero consumes semantic Puzzle Theme tokens for its background, foreground, typog
 
 Overlays improve text readability when using background media.
 
-| Value    | Description          |
-| -------- | -------------------- |
-| none     | No overlay           |
-| subtle   | Subtle overlay       |
-| strong   | Strong overlay       |
-| gradient | Directional gradient |
+| Value    | Description                               |
+| -------- | ----------------------------------------- |
+| none     | No overlay                                |
+| subtle   | Subtle overlay                            |
+| medium   | Overlay exactly between subtle and strong |
+| strong   | Strong overlay                            |
+| gradient | Directional gradient                      |
 
 <Preview
   fit="device"
   code={`\
 <Hero
   backgroundImage="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=90&w=1920&h=1200&fit=crop&auto=format"
-  overlay="gradient"
+  overlay="medium"
   theme="dark"
   title="Discover new places."
 />
@@ -367,7 +368,7 @@ Overlays improve text readability when using background media.
 >
   <Hero
     backgroundImage="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=90&w=1920&h=1200&fit=crop&auto=format"
-    overlay="gradient"
+    overlay="medium"
     theme="dark"
     title="Discover new places."
   />
@@ -1078,7 +1079,7 @@ type HeroTheme = "light" | "dark" | "contrast" | "brand";
 ### HeroOverlay
 
 ```ts
-type HeroOverlay = "none" | "subtle" | "strong" | "gradient";
+type HeroOverlay = "none" | "subtle" | "medium" | "strong" | "gradient";
 ```
 
 ### HeroContentWidth

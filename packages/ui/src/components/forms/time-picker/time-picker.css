@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-time-picker {
     --puzzle-time-picker-height: 2.5rem;
     --puzzle-time-picker-padding: var(--puzzle-space-3, 0.75rem);
@@ -174,4 +177,6 @@
     .puzzle-time-picker__input {
         transition: none;
     }
+}
+
 }

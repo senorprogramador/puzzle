@@ -28,11 +28,19 @@ const getCardTypes = (container: HTMLElement) =>
     .filter((type): type is string => type !== undefined)
     .sort();
 
+const isFullSectionPieceType = (type: string) =>
+  type === "hero" ||
+  type.endsWith("-hero") ||
+  type.endsWith("-section");
+
 const supportsTemplate = (type: string, template: Template) =>
   getPieceTemplates(type as string)?.includes(template) ?? false;
 
 const getTypesForTemplate = (template: Template) =>
   getPieceTypes().filter((type) => supportsTemplate(type, template));
+
+const getFullSectionTypesForTemplate = (template: Template) =>
+  getTypesForTemplate(template).filter(isFullSectionPieceType);
 
 const getTypesForSearch = (query: string) => {
   const normalizedQuery = normalize(query);
@@ -90,12 +98,7 @@ describe("PiecesLibrary", () => {
     const { container } = render(<PiecesLibrary sectionsOnly />);
     const visibleTypes = getCardTypes(container);
     const fullSectionTypes = getPieceTypes()
-      .filter(
-        (type) =>
-          type === "hero" ||
-          type.endsWith("-hero") ||
-          type.endsWith("-section"),
-      )
+      .filter(isFullSectionPieceType)
       .sort();
 
     expect(visibleTypes).toEqual(fullSectionTypes);
@@ -105,6 +108,57 @@ describe("PiecesLibrary", () => {
     expect(visibleTypes).not.toContain("project-status-badge");
     expect(visibleTypes).not.toContain("dashboard-shell");
     expect(visibleTypes).not.toContain("site-header");
+  });
+
+  it("only offers sections compatible with the required page template", async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <PiecesLibrary
+        initialTemplate="campaign"
+        requiredTemplate="campaign"
+        sectionsOnly
+      />,
+    );
+
+    expect(getCardTypes(container)).toEqual(
+      getFullSectionTypesForTemplate("campaign").sort(),
+    );
+    expect(getCardTypes(container)).toContain("content-section");
+
+    await user.click(screen.getByRole("button", { name: "Content" }));
+
+    expect(getCardTypes(container)).toEqual(
+      getFullSectionTypesForTemplate("campaign")
+        .filter((type) => supportsTemplate(type, "content"))
+        .sort(),
+    );
+    expect(getCardTypes(container)).toContain("content-section");
+  });
+
+  it("selects compatible content sections using the required page template", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(
+      <PiecesLibrary
+        initialTemplate="campaign"
+        requiredTemplate="campaign"
+        sectionsOnly
+        onChange={onChange}
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Content" }));
+    await user.click(
+      screen.getByRole("button", {
+        name: "Select Content section (content-section)",
+      }),
+    );
+
+    expect(onChange).toHaveBeenCalledWith({
+      type: "content-section",
+      template: "campaign",
+      definition: getPieceDefinition("content-section"),
+    });
   });
 
   it("applies its initial template and switches back to All", async () => {

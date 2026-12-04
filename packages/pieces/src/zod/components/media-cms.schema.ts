@@ -87,6 +87,7 @@ const mediaLibraryAssetSchema = z.strictObject({
   size: z.number(),
   status: mediaAssetStatusSchema,
   previewUrl: z.string().nullable().optional(),
+  videoUrl: z.string().nullable().optional(),
   width: z.number().optional(),
   height: z.number().optional(),
   duration: z.number().optional(),

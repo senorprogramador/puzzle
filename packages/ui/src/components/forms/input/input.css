@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 /* Base input */
 
 .puzzle-input {
@@ -193,4 +196,6 @@
     .puzzle-input--textarea {
         transition: none;
     }
+}
+
 }

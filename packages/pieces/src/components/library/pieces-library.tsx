@@ -84,6 +84,7 @@ const getInitialTemplate = (initialTemplate: Template | undefined) => {
 
 const PiecesLibrary = ({
   initialTemplate,
+  requiredTemplate,
   sectionsOnly = false,
   onChange,
   className,
@@ -106,14 +107,22 @@ const PiecesLibrary = ({
         !sectionsOnly || isFullSectionPiece(piece.type);
       const matchesTemplate =
         activeTemplate === "all" || piece.templates.includes(activeTemplate);
+      const matchesRequiredTemplate =
+        requiredTemplate === undefined ||
+        piece.templates.includes(requiredTemplate);
       const matchesSearch =
         normalizedSearch.length === 0 ||
         normalizeSearchText(piece.preview.name).includes(normalizedSearch) ||
         normalizeSearchText(piece.type).includes(normalizedSearch);
 
-      return matchesSections && matchesTemplate && matchesSearch;
+      return (
+        matchesSections &&
+        matchesTemplate &&
+        matchesRequiredTemplate &&
+        matchesSearch
+      );
     });
-  }, [activeTemplate, normalizedSearch, sectionsOnly]);
+  }, [activeTemplate, normalizedSearch, requiredTemplate, sectionsOnly]);
 
   const handleTemplateChange = (value: string | undefined) => {
     if (value === "all") {
@@ -130,7 +139,8 @@ const PiecesLibrary = ({
 
   const selectPiece = (piece: LibraryPiece) => {
     const template =
-      activeTemplate === "all" ? piece.templates[0] : activeTemplate;
+      requiredTemplate ??
+      (activeTemplate === "all" ? piece.templates[0] : activeTemplate);
 
     if (template === undefined || template === null) {
       return;

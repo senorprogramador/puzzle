@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-breadcrumbs {
     min-width: 0;
     color: var(--puzzle-color-text-muted, #666666);
@@ -79,4 +82,6 @@
     .puzzle-breadcrumbs__link {
         transition: none;
     }
+}
+
 }

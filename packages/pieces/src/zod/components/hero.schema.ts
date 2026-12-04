@@ -32,7 +32,7 @@ const HeroPropsSchema = z.strictObject({
   alignment: z.enum(["start", "center", "end"]).optional(),
   height: z.enum(["auto", "large", "viewport"]).optional(),
   theme: z.enum(["light", "dark", "contrast", "brand"]).optional(),
-  overlay: z.enum(["none", "subtle", "strong", "gradient"]).optional(),
+  overlay: z.enum(["none", "subtle", "medium", "strong", "gradient"]).optional(),
   contentWidth: z.enum(["narrow", "normal", "wide", "full"]).optional(),
   reverseOnMobile: z.boolean().optional(),
   eyebrow: textSlot,

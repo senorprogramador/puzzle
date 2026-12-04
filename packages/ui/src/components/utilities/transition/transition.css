@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-transition-fade-from {
   opacity: 0;
 }
@@ -165,4 +168,6 @@
   .puzzle-transition-accordion-exit {
     transition: none;
   }
+}
+
 }

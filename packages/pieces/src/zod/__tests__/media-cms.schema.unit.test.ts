@@ -146,6 +146,28 @@ describe("media and CMS Piece schemas", () => {
     ).toThrow();
   });
 
+  it("accepts caller-authorized video URLs in media-library projections", () => {
+    const videoAsset = {
+      ...minimalAsset,
+      id: "video-1",
+      originalName: "hero.mp4",
+      displayName: "Hero video",
+      kind: "video",
+      mimeType: "video/mp4",
+      videoUrl: "https://media.example.test/temporary-read-target",
+    };
+
+    expect(
+      mediaCmsPieceDefinitions["media-library"].schema.parse({
+        type: "media-library",
+        template: ["dashboard"],
+        props: { assets: [videoAsset] },
+      }),
+    ).toMatchObject({
+      props: { assets: [videoAsset] },
+    });
+  });
+
   it("rejects runtime callbacks and unsupported CMS nested values", () => {
     expect(() =>
       mediaCmsPieceDefinitions["content-editor"].schema.parse({

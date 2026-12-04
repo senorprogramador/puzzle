@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-sidebar {
     position: sticky;
     top: var(--puzzle-sticky-offset, 0px);
@@ -26,4 +29,6 @@
     color: var(--puzzle-color-text);
     background: var(--puzzle-color-surface);
     padding: var(--puzzle-space-4, 1rem);
+}
+
 }

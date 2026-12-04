@@ -26,7 +26,7 @@ import { ImageBox, type ImageBoxImage } from "@puzzle-ui/ui";
 
 ## Basic usage
 
-Provide an image source and meaningful alternative text for each photo. The main image is loaded eagerly; supporting images are lazy-loaded.
+Provide an image source and meaningful alternative text for each photo. By default, every rendered image uses native lazy loading; use the `eager` prop when one or more images should bypass that behavior.
 
 ```tsx
 const photos: ImageBoxImage[] = [
@@ -49,6 +49,53 @@ const photos: ImageBoxImage[] = [
 ```
 
 The sample collection below is used for the live layout previews.
+
+## Image loading and browser hints
+
+`eager` controls the native `loading` attribute for the images ImageBox renders. Its default is `"none"`: all rendered images use `loading="lazy"`. Choose `"first"` to load only the main image eagerly, or `"all"` to eagerly load every image rendered in the collage. ImageBox renders at most five images, so images beyond that limit are not loaded by this component.
+
+<Preview
+  padding={0}
+  code={`\
+<ImageBox images={photos.slice(0, 5)} eager="none" />
+`}
+>
+  <ImageBoxGalleryExample count={5} eager="none" />
+</Preview>
+
+<Preview
+  padding={0}
+  code={`\
+<ImageBox images={photos.slice(0, 5)} eager="first" />
+`}
+>
+  <ImageBoxGalleryExample count={5} eager="first" />
+</Preview>
+
+<Preview
+  padding={0}
+  code={`\
+<ImageBox images={photos.slice(0, 5)} eager="all" />
+`}
+>
+  <ImageBoxGalleryExample count={5} eager="all" />
+</Preview>
+
+`"lazy"` is a browser hint, not a promise that a request waits until an image is visible; browsers choose when to fetch lazy images. `"eager"` asks the browser not to defer the request. ImageBox explicitly preloads the main image when `eager` is `"first"` or `"all"`. React 19 can also emit server-rendered preload hints for images marked eager, so `"all"` may preload all five rendered images, including supporting tiles.
+
+The browser hints follow the loading mode: eager images default to `decoding="sync"` and `fetchPriority="high"`; lazy images default to `decoding="async"` and `fetchPriority="auto"`. Synchronous decoding can delay other rendering work, and multiple high-priority requests can compete with more important page resources. Both values can be overridden on each `ImageBoxImage`:
+
+```tsx
+const tunedPhotos: ImageBoxImage[] = photos.map((photo, index) => ({
+  ...photo,
+  decoding: "async",
+  fetchPriority: index === 0 ? "high" : "low",
+}));
+
+<ImageBox images={tunedPhotos} eager="all" />;
+```
+
+An image-level `decoding` or `fetchPriority` value takes precedence over the mode-derived default. This is useful when all tiles should start loading but only one is important to the initial render. On mobile, `"all"` also marks the supporting images eager even though the collage visually hides those tiles; prefer `"first"` or `"none"` unless every tile is needed immediately.
 
 ## Automatic layouts
 
@@ -341,12 +388,15 @@ When `onImageClick` is provided, each visible photo is a native button. The call
 | `src`    | `string` | Yes      | Image URL. An empty value renders the image fallback.                                   |
 | `alt`    | `string` | Yes      | Alternative text describing the image; use an empty string only for decorative imagery. |
 | `title`  | `string` | No       | Optional native image title.                                                            |
+| `decoding` | `"sync" \| "async" \| "auto"` | No | Overrides the decoding hint derived from `eager`: eager images default to `"sync"` and lazy images to `"async"`. |
+| `fetchPriority` | `"high" \| "low" \| "auto"` | No | Overrides the fetch-priority hint derived from `eager`: eager images default to `"high"` and lazy images to `"auto"`. |
 
 ### `ImageBoxProps`
 
 | Property       | Type                                            | Default              | Required | Description                                                                                                      |
 | -------------- | ----------------------------------------------- | -------------------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
 | `images`       | `ImageBoxImage[]`                               | —                    | Yes      | Images to arrange. Empty arrays render nothing; only five images are rendered at most.                           |
+| `eager`        | `"none" \| "first" \| "all"`                    | `"none"`              | No       | Choose which rendered images bypass lazy loading. `"first"` eagerly loads the main image; `"all"` eagerly loads all rendered images. |
 | `aspectRatio`  | `number`                                        | `2`                  | No       | Positive width-to-height ratio of the collage.                                                                   |
 | `gap`          | `number \| string`                              | Puzzle spacing token | No       | Shared horizontal and vertical gap. Numbers are interpreted as CSS pixels; strings may be CSS lengths or tokens. |
 | `radius`       | `number \| string`                              | Large radius token   | No       | Outer corner radius. Numbers are interpreted as CSS pixels.                                                      |

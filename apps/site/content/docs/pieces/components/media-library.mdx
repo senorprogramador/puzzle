@@ -34,7 +34,7 @@ import { MediaLibrary } from "@puzzle-ui/pieces";
 | `onSaveAsset` / `showDetailsPanel` | Metadata callback / `boolean` | No | — / `false` |
 | `selectionActions` | `ReactNode` | No | — |
 
-`MediaLibraryAsset` is a client-safe projection containing public display metadata and optional previews. It excludes storage-object keys, tenant/audit internals, and processing errors. Set preview URLs explicitly from the caller; they are ephemeral authorized image or poster URLs, not asset references.
+`MediaLibraryAsset` is a client-safe projection containing public display metadata and optional previews. It excludes storage-object keys, tenant/audit internals, and processing errors. Set preview URLs explicitly from the caller: `previewUrl` is an ephemeral authorized image or poster URL, and `videoUrl` is an ephemeral authorized video URL. These are not asset references.
 Media previews request unoptimized rendering from configured framework image components, avoiding an image optimizer for these temporary URLs. The caller must still authorize each URL and control its lifetime.
 
 ```tsx

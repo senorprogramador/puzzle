@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-zod-schema-form {
   display: block;
   inline-size: 100%;
@@ -99,4 +102,6 @@
 .puzzle-zod-schema-form__diagnostics {
   color: var(--puzzle-color-warning, #8a4b08);
   font-size: 0.875rem;
+}
+
 }

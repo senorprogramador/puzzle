@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-notification-viewport {
     position: fixed;
     z-index: var(--puzzle-z-index-toast, 600);
@@ -189,4 +192,6 @@
     .puzzle-notification {
         animation: none;
     }
+}
+
 }

@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-form-field {
     display: flex;
     flex-direction: column;
@@ -44,4 +47,6 @@
     .puzzle-form-field__error {
         color: Mark;
     }
+}
+
 }

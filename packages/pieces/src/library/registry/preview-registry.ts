@@ -309,6 +309,7 @@ export const piecePreviewRegistry = {
       title: "Make room for your next idea",
       description: "A clear introduction to a calm, considered product.",
       backgroundImage: PREVIEW_IMAGE,
+      overlay: "medium",
       theme: "light",
     },
   ),

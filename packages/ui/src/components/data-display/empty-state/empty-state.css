@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-empty-state {
     --empty-state-padding: var(--puzzle-space-6, 1.5rem);
     --empty-state-gap: var(--puzzle-space-3, 0.75rem);
@@ -147,4 +150,6 @@
     .puzzle-empty-state__content > * {
         max-width: 100%;
     }
+}
+
 }

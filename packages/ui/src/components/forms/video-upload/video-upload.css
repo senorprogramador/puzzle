@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-video-upload {
   display: flex;
   flex-direction: column;
@@ -116,4 +119,6 @@
     animation-duration: 0.01ms;
     transition-duration: 0.01ms;
   }
+}
+
 }

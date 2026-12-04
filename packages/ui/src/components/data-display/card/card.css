@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-card {
     --puzzle-card-padding: var(--puzzle-space-4, 1rem);
     --puzzle-card-gap: var(--puzzle-space-3, 0.75rem);
@@ -193,4 +196,6 @@
     .puzzle-card--interactive {
         transition: none;
     }
+}
+
 }

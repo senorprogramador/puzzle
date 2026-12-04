@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-text-renderer,
 .puzzle-text-editor {
     min-width: 0;
@@ -243,27 +246,6 @@
     padding-inline-start: 1.5em;
 }
 
-.puzzle-text-editor__list--bullet,
-.puzzle-text-renderer__list--bullet,
-.puzzle-text-editor__list--bullet > li,
-.puzzle-text-renderer__list--bullet > li {
-    list-style-type: disc;
-}
-
-.puzzle-text-editor__list--ordered,
-.puzzle-text-renderer__list--ordered,
-.puzzle-text-editor__list--ordered > li,
-.puzzle-text-renderer__list--ordered > li {
-    list-style-type: decimal;
-}
-
-.puzzle-text-editor__list--bullet > li,
-.puzzle-text-renderer__list--bullet > li,
-.puzzle-text-editor__list--ordered > li,
-.puzzle-text-renderer__list--ordered > li {
-    display: list-item;
-}
-
 .puzzle-text-editor__list + .puzzle-text-editor__list,
 .puzzle-text-editor__list + .puzzle-text-editor__block,
 .puzzle-text-editor__block + .puzzle-text-editor__list {
@@ -329,4 +311,28 @@
 .puzzle-text-editor__list--icon > li > .puzzle-text-editor__list {
     margin-block-start: 0;
     padding-inline-start: 1.5em;
+}
+
+}
+
+/* Preserve editor and renderer list markers against unlayered document resets. */
+.puzzle-text-editor__list--bullet,
+.puzzle-text-renderer__list--bullet,
+.puzzle-text-editor__list--bullet > li,
+.puzzle-text-renderer__list--bullet > li {
+    list-style-type: disc;
+}
+
+.puzzle-text-editor__list--ordered,
+.puzzle-text-renderer__list--ordered,
+.puzzle-text-editor__list--ordered > li,
+.puzzle-text-renderer__list--ordered > li {
+    list-style-type: decimal;
+}
+
+.puzzle-text-editor__list--bullet > li,
+.puzzle-text-renderer__list--bullet > li,
+.puzzle-text-editor__list--ordered > li,
+.puzzle-text-renderer__list--ordered > li {
+    display: list-item;
 }

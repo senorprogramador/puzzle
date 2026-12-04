@@ -27,7 +27,7 @@ These application-oriented Pieces help teams browse, select, and describe existi
 
 ## Safe browser data
 
-Pass a `MediaLibraryAsset` projection rather than a storage-domain record. The projection deliberately does not include storage object keys, tenant or audit internals, processing errors, or server-only data. `previewUrl` and variant preview URLs are caller-supplied ephemeral authorized image/poster URLs; Pieces never creates, refreshes, stores, or derives them.
+Pass a `MediaLibraryAsset` projection rather than a storage-domain record. The projection deliberately does not include storage object keys, tenant or audit internals, processing errors, or server-only data. `previewUrl` and variant preview URLs are caller-supplied ephemeral authorized image/poster URLs; `videoUrl` is a caller-supplied ephemeral authorized video URL. Pieces never creates, refreshes, stores, or derives these URLs.
 
 Selection and reference callbacks use asset IDs. Applications should map IDs to their own records, authorize each preview request, and keep persistence and permission checks on their server.
 

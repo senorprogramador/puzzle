@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-drawer {
     position: fixed;
     z-index: var(--puzzle-z-index-modal, 1300);
@@ -135,4 +138,6 @@
 
 .puzzle-drawer--right .puzzle-drawer__content {
     padding: 0 var(--puzzle-space-2, 0.75rem);
+}
+
 }

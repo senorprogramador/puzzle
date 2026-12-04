@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-resizable-panels {
     --puzzle-resizable-panels-handle-size: var(--puzzle-space-3, 0.75rem);
 
@@ -160,4 +163,6 @@
     .puzzle-resizable-panels__handle:focus-visible {
         outline-color: Highlight;
     }
+}
+
 }

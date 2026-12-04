@@ -27,6 +27,7 @@ const toCssLength = (value: number | string, name: string) => {
 
 const ImageBox = ({
   images,
+  eager = "none",
   aspectRatio = 2,
   gap,
   radius,
@@ -61,6 +62,7 @@ const ImageBox = ({
   };
 
   const renderTile = (image: ImageBoxImage, index: number, main = false) => {
+    const isEager = eager === "all" || (eager === "first" && index === 0);
     const media = (
       <Image
         src={image.src}
@@ -68,10 +70,10 @@ const ImageBox = ({
         title={image.title}
         fill
         fit="cover"
-        loading={main ? "eager" : "lazy"}
-        fetchPriority={main ? "high" : "auto"}
-        decoding="async"
-        preload={main}
+        loading={isEager ? "eager" : "lazy"}
+        fetchPriority={image.fetchPriority ?? (isEager ? "high" : "auto")}
+        decoding={image.decoding ?? (isEager ? "sync" : "async")}
+        preload={isEager && index === 0}
         unoptimized={unoptimized}
         className="puzzle-image-box__media"
         fallback={<span className="puzzle-image-box__fallback" aria-hidden="true" />}

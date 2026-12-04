@@ -394,7 +394,19 @@ const MediaLibrary = ({
     frame: MediaFrameProps["frame"] = "none",
   ): ReactNode => (
     <MediaFrame frame={frame} className="puzzle-media-library__frame">
-      {asset.previewUrl ? (
+      {asset.kind === "video" && asset.videoUrl ? (
+        <video
+          className="puzzle-media-library__video"
+          src={asset.videoUrl}
+          poster={asset.previewUrl ?? undefined}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+        />
+      ) : asset.previewUrl ? (
         <Image
           src={asset.previewUrl}
           alt=""

@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-dialog {
     --puzzle-dialog-width: 40rem;
 
@@ -140,4 +143,6 @@
         animation: none;
         transition: none;
     }
+}
+
 }

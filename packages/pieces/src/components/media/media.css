@@ -225,6 +225,11 @@
   overflow: hidden;
 }
 
+.puzzle-media-library__frame .puzzle-media-frame__viewport > .puzzle-media-library__video {
+  height: 100%;
+  object-fit: cover;
+}
+
 .puzzle-media-library__preview-placeholder {
   display: grid;
   place-items: center;

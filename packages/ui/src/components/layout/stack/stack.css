@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-stack {
     --stack-align-h: flex-start;
     --stack-align-v: flex-start;
@@ -226,4 +229,6 @@
     .puzzle-stack.align-v-desktop-evenly {
         --stack-align-v: space-evenly;
     }
+}
+
 }

@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-separator {
     display: block;
     flex-shrink: 0;
@@ -16,4 +19,6 @@
 .puzzle-separator[data-orientation="vertical"] {
     width: var(--puzzle-border-width, 1px);
     height: 100%;
+}
+
 }

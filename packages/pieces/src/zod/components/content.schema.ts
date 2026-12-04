@@ -211,6 +211,7 @@ const sectionProps = {
 
 const contentTemplate = [
   "content",
+  "campaign",
   "general",
 ] as const satisfies readonly [Template, ...Template[]];
 
@@ -348,7 +349,7 @@ export type GallerySectionConfig = z.infer<typeof GallerySectionSchema>;
 
 export const LocalGuideSectionDefinition = definePiece({
   type: "local-guide-section",
-  template: ["accommodation", "content"] as const,
+  template: ["accommodation", "content", "campaign"] as const,
   props: z.strictObject({
     ...sectionProps,
     variant: resourceSectionVariantSchema.optional(),

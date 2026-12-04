@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-tabs {
     --puzzle-tabs-border-color: var(--puzzle-color-border, #e5e0d6);
     --puzzle-tabs-indicator-color: var(--puzzle-color-primary);
@@ -251,4 +254,6 @@
         transition: none;
         animation: none;
     }
+}
+
 }

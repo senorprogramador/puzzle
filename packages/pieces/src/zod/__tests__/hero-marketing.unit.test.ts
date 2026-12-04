@@ -120,6 +120,18 @@ describe("Hero and marketing Piece schemas", () => {
     assertRoundTrips(heroPieceSchemas, heroFixtures);
   });
 
+  it("accepts the medium overlay in every Hero schema", () => {
+    heroPieceSchemas.forEach((schema, index) => {
+      const config = heroFixtures[index]!;
+      const withMediumOverlay = {
+        ...config,
+        props: { ...config.props, overlay: "medium" },
+      };
+
+      expect(schema.parse(withMediumOverlay)).toEqual(withMediumOverlay);
+    });
+  });
+
   it("round-trips the minimal config for each marketing schema tuple entry", () => {
     expect(Object.keys(marketingPieceDefinitions)).toEqual(
       marketingFixtures.map(({ type }) => type),

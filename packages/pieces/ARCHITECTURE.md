@@ -146,13 +146,12 @@ and a typed API reference. Preserve this page and API; use its information
 architecture as the model for new pages, not its full prop surface as a
 mandatory shared API.
 
-### Audited follow-up
+### Hero overlay tokens
 
-Hero CSS refers to `--puzzle-color-overlay-subtle` and
-`--puzzle-color-overlay-strong`, but those variables are not defined in the
-audited Theme source. This E0 plan does not alter Hero or Theme. Before reusing
-these names or changing Hero overlays, resolve the mismatch in a separate,
-explicitly scoped change and cover it with a regression test.
+Hero overlays use Theme's `--puzzle-overlay-backdrop` token. The subtle and
+strong overlays derive their colors from that token, and medium is their
+exact 50/50 sRGB color-mix midpoint. Keep the CSS and browser regression in
+sync when changing overlay values.
 
 ## UI primitive inventory
 

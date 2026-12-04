@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-popout__content.puzzle-dropdown-menu__popover {
     min-width: 11rem;
     padding: var(--puzzle-space-1, 0.25rem);
@@ -133,4 +136,6 @@
         outline: 2px solid Highlight;
         outline-offset: 2px;
     }
+}
+
 }

@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-carousel {
     position: relative;
     width: 100%;
@@ -320,4 +323,6 @@
         transition: none;
         will-change: auto;
     }
+}
+
 }

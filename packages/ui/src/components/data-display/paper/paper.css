@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-paper {
     background: var(--puzzle-color-surface, #ffffff);
     border-radius: var(--puzzle-radius-md, 0.5rem);
@@ -37,4 +40,6 @@
 
 .puzzle-paper.elevation-24 {
     box-shadow: var(--puzzle-elevation-24);
+}
+
 }

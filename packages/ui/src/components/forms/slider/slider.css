@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-slider {
     --puzzle-slider-thumb-size: 1.125rem;
     --puzzle-slider-track-height: 0.375rem;
@@ -279,4 +282,6 @@
     .puzzle-slider__input::-moz-range-thumb {
         transition: none;
     }
+}
+
 }

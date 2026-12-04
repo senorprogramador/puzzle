@@ -26,6 +26,10 @@ accurately represented in the AI knowledge base.
   out of reusable presentation components.
 - Reuse Puzzle Theme tokens, existing primitives, and established accessibility
   patterns. Preserve SSR compatibility and isolate browser-only behavior.
+- Always check for a corresponding Zod schema when changing a component.
+  Update it and its focused tests whenever props, enum values, validation, or
+  serializable configuration change; keep it aligned with the actual
+  serializable contract.
 - Avoid unnecessary props, wrappers, abstractions, dependencies, and duplicate
   components.
 - Do not document or export internal implementation details as public APIs.

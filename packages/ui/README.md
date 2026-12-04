@@ -65,6 +65,23 @@ export const App = () => (
 );
 ```
 
+## Styling with Tailwind CSS
+
+UI component styles use the `components` cascade layer, so Tailwind CSS
+utilities passed through a component's `className` can override them, including
+state variants such as `hover:bg-blue-500`:
+
+```tsx
+<Button className="rounded-none bg-red-500 hover:bg-blue-500">Save</Button>
+```
+
+Tailwind's standard layer order (`theme, base, components, utilities`) must be
+established before other stylesheets declare these layers. If importing
+Tailwind's individual layers or defining your own layer order, declare that
+order first. Unlayered application styles also take precedence over UI styles.
+Utilities affect the element receiving `className`; component props that set
+inline styles still take precedence over stylesheet utilities.
+
 ## Component categories
 
 | Category     | Components                                                                                                    |

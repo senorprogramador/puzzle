@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-media-frame {
   display: grid;
   gap: var(--puzzle-space-3, 0.75rem);
@@ -111,4 +114,6 @@
 
 .puzzle-media-frame__caption {
   color: var(--puzzle-color-text-muted);
+}
+
 }

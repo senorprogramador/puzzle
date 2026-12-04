@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-file-upload {
     display: flex;
     flex-direction: column;
@@ -335,4 +338,6 @@
     .puzzle-file-upload__status--success {
         color: LinkText;
     }
+}
+
 }

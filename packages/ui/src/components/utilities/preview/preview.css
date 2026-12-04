@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-preview {
   --_puzzle-preview-device-width: 390px;
   --_puzzle-preview-device-height: 844px;
@@ -363,4 +366,6 @@
   .puzzle-preview__copy {
     transition: none;
   }
+}
+
 }

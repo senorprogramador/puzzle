@@ -131,6 +131,9 @@ asset `ready`; a configured media processing worker must validate/process it.
 Signed upload/read targets are short-lived bearer capabilities and responses
 are always `no-store`.
 
+The default upload MIME allowlist includes `video/webm`; configure
+`allowedMimeTypes` to replace it with the host's accepted types.
+
 Configure `verifyUploadedContent` to inspect the completed object's actual
 bytes and return `true` only for acceptable content matching its reported MIME
 type. The callback runs after metadata verification and before asset creation;

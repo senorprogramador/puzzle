@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-pagination {
     --puzzle-pagination-size: 2.25rem;
     --puzzle-pagination-gap: var(--puzzle-space-1, 0.25rem);
@@ -167,4 +170,6 @@
     .puzzle-pagination__control {
         transition: none;
     }
+}
+
 }

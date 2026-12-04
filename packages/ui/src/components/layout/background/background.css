@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-background {
     position: relative;
     isolation: isolate;
@@ -247,4 +250,6 @@
 .puzzle-background[data-fade="left"]::after {
     -webkit-mask-image: linear-gradient(to left, #000 0%, #000 35%, transparent 100%);
     mask-image: linear-gradient(to left, #000 0%, #000 35%, transparent 100%);
+}
+
 }

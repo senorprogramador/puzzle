@@ -47,6 +47,10 @@ before creating an `uploaded` asset. It never marks an asset `ready` without
 successful processing. Responses containing signed targets or private metadata
 use `Cache-Control: no-store`.
 
+The default `allowedMimeTypes` list includes `video/webm`; set it explicitly to
+replace the accepted MIME types. This is metadata validation, not file-signature
+verification.
+
 Configure `verifyUploadedContent` to inspect actual bytes and return `true` only
 when the object content is acceptable for its reported MIME type. It runs
 after metadata verification and before asset creation. A `false` result rejects

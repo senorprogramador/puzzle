@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .text-editor-toolbar {
     position: sticky;
     flex-wrap: wrap;
@@ -150,4 +153,6 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
 }

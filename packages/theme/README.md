@@ -14,6 +14,11 @@ schemes, and can scope a theme to the whole document or a single subtree.
 All [`@puzzle-ui/ui`](https://puzzle-ui.com/docs/ui) components consume these
 variables, so a single provider styles your application.
 
+Theme's global document defaults and typography classes use the `components`
+cascade layer, ahead of Tailwind's `base` layer and behind its `utilities`
+layer. This lets UI component styles and application utilities override those
+defaults. Reduced-motion safeguards remain outside the layer.
+
 ## Install
 
 ```bash

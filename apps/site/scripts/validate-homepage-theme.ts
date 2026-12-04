@@ -432,6 +432,8 @@ try {
   await page.locator('label[for="home-dark-mode"]').click();
   await waitForScheme(page, "dark");
   assert.equal(await darkModeToggle.isChecked(), true, "theme toggle switches to dark mode");
+  await section.scrollIntoViewIfNeeded();
+  await waitForRender(page);
 
   const darkColors = await inspectTheme(page);
   assertThemeColors(darkColors, "dark");
@@ -466,6 +468,8 @@ try {
   });
   assert.equal(darkPreferenceResponse?.status(), 200, "dark preference homepage response");
   await waitForScheme(darkPreferencePage, "dark");
+  await darkPreferencePage.locator("#ai-development").scrollIntoViewIfNeeded();
+  await waitForRender(darkPreferencePage);
   const systemDarkColors = await inspectTheme(darkPreferencePage);
   assertThemeColors(systemDarkColors, "dark");
   assert.equal(

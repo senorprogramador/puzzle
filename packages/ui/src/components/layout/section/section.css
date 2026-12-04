@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-section-stack {
     display: flex;
     flex-direction: column;
@@ -17,9 +20,21 @@
     width: 100%;
     min-width: 0;
     padding-block: var(--section-padding-y);
+    position: relative;
+    isolation: isolate;
 
     background-color: var(--section-background);
     color: var(--section-color);
+}
+
+.puzzle-section::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc(50% - 50vw);
+    z-index: -1;
+    background-color: var(--section-background);
+    pointer-events: none;
 }
 
 .puzzle-section__content {
@@ -78,4 +93,6 @@
 .puzzle-section[data-theme="accent"] {
     --section-background: var(--puzzle-color-accent);
     --section-color: var(--puzzle-color-accent-foreground);
+}
+
 }
