@@ -3,6 +3,10 @@
 All notable changes to `@puzzle-ui/fullstack` are documented in this file.
 Puzzle packages are released in lockstep; versions without package changes are noted as such.
 
+## 0.23.0 - 2026-12-04
+
+- Added `video/webm` to the default media upload MIME allowlist. Set `allowedMimeTypes` to replace the defaults.
+
 ## 0.22.0 - 2026-11-29
 
 - No changes; version bumped in lockstep.

@@ -3,6 +3,10 @@
 All notable changes to `@puzzle-ui/create` are documented in this file.
 Puzzle packages are released in lockstep; versions without package changes are noted as such.
 
+## 0.23.0 - 2026-12-04
+
+- No changes; version bumped in lockstep.
+
 ## 0.22.0 - 2026-11-29
 
 - No changes; version bumped in lockstep.

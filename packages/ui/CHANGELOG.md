@@ -3,6 +3,15 @@
 All notable changes to `@puzzle-ui/ui` are documented in this file.
 Puzzle packages are released in lockstep; versions without package changes are noted as such.
 
+## 0.23.0 - 2026-12-04
+
+- Component styles now live in the `components` cascade layer, so Tailwind CSS utilities passed through `className` (including state variants such as `hover:bg-blue-500`) override them. Declare the `theme, base, components, utilities` layer order first.
+- Added an `eager` prop to `ImageBox` (`"none"` default, `"first"`, `"all"`) that controls eager loading, sync decoding, high fetch priority and preload hints for rendered images. By default every image is now lazy-loaded.
+- Added per-image `decoding` and `fetchPriority` overrides to `ImageBoxImage`.
+- Updated the outline `Button` variant with a translucent, blurred background and a consistent hover colour.
+- `Section` background now spans the full viewport width behind the section content.
+- Updated the UI README and AI instructions with Tailwind layering guidance and `ImageBox` loading behaviour.
+
 ## 0.22.0 - 2026-11-29
 
 - Changed `ZodSchemaForm` field groups to default to two columns on desktop and one on mobile and tablet; a group's `columns` setting now overrides the containing object's `columns` setting.

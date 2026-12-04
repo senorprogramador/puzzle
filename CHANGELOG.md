@@ -10,6 +10,36 @@ Individual package changelogs contain their own history.
 
 ### Security
 
+## 0.23.0 - 2026-12-04
+
+### `@puzzle-ui/theme`
+
+- Moved global document defaults and typography utility classes into the `components` cascade layer (`theme, base, components, utilities`), so UI component styles and Tailwind utilities can override them. Reduced-motion safeguards stay outside the layer.
+
+### `@puzzle-ui/ui`
+
+- Component styles now live in the `components` cascade layer, so Tailwind CSS utilities passed through `className` (including state variants such as `hover:bg-blue-500`) override them. Declare the `theme, base, components, utilities` layer order first.
+- Added an `eager` prop to `ImageBox` (`"none"` default, `"first"`, `"all"`) that controls eager loading, sync decoding, high fetch priority and preload hints for rendered images. By default every image is now lazy-loaded.
+- Added per-image `decoding` and `fetchPriority` overrides to `ImageBoxImage`.
+- Updated the outline `Button` variant with a translucent, blurred background and a consistent hover colour.
+- `Section` background now spans the full viewport width behind the section content.
+- Updated the UI README and AI instructions with Tailwind layering guidance and `ImageBox` loading behaviour.
+
+### `@puzzle-ui/pieces`
+
+- Added a `medium` overlay option to `Hero`, midway between `subtle` and `strong`. The schema and preview now support it.
+- Fixed Hero overlays by deriving them from Theme's `--puzzle-overlay-backdrop` token instead of undefined overlay variables. Hero background media now has a stable stacking order.
+- Added a `videoUrl` field on `MediaLibraryAsset` (and its schema) so `MediaLibrary` can show muted, looping video previews for video assets.
+- Added a `requiredTemplate` prop to `PiecesLibrary` that restricts the listed pieces to those supporting the template and uses it for selections.
+- Made `GallerySection` normalize missing or duplicate item ids instead of throwing, so galleries with such items render.
+- Added the `campaign` template to the content section and local guide section schemas.
+- `PageSchema` no longer rejects pages whose sections don't list the page template.
+- Pieces now pick up the UI cascade-layer styling, so Tailwind utilities can override Pieces styles.
+
+### `@puzzle-ui/fullstack`
+
+- Added `video/webm` to the default media upload MIME allowlist. Set `allowedMimeTypes` to replace the defaults.
+
 ## 0.22.0 - 2026-11-29
 
 ### `@puzzle-ui/ui`

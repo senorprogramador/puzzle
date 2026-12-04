@@ -3,6 +3,17 @@
 All notable changes to `@puzzle-ui/pieces` are documented in this file.
 Puzzle packages are released in lockstep; versions without package changes are noted as such.
 
+## 0.23.0 - 2026-12-04
+
+- Added a `medium` overlay option to `Hero`, midway between `subtle` and `strong`. The schema and preview now support it.
+- Fixed Hero overlays by deriving them from Theme's `--puzzle-overlay-backdrop` token instead of undefined overlay variables. Hero background media now has a stable stacking order.
+- Added a `videoUrl` field on `MediaLibraryAsset` (and its schema) so `MediaLibrary` can show muted, looping video previews for video assets.
+- Added a `requiredTemplate` prop to `PiecesLibrary` that restricts the listed pieces to those supporting the template and uses it for selections.
+- Made `GallerySection` normalize missing or duplicate item ids instead of throwing, so galleries with such items render.
+- Added the `campaign` template to the content section and local guide section schemas.
+- `PageSchema` no longer rejects pages whose sections don't list the page template.
+- Pieces now pick up the UI cascade-layer styling, so Tailwind utilities can override Pieces styles.
+
 ## 0.22.0 - 2026-11-29
 
 - Added the optional `@puzzle-ui/pieces/zod` entry point with a Zod 4 schema layer for serializable Piece configurations, including `PieceSchema`, `PageSchema`, `PieceDefinition` metadata, template-aware registry helpers (`getPieceDefinition`, `getPieceTypes`, `getPieceTemplates`, `getPiecesByTemplate`), `validatePiece`, `validatePage`, editor prop types, and shared content, action, media and style schemas.

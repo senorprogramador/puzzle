@@ -3,6 +3,10 @@
 All notable changes to `@puzzle-ui/seo` are documented in this file.
 Puzzle packages are released in lockstep; versions without package changes are noted as such.
 
+## 0.23.0 - 2026-12-04
+
+- No changes; version bumped in lockstep.
+
 ## 0.22.0 - 2026-11-29
 
 - Added the optional `@puzzle-ui/seo/zod` entry point with composable Zod 4 Schema.org schemas for websites and pages, people and organizations, articles, products, restaurants, lodging and B&Bs, hotels, local businesses, and professional and specialty agencies.
