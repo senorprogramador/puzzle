@@ -3,6 +3,11 @@
 All notable changes to `@puzzle-ui/theme` are documented in this file.
 Puzzle packages are released in lockstep; versions without package changes are noted as such.
 
+## 0.24.0 - 2026-12-04
+
+- Added `button`, `card` and `dialog` theme tokens (`borderRadius`, `gap`, `paddingX`, `paddingY`), emitted as `--puzzle-button-*`, `--puzzle-card-*` and `--puzzle-dialog-*` CSS variables.
+- Button radius now defaults to `radius.md` (`0.375rem`), Dialog radius defaults to `radius.lg`, and unset Card and Dialog spacing keeps the existing size- and section-specific values.
+
 ## 0.23.0 - 2026-12-04
 
 - Moved global document defaults and typography utility classes into the `components` cascade layer (`theme, base, components, utilities`), so UI component styles and Tailwind utilities can override them. Reduced-motion safeguards stay outside the layer.

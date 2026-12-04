@@ -10,6 +10,22 @@ Individual package changelogs contain their own history.
 
 ### Security
 
+## 0.24.0 - 2026-12-04
+
+### `@puzzle-ui/theme`
+
+- Added `button`, `card` and `dialog` theme tokens (`borderRadius`, `gap`, `paddingX`, `paddingY`), emitted as `--puzzle-button-*`, `--puzzle-card-*` and `--puzzle-dialog-*` CSS variables.
+- Button radius now defaults to `radius.md` (`0.375rem`), Dialog radius defaults to `radius.lg`, and unset Card and Dialog spacing keeps the existing size- and section-specific values.
+
+### `@puzzle-ui/ui`
+
+- Button, Card and Dialog now respond to the new Theme tokens for corner radius, gap and padding, and Button also exposes `--puzzle-button-border-radius`.
+- Component styles now use zero-specificity selectors, so `className` styles, including CSS framework utility classes, override the defaults without needing `!important`.
+
+### `@puzzle-ui/create`
+
+- Fixed generated Next.js + Cloudflare D1 projects by pinning `next` to `~16.4.6`, because OpenNext does not yet support Next.js 16.5.
+
 ## 0.23.0 - 2026-12-04
 
 ### `@puzzle-ui/theme`

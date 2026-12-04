@@ -3,6 +3,11 @@
 All notable changes to `@puzzle-ui/ui` are documented in this file.
 Puzzle packages are released in lockstep; versions without package changes are noted as such.
 
+## 0.24.0 - 2026-12-04
+
+- Button, Card and Dialog now respond to the new Theme tokens for corner radius, gap and padding, and Button also exposes `--puzzle-button-border-radius`.
+- Component styles now use zero-specificity selectors, so `className` styles, including CSS framework utility classes, override the defaults without needing `!important`.
+
 ## 0.23.0 - 2026-12-04
 
 - Component styles now live in the `components` cascade layer, so Tailwind CSS utilities passed through `className` (including state variants such as `hover:bg-blue-500`) override them. Declare the `theme, base, components, utilities` layer order first.

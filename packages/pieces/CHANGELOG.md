@@ -3,6 +3,10 @@
 All notable changes to `@puzzle-ui/pieces` are documented in this file.
 Puzzle packages are released in lockstep; versions without package changes are noted as such.
 
+## 0.24.0 - 2026-12-04
+
+- No changes; version bumped in lockstep.
+
 ## 0.23.0 - 2026-12-04
 
 - Added a `medium` overlay option to `Hero`, midway between `subtle` and `strong`. The schema and preview now support it.

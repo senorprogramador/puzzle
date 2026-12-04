@@ -3,6 +3,10 @@
 All notable changes to `@puzzle-ui/create` are documented in this file.
 Puzzle packages are released in lockstep; versions without package changes are noted as such.
 
+## 0.24.0 - 2026-12-04
+
+- Fixed generated Next.js + Cloudflare D1 projects by pinning `next` to `~16.4.6`, because OpenNext does not yet support Next.js 16.5.
+
 ## 0.23.0 - 2026-12-04
 
 - No changes; version bumped in lockstep.
