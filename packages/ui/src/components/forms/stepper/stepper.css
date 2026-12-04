@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-stepper {
     --puzzle-stepper-indicator-size: 2rem;
 
@@ -278,4 +281,6 @@ button.puzzle-stepper__step:focus-visible {
     .puzzle-stepper__indicator {
         transition: none;
     }
+}
+
 }

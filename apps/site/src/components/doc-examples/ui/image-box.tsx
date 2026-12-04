@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { ImageBox } from "@puzzle-ui/ui";
+import { ImageBox, type ImageBoxProps } from "@puzzle-ui/ui";
 import { imageBoxPhotos } from "../shared/image-box-images";
 
 type ImageBoxGalleryExampleProps = {
   count?: number;
   offset?: number;
+  eager?: ImageBoxProps["eager"];
   aspectRatio?: number;
   gap?: number | string;
   radius?: number | string;
@@ -13,6 +14,7 @@ type ImageBoxGalleryExampleProps = {
 export const ImageBoxGalleryExample = ({
   count = 5,
   offset = 0,
+  eager,
   aspectRatio,
   gap,
   radius,
@@ -25,6 +27,7 @@ export const ImageBoxGalleryExample = ({
   return (
     <ImageBox
       images={images}
+      eager={eager}
       aspectRatio={aspectRatio}
       gap={gap}
       radius={radius}

@@ -1,13 +1,16 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ImgHTMLAttributes } from "react";
 
 type ImageBoxImage = {
   src: string;
   alt: string;
   title?: string;
+  decoding?: ImgHTMLAttributes<HTMLImageElement>["decoding"];
+  fetchPriority?: ImgHTMLAttributes<HTMLImageElement>["fetchPriority"];
 };
 
 type ImageBoxProps = {
   images: ImageBoxImage[];
+  eager?: "none" | "first" | "all";
   aspectRatio?: number;
   gap?: number | string;
   radius?: number | string;

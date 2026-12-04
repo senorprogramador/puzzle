@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-data-table {
     min-width: 0;
     color: var(--puzzle-color-text);
@@ -147,4 +150,6 @@
     .puzzle-data-table__retry:focus-visible {
         outline-color: Highlight;
     }
+}
+
 }

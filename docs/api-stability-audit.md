@@ -3,18 +3,21 @@
 ## Scope and method
 
 Audited all 72 individually documented components in `@puzzle-ui/ui`, all 131
-canonical components documented by `@puzzle-ui/pieces` (including 14 canonical
-Hero components; the package also exposes 11 aliases that are not double-counted), and 46 other React components documented by the Theme (2), Icons
-(1), Fullstack (7), and SEO (36) package guides. Aliases are recorded with
-their canonical component and are not double-counted. The UI component index
-and shared Hero page are documentation pages, not additional components.
+canonical Pieces components defined by the Zod registry (including 14
+canonical Hero components; the package also exposes 11 aliases that are not
+double-counted), the `PiecesLibrary` picker utility, and 46 other React
+components documented by the Theme (2), Icons (1), Fullstack (7), and SEO (36)
+package guides. Aliases are recorded with their canonical component and are
+not double-counted. The UI component index and shared Hero page are
+documentation pages, not additional components.
 
 The public API below is taken from the package entry points and component
 exports, not inferred from examples. Validation evidence is based on
 component-local test files and the public package peer dependencies. The site
 package declares React and React DOM 19 as peers. The component inventory
-contains 249 APIs: 248 Stable and `SectionHeader` Beta. Stable classifications
-include documented backward-compatibility intent within a major version.
+contains 250 APIs: 248 Stable and two Beta: `SectionHeader` and
+`PiecesLibrary`. Stable classifications include documented
+backward-compatibility intent within a major version.
 Package-level utility and adapter APIs retain their separate maturity
 classifications below.
 
@@ -220,6 +223,7 @@ specialized required-media prop types.
 | ProductGallerySection | `ProductGallerySection` and its exported props/types | Stable | Source: `src/components/commerce/product-gallery/product-gallery.tsx`; reference: `pieces/components/product-gallery.mdx`. The complete Pieces suite passed 874 tests; within-major compatibility is committed. |
 | ProductGridSection | `ProductGridSection` and its exported props/types | Stable | Source: `src/components/commerce/product-grid/product-grid.tsx`; reference: `pieces/components/product-grid.mdx`. The complete Pieces suite passed 874 tests; within-major compatibility is committed. |
 | PaymentMethodSelector | `PaymentMethodSelector` and its exported props/types | Stable | Source: `src/components/commerce/payment-method-selector/payment-method-selector.tsx`; reference: `pieces/components/payment-method-selector.mdx`. The complete Pieces suite passed 836 tests; within-major compatibility is committed. |
+| PiecesLibrary | `PiecesLibrary`, `PiecesLibraryProps`, `PieceLibrarySelection` | Beta | Source: `src/components/library/pieces-library.tsx`; reference: `pieces/components/library.mdx`. Focused unit, component, and browser tests cover registry rendering, filtering, selection, inert previews, keyboard behavior, and responsive layout. The new picker utility is separate from the 131 canonical Zod-defined Pieces and may evolve while usage is validated. |
 | ProductShowcaseSection | `ProductShowcaseSection` and its exported props/types | Stable | Source: `src/components/marketing/product-showcase/product-showcase.tsx`; reference: `pieces/components/product-showcase.mdx`. The complete Pieces suite passed 874 tests; within-major compatibility is committed. |
 | ProfileHeader | `ProfileHeader` and its exported props/types | Stable | Source: `src/components/settings/settings.tsx`; reference: `pieces/components/settings.mdx`. The complete Pieces suite passed 874 tests; within-major compatibility is committed. |
 | ProjectCard | `ProjectCard` and its exported props/types | Stable | Source: `src/components/project/project.tsx`; reference: `pieces/components/project.mdx`. The complete Pieces suite passed 874 tests; within-major compatibility is committed. |

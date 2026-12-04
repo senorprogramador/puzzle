@@ -10,7 +10,7 @@ export type HeroHeight = "auto" | "large" | "viewport";
 
 export type HeroTheme = "light" | "dark" | "contrast" | "brand";
 
-export type HeroOverlay = "none" | "subtle" | "strong" | "gradient";
+export type HeroOverlay = "none" | "subtle" | "medium" | "strong" | "gradient";
 
 export type HeroContentWidth = "narrow" | "normal" | "wide" | "full";
 

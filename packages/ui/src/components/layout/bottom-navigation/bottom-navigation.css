@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-bottom-navigation {
     display: block;
 
@@ -143,4 +146,6 @@
     .puzzle-bottom-navigation-item {
         transition: none;
     }
+}
+
 }

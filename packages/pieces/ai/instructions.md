@@ -15,10 +15,12 @@ and consumer-owned actions, links, copy, and media.
 
 ## API maturity
 
-All canonical public component APIs and published aliases are Stable, with
+All canonical Piece component APIs and published aliases are Stable, with
 backward compatibility intended within a major version. Use only documented
 props and variants; breaking API changes require a major release. Stable is an
-API compatibility commitment, not a production-readiness guarantee.
+API compatibility commitment, not a production-readiness guarantee. Supporting
+utilities declare their maturity in their reference docs; `PiecesLibrary` is
+Beta and may evolve while usage is validated.
 
 For accommodation booking presentation, use `AvailabilitySearchSection`,
 `RatePlansSection`, and `StaySummarySection` with application-provided values;
@@ -139,3 +141,70 @@ The CMS authoring family uses public, serializable `@puzzle-ui/cms` types.
 Keep that package's service implementations and storage adapters out of client
 code; Pieces renders field types and supplied values without calling CMS
 services.
+
+## Serializable schema API
+
+The optional `@puzzle-ui/pieces/zod` subpath exports the Zod 4 schema system for
+page-editor and content configuration use. Install Zod 4 when using this
+subpath; component-only consumers do not need it. `PieceDefinition` metadata
+declares a unique `type`, a non-empty list of supported `template` identifiers,
+and an explicit strict `props` schema. The registry includes canonical Pieces,
+not duplicate compatibility aliases; use `PieceSchema` for the typed
+discriminator union and `PageSchema` for page-level validation.
+
+Schema props are a separate serializable contract, not a mirror of every React
+prop. Represent content with the structured serializable content nodes,
+actions with data descriptors, and media with references. Do not put
+`ReactNode`, React elements/components, callbacks, refs, DOM values, files,
+server-only data, or arbitrary records in stored configuration. Keep each
+component's nested objects strict, assign only templates matching its actual
+purpose, and reserve `general` for genuinely reusable components.
+
+Use `getPieceDefinition`, `getPieceTypes`, `getPiecesByTemplate`, and
+`getPieceTemplates` to discover definitions. `validatePiece` and `validatePage`
+return safe-parse results. `PieceEditorProps<TValue>` and
+`PieceEditorPropsFor<TType>` are runtime-only controlled-editor contracts;
+never add their callbacks to a Zod schema or serialized page.
+
+When adding a canonical component, add its definition and schema to its
+family-owned `src/zod/components/` module, include it in that family's
+definitions record and schema tuple, and update the central registry,
+completeness tests, and serializable examples. Keep aliases out of the
+discriminated union unless they represent a genuinely distinct configuration.
+
+## Mandatory Piece synchronization
+
+Whenever a Piece is created, modified, or removed, review and update its
+serializable Zod schema in the same change. A Piece's schema must describe its
+actual serializable configuration—not every runtime React prop. When props or
+their optionality, nullability, defaults, types, enum values, validation, or
+serializable configuration change, update the corresponding schema and every
+affected shared schema. Keep callbacks, React nodes, refs, DOM elements, files,
+and component references out of persisted schemas unless an explicit
+serializable representation exists. Never leave a schema describing an
+outdated component contract.
+
+Every canonical Piece must have a public component export, a Zod definition
+and central registry entry, correct supported-template metadata, and exactly
+one preview definition in `src/library/registry/preview-registry.ts`. When
+adding a Piece, update all of these in the same change; when renaming or
+removing one, update every reference and its tests. Do not register
+backward-compatible aliases as additional canonical Pieces.
+
+Whenever a Piece's visual API or behavior changes, review its preview props,
+static preview content, custom renderer, and reusable media fixtures. A
+preview must render the real exported Piece component with deterministic,
+safe sample content; it must not require external network access, a backend,
+router, authentication, or application state, and it must not trigger real
+mutations, uploads, navigation, reservations, or payments. Do not use preview
+props as persisted configuration defaults.
+
+For every new or modified Piece, verify the component and runtime prop types,
+serializable Zod schema, central registry entry, supported templates, preview
+definition, focused tests, TypeScript declarations, and package builds. Update
+user-facing documentation and AI guidance whenever public Piece contracts,
+schemas, templates, or library behavior change. The optional
+`@puzzle-ui/pieces/library` subpath consumes the existing Zod registry; never
+make Zod a required runtime dependency of the package root. Its
+`sectionsOnly` prop limits results to `hero`, `*-hero`, and `*-section` types;
+the default `false` includes all canonical Pieces.

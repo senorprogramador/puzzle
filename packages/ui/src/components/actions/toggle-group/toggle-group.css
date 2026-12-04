@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-toggle-group {
     display: inline-flex;
     align-items: stretch;
@@ -72,4 +75,6 @@
         outline: 1px solid Highlight;
         outline-offset: -3px;
     }
+}
+
 }

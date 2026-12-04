@@ -71,16 +71,23 @@ function splitExportSpecifiers(specifiers) {
 }
 
 async function resolveModule(basePath) {
-  const candidates = path.extname(basePath)
+  const extension = path.extname(basePath);
+  const sourceExtensions = new Set([".ts", ".tsx", ".mts", ".cts"]);
+  const runtimeExtensions = new Set([".js", ".jsx", ".mjs", ".cjs"]);
+  const sourceBasePath = runtimeExtensions.has(extension)
+    ? basePath.slice(0, -extension.length)
+    : basePath;
+  const candidates = sourceExtensions.has(extension)
     ? [basePath]
     : [
-        `${basePath}.ts`,
-        `${basePath}.tsx`,
-        `${basePath}.mts`,
-        `${basePath}.cts`,
-        path.join(basePath, "index.ts"),
-        path.join(basePath, "index.tsx"),
-        path.join(basePath, "index.mts"),
+        basePath,
+        `${sourceBasePath}.ts`,
+        `${sourceBasePath}.tsx`,
+        `${sourceBasePath}.mts`,
+        `${sourceBasePath}.cts`,
+        path.join(sourceBasePath, "index.ts"),
+        path.join(sourceBasePath, "index.tsx"),
+        path.join(sourceBasePath, "index.mts"),
       ];
 
   for (const candidate of candidates) {

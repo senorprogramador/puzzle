@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-business-image {
   display: block;
   max-width: 100%;
@@ -281,4 +284,6 @@
   .puzzle-business-company {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
 }

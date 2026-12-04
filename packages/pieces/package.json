@@ -1,6 +1,6 @@
 {
   "name": "@puzzle-ui/pieces",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "description": "Composable React page sections and dashboard components",
   "homepage": "https://puzzle-ui.com/docs/pieces/components/hero",
   "keywords": [
@@ -36,6 +36,26 @@
         "types": "./dist/index.d.cts",
         "default": "./dist/index.cjs"
       }
+    },
+    "./library": {
+      "import": {
+        "types": "./dist/library/index.d.ts",
+        "default": "./dist/library/index.js"
+      },
+      "require": {
+        "types": "./dist/library/index.d.cts",
+        "default": "./dist/library/index.cjs"
+      }
+    },
+    "./zod": {
+      "import": {
+        "types": "./dist/zod/index.d.ts",
+        "default": "./dist/zod/index.js"
+      },
+      "require": {
+        "types": "./dist/zod/index.d.cts",
+        "default": "./dist/zod/index.cjs"
+      }
     }
   },
   "files": [
@@ -55,16 +75,22 @@
     "prepack": "tsdown"
   },
   "dependencies": {
-    "@puzzle-ui/core": "^0.21.0",
-    "@puzzle-ui/cms": "^0.21.0",
-    "@puzzle-ui/hooks": "^0.21.0",
-    "@puzzle-ui/icons": "^0.21.0",
-    "@puzzle-ui/theme": "^0.21.0",
-    "@puzzle-ui/ui": "^0.21.0"
+    "@puzzle-ui/cms": "^0.22.0",
+    "@puzzle-ui/core": "^0.22.0",
+    "@puzzle-ui/hooks": "^0.22.0",
+    "@puzzle-ui/icons": "^0.22.0",
+    "@puzzle-ui/theme": "^0.22.0",
+    "@puzzle-ui/ui": "^0.22.0"
   },
   "peerDependencies": {
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "zod": "^4.6.7"
+  },
+  "peerDependenciesMeta": {
+    "zod": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^7.0.1",
@@ -79,6 +105,7 @@
     "playwright": "1.65.1",
     "tsdown": "^0.23.1",
     "typescript": "^7.0.2",
-    "vitest": "5.1.1"
+    "vitest": "5.1.1",
+    "zod": "^4.6.7"
   }
 }

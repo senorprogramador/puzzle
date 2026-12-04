@@ -10,6 +10,32 @@ Individual package changelogs contain their own history.
 
 ### Security
 
+## 0.22.0 - 2026-11-29
+
+### `@puzzle-ui/ui`
+
+- Changed `ZodSchemaForm` field groups to default to two columns on desktop and one on mobile and tablet; a group's `columns` setting now overrides the containing object's `columns` setting.
+- Improved `ZodSchemaForm` array item layout, with the remove and row actions aligned beside each item's fields.
+- Changed `ZodSchemaForm` to import Zod from `zod/v4`, so it works with Zod 4 schemas, including from the Zod 3 package's `zod/v4` entry.
+
+### `@puzzle-ui/pieces`
+
+- Added the optional `@puzzle-ui/pieces/zod` entry point with a Zod 4 schema layer for serializable Piece configurations, including `PieceSchema`, `PageSchema`, `PieceDefinition` metadata, template-aware registry helpers (`getPieceDefinition`, `getPieceTypes`, `getPieceTemplates`, `getPiecesByTemplate`), `validatePiece`, `validatePage`, editor prop types, and shared content, action, media and style schemas.
+- Added the optional `@puzzle-ui/pieces/library` entry point with `PiecesLibrary`, a responsive Beta picker showing previews of every canonical Piece with template filtering, name and identifier search, and a `sectionsOnly` option; selecting a card reports the Piece `type`, template and Zod `definition` through `onChange`.
+- Added `zod` ^4.6.7 as an optional peer dependency, required only when using the `zod` or `library` subpaths.
+- Added a `selectionActions` prop to `MediaLibrary` for rendering custom controls beside the selected-asset actions.
+- Changed `MediaLibrary`, its asset details panel, and folder controls to use Puzzle UI form controls and updated styling.
+- Changed the CMS authoring components (`ContentList`, `AuditLogViewer`, `EditorialCalendar` and related controls) to use Puzzle UI `Select` and form controls instead of native selects.
+- Changed `RestaurantMenuSection` dietary filter and `LocaleSwitcher` select presentation to use the Puzzle UI `Select`.
+- Changed settings components (`SettingsSection`, `SettingsGroup`, `SettingsRow`, `FormActions`, `ProfileHeader`, `SecurityMethodCard`) to use `Stack` layout with responsive stacking on mobile.
+- Refined layout and styling of the accommodation overview, availability search, dish card, dashboard activity feed, integrations, use-cases and project components.
+
+### `@puzzle-ui/seo`
+
+- Added the optional `@puzzle-ui/seo/zod` entry point with composable Zod 4 Schema.org schemas for websites and pages, people and organizations, articles, products, restaurants, lodging and B&Bs, hotels, local businesses, and professional and specialty agencies.
+- Added reusable Zod sub-object schemas for addresses, coordinates, contact points, opening hours, images, ratings, menus, offers, shipping, return policies and breadcrumbs; objects accept additional Schema.org properties and relationships can be nested nodes or `@id` references.
+- Added `zod` ^4.0.0 as an optional peer dependency, needed only when importing `@puzzle-ui/seo/zod`.
+
 ## 0.21.0 - 2026-11-25
 
 ### `@puzzle-ui/ui`

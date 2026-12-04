@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-button-group {
     display: inline-flex;
     align-items: stretch;
@@ -62,4 +65,6 @@
 
 .puzzle-button-group--disabled {
     cursor: not-allowed;
+}
+
 }

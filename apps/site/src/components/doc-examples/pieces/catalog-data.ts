@@ -23,6 +23,7 @@ const nonSectionPages = new Set([
   "hero",
   "hospitality-overview",
   "hospitality-booking-flow",
+  "library",
   "navigation",
   "navigation-site-chrome",
   "site-header",

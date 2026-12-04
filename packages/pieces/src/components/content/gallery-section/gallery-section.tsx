@@ -3,10 +3,7 @@
 import { Dialog } from "@puzzle-ui/ui";
 import type { ElementType, KeyboardEvent } from "react";
 import { useEffect, useRef, useState } from "react";
-import {
-  EditorialImageView,
-  validateContentIds,
-} from "../shared";
+import { EditorialImageView } from "../shared";
 import {
   MarketingSection,
   type MarketingSectionBaseProps,
@@ -19,6 +16,34 @@ import type {
 } from "./gallery-section.types";
 import "./gallery-section.css";
 
+const normalizeGalleryItemIds = (
+  items: readonly GalleryItem[],
+): GalleryItem[] => {
+  const reservedIds = new Set(
+    items.flatMap((item) =>
+      typeof item.id === "string" && item.id.trim() ? [item.id] : [],
+    ),
+  );
+  const usedIds = new Set<string>();
+
+  return items.map((item, index) => {
+    const itemId = typeof item.id === "string" ? item.id : "";
+    if (itemId.trim() && !usedIds.has(itemId)) {
+      usedIds.add(itemId);
+      return item;
+    }
+
+    let id = `gallery-item-${index + 1}`;
+    let suffix = 1;
+    while (reservedIds.has(id) || usedIds.has(id)) {
+      id = `gallery-item-${index + 1}-${suffix}`;
+      suffix += 1;
+    }
+    usedIds.add(id);
+    return { ...item, id };
+  });
+};
+
 const GallerySection = <C extends ElementType = "section">({
   variant = "grid",
   items,
@@ -28,14 +53,16 @@ const GallerySection = <C extends ElementType = "section">({
   title,
   ...sectionProps
 }: GallerySectionProps<C>) => {
-  validateContentIds(items, "Gallery item");
+  const galleryItems = normalizeGalleryItemIds(items);
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const activeTrigger = useRef<HTMLButtonElement | null>(null);
   const restoreTriggerFocus = useRef(false);
   const lightboxEnabled = lightbox ?? variant === "fullscreen";
-  const selectedIndex = items.findIndex((item) => item.id === selectedId);
-  const selectedItem = items[selectedIndex];
+  const selectedIndex = galleryItems.findIndex(
+    (item) => item.id === selectedId,
+  );
+  const selectedItem = galleryItems[selectedIndex];
 
   useEffect(() => {
     if (selectedId === null && restoreTriggerFocus.current) {
@@ -45,13 +72,13 @@ const GallerySection = <C extends ElementType = "section">({
   }, [selectedId]);
 
   const selectImage = (index: number) => {
-    if (index >= 0 && index < items.length) {
-      setSelectedId(items[index]!.id);
+    if (index >= 0 && index < galleryItems.length) {
+      setSelectedId(galleryItems[index]!.id);
     }
   };
 
   const handleDialogKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    if (selectedIndex < 0 || items.length < 2) {
+    if (selectedIndex < 0 || galleryItems.length < 2) {
       return;
     }
 
@@ -129,10 +156,10 @@ const GallerySection = <C extends ElementType = "section">({
       variant={variant satisfies GallerySectionVariant}
       title={title}
     >
-      {items.length && variant === "carousel" ? (
+      {galleryItems.length && variant === "carousel" ? (
         <PiecesCarousel
-          itemKeys={items.map((item) => item.id)}
-          slides={items.map((item, index) => (
+          itemKeys={galleryItems.map((item) => item.id)}
+          slides={galleryItems.map((item, index) => (
             <div key={item.id}>{renderFigure(item, index)}</div>
           ))}
           ariaLabel="Gallery images"
@@ -140,13 +167,13 @@ const GallerySection = <C extends ElementType = "section">({
           panelsPerView={{ mobile: 1, tablet: 2, desktop: 3 }}
           gap="var(--puzzle-space-4, 1rem)"
         />
-      ) : items.length ? (
+      ) : galleryItems.length ? (
         <ul
           className="puzzle-gallery-section__items"
           aria-label="Gallery images"
           tabIndex={variant === "horizontal" ? 0 : undefined}
         >
-          {items.map(renderItem)}
+          {galleryItems.map(renderItem)}
         </ul>
       ) : null}
       {selectedItem ? (
@@ -172,12 +199,12 @@ const GallerySection = <C extends ElementType = "section">({
                 Previous
               </button>
               <span>
-                {selectedIndex + 1} of {items.length}
+                {selectedIndex + 1} of {galleryItems.length}
               </span>
               <button
                 type="button"
                 aria-label="Next image"
-                disabled={selectedIndex === items.length - 1}
+                disabled={selectedIndex === galleryItems.length - 1}
                 onClick={() => selectImage(selectedIndex + 1)}
               >
                 Next

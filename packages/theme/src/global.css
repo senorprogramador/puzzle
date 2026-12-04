@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 /*
  * Global document styles are opt-in through the marker style element
  * rendered by Theme.
@@ -117,6 +120,7 @@
     outline: 2px solid var(--puzzle-color-ring, #2563eb);
     outline-offset: 2px;
 }
+}
 
 /* Reduced motion */
 
@@ -133,6 +137,7 @@
 
 /* Forced colors / high contrast */
 
+@layer components {
 @media (forced-colors: active) {
     :where(:focus-visible) {
         outline: 2px solid Highlight;
@@ -159,4 +164,5 @@
     :where([aria-invalid="true"], [data-invalid="true"]) {
         outline-color: Mark;
     }
+}
 }

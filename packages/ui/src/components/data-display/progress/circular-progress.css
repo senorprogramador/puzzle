@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-circular-progress {
     transform: rotate(-90deg);
 }
@@ -21,4 +24,6 @@
     .puzzle-circular-progress-indeterminate {
         animation: none;
     }
+}
+
 }

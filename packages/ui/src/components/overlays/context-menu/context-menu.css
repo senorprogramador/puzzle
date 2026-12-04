@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-context-menu__anchor {
     position: fixed;
     z-index: -1;
@@ -156,4 +159,6 @@
     .puzzle-context-menu__separator {
         background: CanvasText;
     }
+}
+
 }

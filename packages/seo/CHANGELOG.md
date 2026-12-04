@@ -3,6 +3,12 @@
 All notable changes to `@puzzle-ui/seo` are documented in this file.
 Puzzle packages are released in lockstep; versions without package changes are noted as such.
 
+## 0.22.0 - 2026-11-29
+
+- Added the optional `@puzzle-ui/seo/zod` entry point with composable Zod 4 Schema.org schemas for websites and pages, people and organizations, articles, products, restaurants, lodging and B&Bs, hotels, local businesses, and professional and specialty agencies.
+- Added reusable Zod sub-object schemas for addresses, coordinates, contact points, opening hours, images, ratings, menus, offers, shipping, return policies and breadcrumbs; objects accept additional Schema.org properties and relationships can be nested nodes or `@id` references.
+- Added `zod` ^4.0.0 as an optional peer dependency, needed only when importing `@puzzle-ui/seo/zod`.
+
 ## 0.21.0 - 2026-11-25
 
 - No changes; version bumped in lockstep.

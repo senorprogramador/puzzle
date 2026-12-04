@@ -38,6 +38,7 @@ describe("ImageBox", () => {
 
     expect(markup).toContain('aria-label="Photo gallery with 3 photos"');
     expect(markup).toContain('alt="Photo 3"');
+    expect(markup).not.toContain('rel="preload"');
   });
 
   it("preserves image order and exposes the total count to assistive technology", () => {
@@ -52,16 +53,105 @@ describe("ImageBox", () => {
     ]);
   });
 
-  it("eagerly prioritizes the main image and lazy-loads supporting images", () => {
+  it("defaults every image to lazy loading", () => {
     const { container } = render(<ImageBox images={createImages(3)} />);
     const images = container.querySelectorAll("img");
 
-    expect(images[0]).toHaveAttribute("loading", "eager");
-    expect(images[0]).toHaveAttribute("fetchpriority", "high");
-    expect(images[0]).toHaveAttribute("decoding", "async");
-    expect(images[1]).toHaveAttribute("loading", "lazy");
-    expect(images[1]).toHaveAttribute("decoding", "async");
+    for (const image of images) {
+      expect(image).toHaveAttribute("loading", "lazy");
+      expect(image).toHaveAttribute("fetchpriority", "auto");
+      expect(image).toHaveAttribute("decoding", "async");
+    }
+
     expect(images[0]).toHaveStyle({ objectFit: "cover" });
+  });
+
+  it.each([
+    ["none", ["lazy", "lazy", "lazy"]],
+    ["first", ["eager", "lazy", "lazy"]],
+    ["all", ["eager", "eager", "eager"]],
+  ] as const)(
+    'sets loading hints for eager="%s"',
+    (eager, expectedLoading) => {
+      const { container } = render(
+        <ImageBox images={createImages(3)} eager={eager} />,
+      );
+      const images = container.querySelectorAll("img");
+
+      expect(Array.from(images, (image) => image.getAttribute("loading"))).toEqual(
+        expectedLoading,
+      );
+
+      images.forEach((image, index) => {
+        const isEager = expectedLoading[index] === "eager";
+
+        expect(image).toHaveAttribute(
+          "fetchpriority",
+          isEager ? "high" : "auto",
+        );
+        expect(image).toHaveAttribute(
+          "decoding",
+          isEager ? "sync" : "async",
+        );
+      });
+    },
+  );
+
+  it("applies eager=all only to images rendered in the collage", () => {
+    const { container } = render(
+      <ImageBox images={createImages(8)} eager="all" />,
+    );
+
+    expect(container.querySelectorAll("img")).toHaveLength(5);
+    expect(
+      Array.from(container.querySelectorAll("img"), (image) =>
+        image.getAttribute("loading"),
+      ),
+    ).toEqual(["eager", "eager", "eager", "eager", "eager"]);
+  });
+
+  it.each([
+    ["first", 1],
+    ["all", 5],
+  ] as const)(
+    'emits preload hints for rendered eager images when eager="%s"',
+    (eager, preloadCount) => {
+      const markup = renderToString(
+        <ImageBox images={createImages(8)} eager={eager} />,
+      );
+
+      expect(markup.match(/rel="preload"/g)).toHaveLength(preloadCount);
+
+      for (let index = 1; index <= preloadCount; index += 1) {
+        expect(markup).toContain(`href="/image-${index}.jpg"`);
+      }
+
+      expect(markup).not.toContain('href="/image-6.jpg"');
+    },
+  );
+
+  it("lets each image override the derived decoding and fetch priority", () => {
+    const images: ImageBoxImage[] = [
+      {
+        ...createImages(2)[0]!,
+        decoding: "async",
+        fetchPriority: "low",
+      },
+      {
+        ...createImages(2)[1]!,
+        decoding: "sync",
+        fetchPriority: "high",
+      },
+    ];
+    const { container } = render(<ImageBox images={images} eager="first" />);
+    const renderedImages = container.querySelectorAll("img");
+
+    expect(renderedImages[0]).toHaveAttribute("loading", "eager");
+    expect(renderedImages[0]).toHaveAttribute("decoding", "async");
+    expect(renderedImages[0]).toHaveAttribute("fetchpriority", "low");
+    expect(renderedImages[1]).toHaveAttribute("loading", "lazy");
+    expect(renderedImages[1]).toHaveAttribute("decoding", "sync");
+    expect(renderedImages[1]).toHaveAttribute("fetchpriority", "high");
   });
 
   it("forwards unoptimized to configured framework images", () => {

@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-section-header {
     display: flex;
     width: 100%;
@@ -40,4 +43,6 @@
 
 .puzzle-section-header[data-alignment="end"] .puzzle-section-header__actions {
     justify-content: flex-end;
+}
+
 }

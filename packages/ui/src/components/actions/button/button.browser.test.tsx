@@ -59,6 +59,57 @@ it("shows a visible themed keyboard focus indicator", async () => {
   expect(parseFloat(getComputedStyle(button).outlineWidth)).toBeGreaterThan(0);
 });
 
+it.each(["light", "dark"] as const)("uses the outline colors, radius fallback, and translucent background in %s mode", async (theme) => {
+  render(
+    <Theme theme={theme} scope="local">
+      <Button variant="outline" style={{ transition: "none" }}>
+        Outline
+      </Button>
+      <span
+        data-testid="outline-text-token"
+        style={{ color: "var(--puzzle-color-text)" }}
+      />
+      <span
+        data-testid="outline-border-token"
+        style={{ color: "var(--puzzle-color-border)" }}
+      />
+      <span
+        data-testid="outline-surface-token"
+        style={{ backgroundColor: "var(--puzzle-color-surface-sunken)" }}
+      />
+    </Theme>,
+  );
+  const button = screen.getByRole("button", { name: "Outline" });
+  button.style.setProperty("--puzzle-radius-lg", "initial");
+  button.style.setProperty("--puzzle-color-background", "rgb(255 0 0)");
+
+  const rootFontSize = Number.parseFloat(
+    getComputedStyle(document.documentElement).fontSize,
+  );
+  const initialStyles = getComputedStyle(button);
+
+  expect(initialStyles.color).toBe(
+    getComputedStyle(screen.getByTestId("outline-text-token")).color,
+  );
+  expect(initialStyles.borderTopColor).toBe(
+    getComputedStyle(screen.getByTestId("outline-border-token")).color,
+  );
+  expect(initialStyles.backdropFilter).toBe(
+    `blur(${rootFontSize * 0.75}px)`,
+  );
+  expect(initialStyles.backgroundColor).toContain("0.05");
+
+  await userEvent.hover(button);
+
+  const hoverStyles = getComputedStyle(button);
+  expect(hoverStyles.color).toBe(
+    getComputedStyle(screen.getByTestId("outline-text-token")).color,
+  );
+  expect(hoverStyles.backgroundColor).toBe(
+    getComputedStyle(screen.getByTestId("outline-surface-token")).backgroundColor,
+  );
+});
+
 for (const theme of ["light", "dark"] as const) {
   for (const variant of ["primary", "secondary"] as const) {
     it(`changes only the ${variant} background on hover in ${theme} mode`, async () => {

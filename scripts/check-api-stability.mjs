@@ -83,15 +83,28 @@ for (const component of components) {
 }
 
 const inventorySummary =
-  /249 APIs: 248 Stable and `SectionHeader` Beta/.test(audit);
+  /250 APIs: 248 Stable and two Beta:\s+`SectionHeader` and\s+`PiecesLibrary`/.test(
+    audit,
+  );
 
 if (!inventorySummary) {
-  throw new Error("API stability audit must summarize all 249 component APIs.");
+  throw new Error("API stability audit must summarize all 250 component APIs.");
 }
 
-if (piecesRegistry.components.length !== 131) {
+const piecesLibrary = piecesRegistry.components.find(
+  ({ name }) => name === "PiecesLibrary",
+);
+const canonicalPieces = piecesRegistry.components.filter(
+  ({ name }) => name !== "PiecesLibrary",
+);
+
+if (piecesLibrary === undefined) {
+  throw new Error("The PiecesLibrary utility must be included in the stability audit.");
+}
+
+if (canonicalPieces.length !== 131) {
   throw new Error(
-    `Expected 131 canonical Pieces components, found ${piecesRegistry.components.length}. Update the stability audit.`,
+    `Expected 131 canonical Pieces components, found ${canonicalPieces.length}. Update the stability audit.`,
   );
 }
 
@@ -105,36 +118,41 @@ if (
 
 if (
   !piecesInstructions.includes(
-    "All canonical public component APIs and published aliases are Stable",
+    "All canonical Piece component APIs and published aliases are Stable",
   )
 ) {
   throw new Error("Pieces AI instructions must classify its public component APIs as Stable.");
 }
 
 for (const component of piecesRegistry.components) {
+  const expectedStatus =
+    component.name === "PiecesLibrary" ? "Beta" : "Stable";
   const auditRow = audit
     .split("\n")
     .find((line) => line.startsWith(`| ${component.name} |`));
   const auditStatus = auditRow?.match(/\| (Experimental|Beta|Stable|Deprecated) \|/)?.[1];
-  if (auditStatus !== "Stable") {
+  if (auditStatus !== expectedStatus) {
     throw new Error(
-      `${component.name}: API stability audit says ${auditStatus ?? "no status"}, expected Stable.`,
+      `${component.name}: API stability audit says ${auditStatus ?? "no status"}, expected ${expectedStatus}.`,
     );
   }
 
   const page = read(component.documentation);
-  if (!page.includes("API maturity: Stable")) {
+  if (!page.includes(`API maturity: ${expectedStatus}`)) {
     throw new Error(
-      `${component.name}: component documentation must declare Stable maturity.`,
+      `${component.name}: component documentation must declare ${expectedStatus} maturity.`,
     );
   }
 }
 
-const piecesInventorySummary = /249 APIs: 248 Stable and `SectionHeader` Beta/.test(audit);
+const piecesInventorySummary =
+  /250 APIs: 248 Stable and two Beta:\s+`SectionHeader` and\s+`PiecesLibrary`/.test(
+    audit,
+  );
 if (!piecesInventorySummary) {
   throw new Error("API stability audit must summarize the complete UI and Pieces component inventory.");
 }
 
 console.log(
-  `Validated stability labels for 8 UI APIs and ${piecesRegistry.components.length} Pieces APIs across package, audit, and component documentation.`,
+  `Validated stability labels for 8 UI APIs, ${canonicalPieces.length} canonical Pieces, and PiecesLibrary across package, audit, and component documentation.`,
 );

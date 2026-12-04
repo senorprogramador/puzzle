@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-alert {
     --alert-color: var(--puzzle-color-info, #3b82f6);
     --alert-background: color-mix(in srgb, var(--alert-color) 10%, transparent);
@@ -141,4 +144,6 @@
     .puzzle-alert__close {
         transition: background-color 120ms ease;
     }
+}
+
 }

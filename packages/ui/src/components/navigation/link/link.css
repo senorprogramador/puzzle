@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-link {
     color: var(--puzzle-color-primary, #2563eb);
 
@@ -32,4 +35,6 @@
     .puzzle-link {
         transition: none;
     }
+}
+
 }

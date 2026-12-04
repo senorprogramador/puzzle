@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-page-layout {
     --puzzle-sticky-offset: 0px;
     --puzzle-page-content-direction: column;
@@ -101,4 +104,6 @@
         --puzzle-page-sidebar-left-order: -1;
         --puzzle-page-sidebar-right-order: 1;
     }
+}
+
 }

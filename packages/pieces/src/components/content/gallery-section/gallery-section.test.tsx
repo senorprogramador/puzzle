@@ -117,4 +117,18 @@ describe("GallerySection", () => {
       container.querySelectorAll(".puzzle-gallery-section__items > li"),
     ).toHaveLength(60);
   });
+
+  it("renders gallery items with empty or duplicate IDs", () => {
+    const invalidItems: GalleryItem[] = [
+      { ...images[0]!, id: "" },
+      { ...images[1]!, id: "" },
+      { ...images[0]!, id: "shared-id" },
+      { ...images[1]!, id: "shared-id" },
+    ];
+    const { container } = render(<GallerySection items={invalidItems} />);
+
+    expect(
+      container.querySelectorAll(".puzzle-gallery-section__items > li"),
+    ).toHaveLength(invalidItems.length);
+  });
 });

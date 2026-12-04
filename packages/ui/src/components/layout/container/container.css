@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-container {
     --_container-gutter: var(--puzzle-container-gutter, clamp(1rem, 3vw, 3rem));
 
@@ -23,4 +26,6 @@
 
 .puzzle-container--full {
     max-width: none;
+}
+
 }

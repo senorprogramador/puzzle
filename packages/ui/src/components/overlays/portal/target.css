@@ -1,3 +1,8 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-portal-target:empty {
     display: none;
+}
+
 }

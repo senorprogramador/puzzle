@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-checkbox {
     display: inline-flex;
     align-items: center;
@@ -169,4 +172,6 @@
     .puzzle-checkbox__indicator {
         transition: none;
     }
+}
+
 }

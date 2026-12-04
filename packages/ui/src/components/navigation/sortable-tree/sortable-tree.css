@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-sortable-tree__root {
   --puzzle-sortable-tree-indentation: var(--puzzle-space-4, 1rem);
   --puzzle-sortable-tree-row-height: var(--puzzle-space-9, 2.25rem);
@@ -179,4 +182,6 @@
     outline: 1px solid Highlight;
     outline-offset: -1px;
   }
+}
+
 }

@@ -56,6 +56,44 @@ describe("Section scoped colors (browser)", () => {
 });
 
 describe("Section width (browser)", () => {
+  it("extends themed section backgrounds beyond a centered container", () => {
+    const viewportWidth = window.innerWidth;
+    const containerWidth = Math.min(800, viewportWidth - 32);
+    const style: CSSProperties & Record<`--${string}`, string> = {
+      width: containerWidth,
+      marginInline: "auto",
+      "--puzzle-container-width": `${containerWidth}px`,
+      "--puzzle-container-gutter": "0px",
+      "--puzzle-color-primary": "#123456",
+    };
+
+    render(
+      <div style={style}>
+        <div className="puzzle-container">
+          <Section theme="primary">
+            <span>Contained themed section</span>
+          </Section>
+        </div>
+      </div>,
+    );
+
+    const section = screen
+      .getByText("Contained themed section")
+      .closest(".puzzle-section")!;
+    const sectionBounds = section.getBoundingClientRect();
+    const background = getComputedStyle(section, "::before");
+    const backgroundLeft =
+      sectionBounds.left + Number.parseFloat(background.left);
+
+    expect(sectionBounds.width).toBe(containerWidth);
+    expect(Number.parseFloat(background.width)).toBeCloseTo(viewportWidth);
+    expect(backgroundLeft).toBeCloseTo(0);
+    expect(backgroundLeft + Number.parseFloat(background.width)).toBeCloseTo(
+      viewportWidth,
+    );
+    expect(background.backgroundColor).toBe("rgb(18, 52, 86)");
+  });
+
   for (const width of [320, 1200]) {
     it(`fills the parent width and constrains default section content in a ${width}px parent`, () => {
       const style: CSSProperties & Record<`--${string}`, string> = {

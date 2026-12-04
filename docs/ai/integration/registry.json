@@ -3,7 +3,7 @@
   "packages": [
     {
       "name": "@puzzle-ui/auth",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "instructionVersion": 1,
       "files": [
         "ai/manifest.json",
@@ -18,7 +18,7 @@
     },
     {
       "name": "@puzzle-ui/cms",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "instructionVersion": 1,
       "files": [
         "ai/manifest.json",
@@ -32,7 +32,7 @@
     },
     {
       "name": "@puzzle-ui/commerce",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "instructionVersion": 1,
       "files": [
         "ai/manifest.json",
@@ -44,7 +44,7 @@
     },
     {
       "name": "@puzzle-ui/core",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "instructionVersion": 1,
       "files": [
         "ai/manifest.json",
@@ -56,7 +56,7 @@
     },
     {
       "name": "@puzzle-ui/create",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "instructionVersion": 1,
       "files": [
         "ai/manifest.json",
@@ -69,7 +69,7 @@
     },
     {
       "name": "@puzzle-ui/fullstack",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "instructionVersion": 1,
       "files": [
         "ai/manifest.json",
@@ -88,7 +88,7 @@
     },
     {
       "name": "@puzzle-ui/hooks",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "instructionVersion": 1,
       "files": [
         "ai/manifest.json",
@@ -102,7 +102,7 @@
     },
     {
       "name": "@puzzle-ui/i18n",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "instructionVersion": 1,
       "files": [
         "ai/manifest.json",
@@ -116,7 +116,7 @@
     },
     {
       "name": "@puzzle-ui/icons",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "instructionVersion": 1,
       "files": [
         "ai/manifest.json",
@@ -130,7 +130,7 @@
     },
     {
       "name": "@puzzle-ui/media",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "instructionVersion": 1,
       "files": [
         "ai/manifest.json",
@@ -144,7 +144,7 @@
     },
     {
       "name": "@puzzle-ui/media-cloudflare",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "instructionVersion": 1,
       "files": [
         "ai/manifest.json",
@@ -158,7 +158,7 @@
     },
     {
       "name": "@puzzle-ui/payment-providers",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "instructionVersion": 1,
       "files": [
         "ai/manifest.json",
@@ -170,7 +170,7 @@
     },
     {
       "name": "@puzzle-ui/pieces",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "instructionVersion": 1,
       "files": [
         "ai/manifest.json",
@@ -182,11 +182,11 @@
         "@puzzle-ui/ui"
       ],
       "documentationUrl": "https://puzzle-ui.com/docs/pieces",
-      "contentHash": "97a902c18672b7d571c98e1cfe9e4297d23c2982163b871229731e3ee10ee8f8"
+      "contentHash": "782803aeae61453b0e0f2b7ff4b1f929eb457b92725d9c57bcc2d7c11b49aee1"
     },
     {
       "name": "@puzzle-ui/seo",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "instructionVersion": 1,
       "files": [
         "ai/manifest.json",
@@ -194,11 +194,11 @@
       ],
       "instructionDependencies": [],
       "documentationUrl": "https://puzzle-ui.com/docs/seo",
-      "contentHash": "398e02ac3529ba52ec4892a85649bfe9b5e59f6938084fa13e3bd1f12e0399e5"
+      "contentHash": "98f24eda854027719cb3f160529da211f521c60ae2ffa621f9d4b5d88001a068"
     },
     {
       "name": "@puzzle-ui/session",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "instructionVersion": 1,
       "files": [
         "ai/manifest.json",
@@ -212,7 +212,7 @@
     },
     {
       "name": "@puzzle-ui/storage",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "instructionVersion": 1,
       "files": [
         "ai/manifest.json",
@@ -224,7 +224,7 @@
     },
     {
       "name": "@puzzle-ui/storage-d1",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "instructionVersion": 1,
       "files": [
         "ai/manifest.json",
@@ -238,7 +238,7 @@
     },
     {
       "name": "@puzzle-ui/storage-mongodb",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "instructionVersion": 1,
       "files": [
         "ai/manifest.json",
@@ -252,7 +252,7 @@
     },
     {
       "name": "@puzzle-ui/theme",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "instructionVersion": 1,
       "files": [
         "ai/manifest.json",
@@ -266,7 +266,7 @@
     },
     {
       "name": "@puzzle-ui/ui",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "instructionVersion": 1,
       "files": [
         "ai/manifest.json",
@@ -276,7 +276,7 @@
         "@puzzle-ui/theme"
       ],
       "documentationUrl": "https://puzzle-ui.com/docs/ui",
-      "contentHash": "3fb2fccd28e198c49e8b301f92f170a0c84b67a58aaee9b9d93ef7fe6628195b"
+      "contentHash": "f6c948089e0a4d234079b8b231abda32a737c97bade832662859a726d039735b"
     }
   ]
 }

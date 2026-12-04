@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-image-box {
     box-sizing: border-box;
     display: grid;
@@ -206,4 +209,6 @@
     .puzzle-image-box__view-all:focus-visible {
         outline-color: Highlight;
     }
+}
+
 }

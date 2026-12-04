@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-backdrop {
     position: fixed;
     inset: 0;
@@ -9,4 +12,6 @@
 
     background-color: var(--puzzle-overlay-backdrop, rgb(0 0 0 / 0.35));
     backdrop-filter: blur(var(--puzzle-overlay-backdrop-blur, 2px));
+}
+
 }

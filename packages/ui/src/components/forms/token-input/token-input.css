@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-token-input {
     display: flex;
     flex-direction: column;
@@ -174,4 +177,6 @@
     .puzzle-token-input__slot {
         transition: none;
     }
+}
+
 }

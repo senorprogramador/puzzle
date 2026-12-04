@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 /* Root */
 
 .puzzle-radio-group {
@@ -278,4 +281,6 @@
     .puzzle-radio__control::after {
         transition: none;
     }
+}
+
 }

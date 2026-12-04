@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-command {
     display: flex;
     flex-direction: column;
@@ -165,4 +168,6 @@
         transition: none;
         animation: none;
     }
+}
+
 }

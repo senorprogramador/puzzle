@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-collapsable-sidebar {
     --puzzle-sidebar-collapsed-width: 3.5rem;
     --puzzle-sidebar-expanded-max-width: 20rem;
@@ -323,4 +326,6 @@
     .puzzle-collapsable-sidebar__group-label {
         transition: none;
     }
+}
+
 }

@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-badge {
     position: relative;
     display: flex;
@@ -104,4 +107,6 @@
 .puzzle-badge.puzzle-badge-standalone > .puzzle-badge-indicator {
     position: static;
     transform: none;
+}
+
 }

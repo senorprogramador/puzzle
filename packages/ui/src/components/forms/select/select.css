@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-select {
     --puzzle-select-height: 2.5rem;
     --puzzle-select-padding: var(--puzzle-space-3, 0.75rem);
@@ -448,4 +451,6 @@
     .puzzle-select__option {
         transition: none;
     }
+}
+
 }

@@ -1,3 +1,5 @@
+@layer theme, base, components, utilities;
+
 /* Light scheme defaults */
 
 :root {
@@ -129,6 +131,7 @@
 
 /* Typography utility classes */
 
+@layer components {
 :root .puzzle-typography-display1,
 :root .puzzle-typography-display2,
 :root .puzzle-typography-headline1,
@@ -248,4 +251,5 @@
     font-weight: var(--puzzle-font-weight-overline, inherit);
     line-height: var(--puzzle-font-line-height-overline, inherit);
     letter-spacing: var(--puzzle-font-letter-spacing-overline, inherit);
+}
 }

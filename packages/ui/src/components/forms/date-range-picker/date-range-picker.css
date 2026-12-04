@@ -1,3 +1,6 @@
+@layer theme, base, components, utilities;
+
+@layer components {
 .puzzle-date-range-picker {
   --puzzle-date-range-picker-height: 2.5rem;
   --puzzle-date-range-picker-padding: var(--puzzle-space-3, 0.75rem);
@@ -298,4 +301,6 @@
   .puzzle-date-range-picker[data-months="2"] .puzzle-date-range-picker__month:nth-child(2) {
     display: none;
   }
+}
+
 }

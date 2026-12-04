@@ -8,6 +8,11 @@ const components: TreeViewItem = {
   label: "Components",
   children: [
     {
+      id: "pieces-library",
+      label: "Pieces Library",
+      href: `${componentsFolder}/library`,
+    },
+    {
       id: "pieces-site-chrome",
       label: "Navigation & Site Chrome",
       href: `${componentsFolder}/navigation-site-chrome`,
