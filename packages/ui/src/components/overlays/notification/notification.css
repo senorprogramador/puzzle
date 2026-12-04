@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-notification-viewport {
+:where(.puzzle-notification-viewport) {
     position: fixed;
     z-index: var(--puzzle-z-index-toast, 600);
 
@@ -20,39 +20,39 @@
     padding-bottom: env(safe-area-inset-bottom, 0);
 }
 
-.puzzle-notification-viewport--top-left {
+:where(.puzzle-notification-viewport--top-left) {
     top: calc(1rem + env(safe-area-inset-top, 0px));
     left: 1rem;
 }
 
-.puzzle-notification-viewport--top-center {
+:where(.puzzle-notification-viewport--top-center) {
     top: calc(1rem + env(safe-area-inset-top, 0px));
     left: 50%;
     translate: -50% 0;
 }
 
-.puzzle-notification-viewport--top-right {
+:where(.puzzle-notification-viewport--top-right) {
     top: calc(1rem + env(safe-area-inset-top, 0px));
     right: 1rem;
 }
 
-.puzzle-notification-viewport--bottom-left {
+:where(.puzzle-notification-viewport--bottom-left) {
     bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
     left: 1rem;
 }
 
-.puzzle-notification-viewport--bottom-center {
+:where(.puzzle-notification-viewport--bottom-center) {
     bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
     left: 50%;
     translate: -50% 0;
 }
 
-.puzzle-notification-viewport--bottom-right {
+:where(.puzzle-notification-viewport--bottom-right) {
     bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
     right: 1rem;
 }
 
-.puzzle-notification {
+:where(.puzzle-notification) {
     display: flex;
     align-items: flex-start;
     gap: var(--puzzle-space-3, 0.75rem);
@@ -74,7 +74,7 @@
     animation: puzzle-notification-enter 180ms ease-out both;
 }
 
-.puzzle-notification__icon {
+:where(.puzzle-notification__icon) {
     display: inline-flex;
     flex: 0 0 auto;
     align-items: center;
@@ -87,39 +87,39 @@
     color: var(--puzzle-notification-accent);
 }
 
-.puzzle-notification__icon svg,
-.puzzle-notification__close svg {
+:where(.puzzle-notification__icon svg),
+:where(.puzzle-notification__close svg) {
     width: 100%;
     height: 100%;
 }
 
-.puzzle-notification--success {
+:where(.puzzle-notification--success) {
     --puzzle-notification-accent: var(--puzzle-color-success, #15803d);
 }
 
-.puzzle-notification--info {
+:where(.puzzle-notification--info) {
     --puzzle-notification-accent: var(--puzzle-color-info, #2563eb);
 }
 
-.puzzle-notification--warning {
+:where(.puzzle-notification--warning) {
     --puzzle-notification-accent: var(--puzzle-color-warning, #b45309);
 }
 
-.puzzle-notification--error {
+:where(.puzzle-notification--error) {
     --puzzle-notification-accent: var(--puzzle-color-danger, #dc2626);
 }
 
-.puzzle-notification__content {
+:where(.puzzle-notification__content) {
     flex: 1 1 auto;
     min-width: 0;
 }
 
-.puzzle-notification__title {
+:where(.puzzle-notification__title) {
     font-weight: var(--puzzle-font-weight-semibold, 600);
     line-height: var(--puzzle-font-line-height-normal, 1.5);
 }
 
-.puzzle-notification__description {
+:where(.puzzle-notification__description) {
     margin-top: var(--puzzle-space-1, 0.25rem);
 
     color: var(--puzzle-color-text-muted, #666);
@@ -127,7 +127,7 @@
     line-height: var(--puzzle-font-line-height-normal, 1.5);
 }
 
-.puzzle-notification__action {
+:where(.puzzle-notification__action) {
     margin-top: var(--puzzle-space-2, 0.5rem);
     padding: 0;
 
@@ -140,7 +140,7 @@
     cursor: pointer;
 }
 
-.puzzle-notification__close {
+:where(.puzzle-notification__close) {
     display: inline-flex;
     flex: 0 0 auto;
     align-items: center;
@@ -159,13 +159,13 @@
     cursor: pointer;
 }
 
-.puzzle-notification__close:hover {
+:where(.puzzle-notification__close:hover) {
     color: var(--puzzle-color-text, #171717);
     background: var(--puzzle-color-surface-sunken, #f1eee6);
 }
 
-.puzzle-notification__action:focus-visible,
-.puzzle-notification__close:focus-visible {
+:where(.puzzle-notification__action:focus-visible),
+:where(.puzzle-notification__close:focus-visible) {
     outline: 2px solid var(--puzzle-color-ring, #2563eb);
     outline-offset: 2px;
 }
@@ -183,13 +183,13 @@
 }
 
 @media (max-width: 480px) {
-    .puzzle-notification-viewport {
+    :where(.puzzle-notification-viewport) {
         width: calc(100vw - 2rem);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .puzzle-notification {
+    :where(.puzzle-notification) {
         animation: none;
     }
 }

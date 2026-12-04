@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-container {
+:where(.puzzle-container) {
     --_container-gutter: var(--puzzle-container-gutter, clamp(1rem, 3vw, 3rem));
 
     box-sizing: border-box;
@@ -12,19 +12,19 @@
     min-width: 0;
 }
 
-.puzzle-container--container {
+:where(.puzzle-container--container) {
     max-width: var(--puzzle-container-width, 80rem);
 }
 
-.puzzle-container--content {
+:where(.puzzle-container--content) {
     max-width: var(--puzzle-content-width, 64rem);
 }
 
-.puzzle-container--prose {
+:where(.puzzle-container--prose) {
     max-width: var(--puzzle-prose-width, 65ch);
 }
 
-.puzzle-container--full {
+:where(.puzzle-container--full) {
     max-width: none;
 }
 

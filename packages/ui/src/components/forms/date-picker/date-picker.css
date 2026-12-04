@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-date-picker {
+:where(.puzzle-date-picker) {
     --puzzle-date-picker-height: 2.5rem;
     --puzzle-date-picker-padding: var(--puzzle-space-3, 0.75rem);
     --puzzle-date-picker-font-size: var(--puzzle-font-size-sm, 0.875rem);
@@ -15,89 +15,89 @@
     font-family: inherit;
 }
 
-/* Responsive sizes */
+:where(/* Responsive sizes */
 
-.puzzle-date-picker[data-size-mobile="sm"] {
+.puzzle-date-picker[data-size-mobile="sm"]) {
     --puzzle-date-picker-height: 2rem;
     --puzzle-date-picker-padding: var(--puzzle-space-2, 0.5rem);
     --puzzle-date-picker-font-size: var(--puzzle-font-size-xs, 0.75rem);
 }
 
-.puzzle-date-picker[data-size-mobile="md"] {
+:where(.puzzle-date-picker[data-size-mobile="md"]) {
     --puzzle-date-picker-height: 2.5rem;
     --puzzle-date-picker-padding: var(--puzzle-space-3, 0.75rem);
     --puzzle-date-picker-font-size: var(--puzzle-font-size-sm, 0.875rem);
 }
 
-.puzzle-date-picker[data-size-mobile="lg"] {
+:where(.puzzle-date-picker[data-size-mobile="lg"]) {
     --puzzle-date-picker-height: 3rem;
     --puzzle-date-picker-padding: var(--puzzle-space-4, 1rem);
     --puzzle-date-picker-font-size: var(--puzzle-font-size-base, 1rem);
 }
 
 @media (min-width: 768px) {
-    .puzzle-date-picker[data-size-tablet="sm"] {
+    :where(.puzzle-date-picker[data-size-tablet="sm"]) {
         --puzzle-date-picker-height: 2rem;
         --puzzle-date-picker-padding: var(--puzzle-space-2, 0.5rem);
         --puzzle-date-picker-font-size: var(--puzzle-font-size-xs, 0.75rem);
     }
 
-    .puzzle-date-picker[data-size-tablet="md"] {
+    :where(.puzzle-date-picker[data-size-tablet="md"]) {
         --puzzle-date-picker-height: 2.5rem;
         --puzzle-date-picker-padding: var(--puzzle-space-3, 0.75rem);
         --puzzle-date-picker-font-size: var(--puzzle-font-size-sm, 0.875rem);
     }
 
-    .puzzle-date-picker[data-size-tablet="lg"] {
+    :where(.puzzle-date-picker[data-size-tablet="lg"]) {
         --puzzle-date-picker-height: 3rem;
         --puzzle-date-picker-padding: var(--puzzle-space-4, 1rem);
         --puzzle-date-picker-font-size: var(--puzzle-font-size-base, 1rem);
     }
 
-    .puzzle-date-picker[data-full-width-tablet="true"] {
+    :where(.puzzle-date-picker[data-full-width-tablet="true"]) {
         width: 100%;
     }
 
-    .puzzle-date-picker[data-full-width-tablet="false"] {
+    :where(.puzzle-date-picker[data-full-width-tablet="false"]) {
         width: auto;
     }
 }
 
 @media (min-width: 1024px) {
-    .puzzle-date-picker[data-size-desktop="sm"] {
+    :where(.puzzle-date-picker[data-size-desktop="sm"]) {
         --puzzle-date-picker-height: 2rem;
         --puzzle-date-picker-padding: var(--puzzle-space-2, 0.5rem);
         --puzzle-date-picker-font-size: var(--puzzle-font-size-xs, 0.75rem);
     }
 
-    .puzzle-date-picker[data-size-desktop="md"] {
+    :where(.puzzle-date-picker[data-size-desktop="md"]) {
         --puzzle-date-picker-height: 2.5rem;
         --puzzle-date-picker-padding: var(--puzzle-space-3, 0.75rem);
         --puzzle-date-picker-font-size: var(--puzzle-font-size-sm, 0.875rem);
     }
 
-    .puzzle-date-picker[data-size-desktop="lg"] {
+    :where(.puzzle-date-picker[data-size-desktop="lg"]) {
         --puzzle-date-picker-height: 3rem;
         --puzzle-date-picker-padding: var(--puzzle-space-4, 1rem);
         --puzzle-date-picker-font-size: var(--puzzle-font-size-base, 1rem);
     }
 
-    .puzzle-date-picker[data-full-width-desktop="true"] {
+    :where(.puzzle-date-picker[data-full-width-desktop="true"]) {
         width: 100%;
     }
 
-    .puzzle-date-picker[data-full-width-desktop="false"] {
+    :where(.puzzle-date-picker[data-full-width-desktop="false"]) {
         width: auto;
     }
 }
 
-.puzzle-date-picker[data-full-width-mobile="true"] {
+:where(.puzzle-date-picker[data-full-width-mobile="true"]) {
     width: 100%;
 }
 
-/* Label */
+:where(/* Label */
 
-.puzzle-date-picker__label {
+.puzzle-date-picker__label) {
     display: block;
 
     color: var(--puzzle-color-text);
@@ -106,12 +106,12 @@
     line-height: var(--puzzle-font-line-height-body2, 1.4);
 }
 
-.puzzle-date-picker__required {
+:where(.puzzle-date-picker__required) {
     margin-inline-start: 0.2em;
     color: var(--puzzle-color-danger);
 }
 
-.puzzle-date-picker__required-description {
+:where(.puzzle-date-picker__required-description) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -123,9 +123,9 @@
     border: 0;
 }
 
-/* Control */
+:where(/* Control */
 
-.puzzle-date-picker__control {
+.puzzle-date-picker__control) {
     display: flex;
     align-items: center;
     gap: var(--puzzle-space-1, 0.25rem);
@@ -134,7 +134,7 @@
     min-width: 0;
 }
 
-.puzzle-date-picker__trigger {
+:where(.puzzle-date-picker__trigger) {
     box-sizing: border-box;
 
     display: inline-flex;
@@ -168,28 +168,28 @@
         box-shadow var(--puzzle-duration-fast, 150ms) ease;
 }
 
-.puzzle-date-picker__trigger:hover:not(:disabled) {
+:where(.puzzle-date-picker__trigger:hover:not(:disabled)) {
     border-color: var(--puzzle-color-border-strong, var(--puzzle-color-border));
 }
 
-.puzzle-date-picker[data-open="true"] .puzzle-date-picker__trigger {
+:where(.puzzle-date-picker[data-open="true"] .puzzle-date-picker__trigger) {
     border-color: var(--puzzle-color-primary);
 }
 
-.puzzle-date-picker__trigger:focus-visible {
+:where(.puzzle-date-picker__trigger:focus-visible) {
     outline: 2px solid var(--puzzle-color-ring);
     outline-offset: 2px;
 }
 
-.puzzle-date-picker[data-invalid="true"] .puzzle-date-picker__trigger {
+:where(.puzzle-date-picker[data-invalid="true"] .puzzle-date-picker__trigger) {
     border-color: var(--puzzle-color-danger);
 }
 
-.puzzle-date-picker[data-invalid="true"] .puzzle-date-picker__trigger:focus-visible {
+:where(.puzzle-date-picker[data-invalid="true"] .puzzle-date-picker__trigger:focus-visible) {
     outline-color: var(--puzzle-color-danger);
 }
 
-.puzzle-date-picker__value {
+:where(.puzzle-date-picker__value) {
     display: block;
     flex: 1 1 auto;
 
@@ -199,13 +199,13 @@
     white-space: nowrap;
 }
 
-.puzzle-date-picker__placeholder {
+:where(.puzzle-date-picker__placeholder) {
     color: var(--puzzle-color-text-muted);
 }
 
-/* Calendar icon */
+:where(/* Calendar icon */
 
-.puzzle-date-picker__calendar-icon {
+.puzzle-date-picker__calendar-icon) {
     position: relative;
     display: block;
     flex: 0 0 1rem;
@@ -219,7 +219,7 @@
     opacity: 0.7;
 }
 
-.puzzle-date-picker__calendar-icon::before {
+:where(.puzzle-date-picker__calendar-icon)::before {
     position: absolute;
     top: 0.25rem;
     inset-inline: 0;
@@ -230,7 +230,7 @@
     content: "";
 }
 
-.puzzle-date-picker__calendar-icon::after {
+:where(.puzzle-date-picker__calendar-icon)::after {
     position: absolute;
     top: -0.2rem;
     inset-inline: 0.2rem;
@@ -241,9 +241,9 @@
     content: "";
 }
 
-/* Calendar popout */
+:where(/* Calendar popout */
 
-.puzzle-popout__content.puzzle-date-picker__popover {
+.puzzle-popout__content.puzzle-date-picker__popover) {
     box-sizing: border-box;
 
     width: 19rem;
@@ -254,9 +254,9 @@
     overflow: visible;
 }
 
-/* Calendar surface */
+:where(/* Calendar surface */
 
-.puzzle-date-picker__calendar {
+.puzzle-date-picker__calendar) {
     display: flex;
     flex-direction: column;
     gap: var(--puzzle-space-3, 0.75rem);
@@ -267,16 +267,16 @@
     font-size: var(--puzzle-font-size-sm, 0.875rem);
 }
 
-/* Month header */
+:where(/* Month header */
 
-.puzzle-date-picker__header {
+.puzzle-date-picker__header) {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--puzzle-space-2, 0.5rem);
 }
 
-.puzzle-date-picker__month {
+:where(.puzzle-date-picker__month) {
     flex: 1 1 auto;
     min-width: 0;
 
@@ -287,7 +287,7 @@
     text-transform: capitalize;
 }
 
-.puzzle-date-picker__navigation {
+:where(.puzzle-date-picker__navigation) {
     box-sizing: border-box;
 
     display: grid;
@@ -315,23 +315,23 @@
         color var(--puzzle-duration-fast, 150ms) ease;
 }
 
-.puzzle-date-picker__navigation:hover:not(:disabled) {
+:where(.puzzle-date-picker__navigation:hover:not(:disabled)) {
     background: var(--puzzle-color-surface-sunken);
 }
 
-.puzzle-date-picker__navigation:focus-visible {
+:where(.puzzle-date-picker__navigation:focus-visible) {
     outline: 2px solid var(--puzzle-color-ring);
     outline-offset: 2px;
 }
 
-.puzzle-date-picker__navigation:disabled {
+:where(.puzzle-date-picker__navigation:disabled) {
     opacity: 0.35;
     cursor: not-allowed;
 }
 
-/* Calendar grid */
+:where(/* Calendar grid */
 
-.puzzle-date-picker__grid {
+.puzzle-date-picker__grid) {
     width: 100%;
 
     border-collapse: separate;
@@ -340,7 +340,7 @@
     table-layout: fixed;
 }
 
-.puzzle-date-picker__grid th {
+:where(.puzzle-date-picker__grid th) {
     height: 2rem;
     padding: 0;
 
@@ -351,16 +351,16 @@
     text-align: center;
 }
 
-.puzzle-date-picker__cell {
+:where(.puzzle-date-picker__cell) {
     height: 2.25rem;
     padding: 0;
 
     text-align: center;
 }
 
-/* Days */
+:where(/* Days */
 
-.puzzle-date-picker__day {
+.puzzle-date-picker__day) {
     box-sizing: border-box;
 
     display: grid;
@@ -390,11 +390,11 @@
         color var(--puzzle-duration-fast, 150ms) ease;
 }
 
-.puzzle-date-picker__day:hover:not(:disabled):not([data-selected="true"]) {
+:where(.puzzle-date-picker__day:hover:not(:disabled):not([data-selected="true"])) {
     background: var(--puzzle-color-surface-sunken);
 }
 
-.puzzle-date-picker__day:focus-visible {
+:where(.puzzle-date-picker__day:focus-visible) {
     position: relative;
     z-index: 1;
 
@@ -402,37 +402,37 @@
     outline-offset: -2px;
 }
 
-.puzzle-date-picker__day[data-today="true"] {
+:where(.puzzle-date-picker__day[data-today="true"]) {
     border-color: var(--puzzle-color-primary);
     font-weight: var(--puzzle-font-weight-semibold, 600);
 }
 
-.puzzle-date-picker__day[data-selected="true"] {
+:where(.puzzle-date-picker__day[data-selected="true"]) {
     border-color: var(--puzzle-color-primary);
     color: var(--puzzle-color-primary-foreground);
     background: var(--puzzle-color-primary);
     font-weight: var(--puzzle-font-weight-semibold, 600);
 }
 
-.puzzle-date-picker__day[data-outside-month="true"] {
+:where(.puzzle-date-picker__day[data-outside-month="true"]) {
     color: var(--puzzle-color-text-muted);
     opacity: 0.65;
 }
 
-.puzzle-date-picker__day[data-selected="true"][data-outside-month="true"] {
+:where(.puzzle-date-picker__day[data-selected="true"][data-outside-month="true"]) {
     color: var(--puzzle-color-primary-foreground);
     opacity: 1;
 }
 
-.puzzle-date-picker__day:disabled {
+:where(.puzzle-date-picker__day:disabled) {
     color: var(--puzzle-color-text-subtle);
     opacity: 0.35;
     cursor: not-allowed;
 }
 
-/* Empty calendar */
+:where(/* Empty calendar */
 
-.puzzle-date-picker__empty {
+.puzzle-date-picker__empty) {
     padding: var(--puzzle-space-2, 0.5rem);
 
     color: var(--puzzle-color-text-muted);
@@ -440,9 +440,9 @@
     text-align: center;
 }
 
-/* Footer */
+:where(/* Footer */
 
-.puzzle-date-picker__footer {
+.puzzle-date-picker__footer) {
     display: flex;
     justify-content: flex-end;
 
@@ -450,7 +450,7 @@
     border-top: 1px solid var(--puzzle-color-border);
 }
 
-.puzzle-date-picker__today {
+:where(.puzzle-date-picker__today) {
     min-height: 2rem;
     padding-inline: var(--puzzle-space-2, 0.5rem);
 
@@ -467,23 +467,23 @@
     cursor: pointer;
 }
 
-.puzzle-date-picker__today:hover:not(:disabled) {
+:where(.puzzle-date-picker__today:hover:not(:disabled)) {
     background: var(--puzzle-color-surface-sunken);
 }
 
-.puzzle-date-picker__today:focus-visible {
+:where(.puzzle-date-picker__today:focus-visible) {
     outline: 2px solid var(--puzzle-color-ring);
     outline-offset: 2px;
 }
 
-.puzzle-date-picker__today:disabled {
+:where(.puzzle-date-picker__today:disabled) {
     opacity: 0.4;
     cursor: not-allowed;
 }
 
-/* Clear button */
+:where(/* Clear button */
 
-.puzzle-date-picker__clear {
+.puzzle-date-picker__clear) {
     box-sizing: border-box;
 
     display: grid;
@@ -507,49 +507,49 @@
     cursor: pointer;
 }
 
-.puzzle-date-picker__clear:hover:not(:disabled) {
+:where(.puzzle-date-picker__clear:hover:not(:disabled)) {
     color: var(--puzzle-color-text);
     background: var(--puzzle-color-surface-sunken);
 }
 
-.puzzle-date-picker__clear:focus-visible {
+:where(.puzzle-date-picker__clear:focus-visible) {
     outline: 2px solid var(--puzzle-color-ring);
     outline-offset: 2px;
 }
 
-.puzzle-date-picker__clear:disabled {
+:where(.puzzle-date-picker__clear:disabled) {
     opacity: 0.5;
     cursor: not-allowed;
 }
 
-/* Description and validation */
+:where(/* Description and validation */
 
-.puzzle-date-picker__description,
-.puzzle-date-picker__error {
+.puzzle-date-picker__description),
+:where(.puzzle-date-picker__error) {
     font-size: var(--puzzle-font-size-xs, 0.75rem);
     line-height: var(--puzzle-font-line-height-caption, 1.4);
 }
 
-.puzzle-date-picker__description {
+:where(.puzzle-date-picker__description) {
     color: var(--puzzle-color-text-muted);
 }
 
-.puzzle-date-picker__error {
+:where(.puzzle-date-picker__error) {
     color: var(--puzzle-color-danger);
 }
 
-/* Disabled control */
+:where(/* Disabled control */
 
-.puzzle-date-picker[data-disabled="true"] .puzzle-date-picker__trigger {
+.puzzle-date-picker[data-disabled="true"] .puzzle-date-picker__trigger) {
     color: var(--puzzle-color-text-muted);
     background: var(--puzzle-color-surface-sunken);
     opacity: 0.6;
     cursor: not-allowed;
 }
 
-/* Native form input */
+:where(/* Native form input */
 
-.puzzle-date-picker__native {
+.puzzle-date-picker__native) {
     position: absolute;
 
     width: 1px;
@@ -569,9 +569,9 @@
 /* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
-    .puzzle-date-picker__trigger,
-    .puzzle-date-picker__navigation,
-    .puzzle-date-picker__day {
+    :where(.puzzle-date-picker__trigger),
+    :where(.puzzle-date-picker__navigation),
+    :where(.puzzle-date-picker__day) {
         transition: none;
     }
 }
@@ -579,18 +579,18 @@
 /* High contrast */
 
 @media (forced-colors: active) {
-    .puzzle-date-picker__day[data-selected="true"] {
+    :where(.puzzle-date-picker__day[data-selected="true"]) {
         border: 2px solid Highlight;
         color: HighlightText;
         background: Highlight;
     }
 
-    .puzzle-date-picker__day[data-today="true"]:not([data-selected="true"]) {
+    :where(.puzzle-date-picker__day[data-today="true"]:not([data-selected="true"])) {
         border: 2px solid ButtonText;
     }
 
-    .puzzle-date-picker__day:focus-visible,
-    .puzzle-date-picker__trigger:focus-visible {
+    :where(.puzzle-date-picker__day:focus-visible),
+    :where(.puzzle-date-picker__trigger:focus-visible) {
         outline: 2px solid Highlight;
     }
 }

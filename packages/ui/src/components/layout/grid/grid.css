@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-grid {
+:where(.puzzle-grid) {
     display: grid;
     min-width: 0;
     grid-template-columns: var(--puzzle-grid-columns-mobile);
@@ -13,11 +13,11 @@
     grid-auto-flow: var(--puzzle-grid-auto-flow-mobile);
 }
 
-.puzzle-grid > * {
+:where(.puzzle-grid > *) {
     min-width: 0;
 }
 
-.puzzle-grid-item {
+:where(.puzzle-grid-item) {
     grid-column: var(--puzzle-grid-item-column-start-mobile) / var(--puzzle-grid-item-column-end-mobile);
     grid-row-end: var(--puzzle-grid-item-row-span-mobile);
     grid-row-start: var(--puzzle-grid-item-row-start-mobile);
@@ -26,7 +26,7 @@
 }
 
 @media (min-width: 768px) {
-    .puzzle-grid {
+    :where(.puzzle-grid) {
         grid-template-columns: var(--puzzle-grid-columns-tablet);
         grid-template-rows: var(--puzzle-grid-rows-tablet);
         row-gap: var(--puzzle-grid-row-gap-tablet);
@@ -36,7 +36,7 @@
         grid-auto-flow: var(--puzzle-grid-auto-flow-tablet);
     }
 
-    .puzzle-grid-item {
+    :where(.puzzle-grid-item) {
         grid-column: var(--puzzle-grid-item-column-start-tablet) / var(--puzzle-grid-item-column-end-tablet);
         grid-row-end: var(--puzzle-grid-item-row-span-tablet);
         grid-row-start: var(--puzzle-grid-item-row-start-tablet);
@@ -46,7 +46,7 @@
 }
 
 @media (min-width: 1024px) {
-    .puzzle-grid {
+    :where(.puzzle-grid) {
         grid-template-columns: var(--puzzle-grid-columns-desktop);
         grid-template-rows: var(--puzzle-grid-rows-desktop);
         row-gap: var(--puzzle-grid-row-gap-desktop);
@@ -56,7 +56,7 @@
         grid-auto-flow: var(--puzzle-grid-auto-flow-desktop);
     }
 
-    .puzzle-grid-item {
+    :where(.puzzle-grid-item) {
         grid-column: var(--puzzle-grid-item-column-start-desktop) / var(--puzzle-grid-item-column-end-desktop);
         grid-row-end: var(--puzzle-grid-item-row-span-desktop);
         grid-row-start: var(--puzzle-grid-item-row-start-desktop);

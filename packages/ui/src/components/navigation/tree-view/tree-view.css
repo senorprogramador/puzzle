@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-tree {
+:where(.puzzle-tree) {
   --puzzle-tree-indentation: var(--puzzle-space-4, 1rem);
   --puzzle-tree-row-height: var(--puzzle-space-8, 2rem);
   --puzzle-tree-toggle-size: var(--puzzle-space-6, 1.5rem);
@@ -22,7 +22,7 @@
   list-style: none;
 }
 
-.puzzle-tree__item {
+:where(.puzzle-tree__item) {
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -30,7 +30,7 @@
   outline: none;
 }
 
-.puzzle-tree__row {
+:where(.puzzle-tree__row) {
   display: flex;
   align-items: center;
   gap: var(--puzzle-space-1, 0.25rem);
@@ -48,45 +48,45 @@
     color var(--puzzle-tree-duration) var(--puzzle-tree-easing);
 }
 
-/*
+:where(/*
  * Puzzle Link supplies its own global link styles.
  * A linked TreeView row should retain the appearance of a normal tree row.
  */
-.puzzle-tree__row.puzzle-link,
-.puzzle-tree__row.puzzle-link:hover {
+.puzzle-tree__row.puzzle-link),
+:where(.puzzle-tree__row.puzzle-link:hover) {
   color: inherit;
   text-decoration: none;
 }
 
-.puzzle-tree__row.puzzle-link:active {
+:where(.puzzle-tree__row.puzzle-link:active) {
   opacity: 1;
 }
 
-.puzzle-tree__item:not([aria-disabled="true"]) > .puzzle-tree__row {
+:where(.puzzle-tree__item:not([aria-disabled="true"]) > .puzzle-tree__row) {
   cursor: pointer;
 }
 
-.puzzle-tree__item:not([aria-disabled="true"]):hover > .puzzle-tree__row {
+:where(.puzzle-tree__item:not([aria-disabled="true"]):hover > .puzzle-tree__row) {
   background: var(--puzzle-color-surface-sunken);
 }
 
-.puzzle-tree__item[data-selected="true"] > .puzzle-tree__row {
+:where(.puzzle-tree__item[data-selected="true"] > .puzzle-tree__row) {
   background: color-mix(in srgb, var(--puzzle-color-primary) 12%, transparent);
   color: var(--puzzle-color-text);
 }
 
-.puzzle-tree__item:focus-visible > .puzzle-tree__row {
+:where(.puzzle-tree__item:focus-visible > .puzzle-tree__row) {
   outline: 2px solid var(--puzzle-color-ring);
   outline-offset: -2px;
 }
 
-.puzzle-tree__item[aria-disabled="true"] > .puzzle-tree__row {
+:where(.puzzle-tree__item[aria-disabled="true"] > .puzzle-tree__row) {
   color: var(--puzzle-color-text-muted);
   cursor: default;
 }
 
-.puzzle-tree__toggle,
-.puzzle-tree__toggle-spacer {
+:where(.puzzle-tree__toggle),
+:where(.puzzle-tree__toggle-spacer) {
   display: inline-flex;
   flex: 0 0 var(--puzzle-tree-toggle-size);
   align-items: center;
@@ -95,14 +95,14 @@
   height: var(--puzzle-tree-toggle-size);
 }
 
-.puzzle-tree__toggle {
+:where(.puzzle-tree__toggle) {
   border-radius: var(--puzzle-radius-sm, 0.125rem);
   color: var(--puzzle-color-text-muted);
   cursor: pointer;
   font-weight: bold;
 }
 
-.puzzle-tree__toggle::before {
+:where(.puzzle-tree__toggle)::before {
   width: 0.375rem;
   height: 0.375rem;
   border: 0;
@@ -113,35 +113,35 @@
   transition: transform var(--puzzle-tree-duration) var(--puzzle-tree-easing);
 }
 
-.puzzle-tree__toggle[data-expanded="true"]::before {
+:where(.puzzle-tree__toggle[data-expanded="true"])::before {
   transform: translateY(-0.125rem) rotate(45deg);
 }
 
-.puzzle-tree__label,
-.puzzle-tree__label > a {
+:where(.puzzle-tree__label),
+:where(.puzzle-tree__label > a) {
   color: var(--puzzle-color-text);
 }
 
-.puzzle-tree__item
+:where(.puzzle-tree__item
   > .puzzle-tree__row:has(.puzzle-tree__toggle)
-  .puzzle-tree__label,
-.puzzle-tree__item[data-selected="true"]
+  .puzzle-tree__label),
+:where(.puzzle-tree__item[data-selected="true"]
   > .puzzle-tree__row
-  .puzzle-tree__label {
+  .puzzle-tree__label) {
   font-weight: bold;
 }
 
-.puzzle-tree__item[data-expanded="true"]
+:where(.puzzle-tree__item[data-expanded="true"]
   > .puzzle-tree__row
-  .puzzle-tree__toggle {
+  .puzzle-tree__toggle) {
   color: var(--puzzle-color-text);
 }
 
-.puzzle-tree__item[data-selected="true"] > .puzzle-tree__row {
+:where(.puzzle-tree__item[data-selected="true"] > .puzzle-tree__row) {
   background: color-mix(in srgb, var(--puzzle-color-primary) 8%, transparent);
 }
 
-.puzzle-tree__icon {
+:where(.puzzle-tree__icon) {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
@@ -151,13 +151,13 @@
   color: var(--puzzle-color-text-muted);
 }
 
-.puzzle-tree__icon > svg {
+:where(.puzzle-tree__icon > svg) {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.puzzle-tree__label {
+:where(.puzzle-tree__label) {
   display: block;
   flex: 1 1 auto;
   min-width: 0;
@@ -166,7 +166,7 @@
   white-space: nowrap;
 }
 
-.puzzle-tree__adornment {
+:where(.puzzle-tree__adornment) {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
@@ -175,7 +175,7 @@
   color: var(--puzzle-color-text-muted);
 }
 
-.puzzle-tree__group {
+:where(.puzzle-tree__group) {
   display: flex;
   flex-direction: column;
   gap: var(--puzzle-tree-row-gap);
@@ -188,7 +188,7 @@
   list-style: none;
 }
 
-.puzzle-tree__status-row {
+:where(.puzzle-tree__status-row) {
   padding-block: var(--puzzle-space-1, 0.25rem);
   padding-inline: var(--puzzle-space-3, 0.75rem);
   color: var(--puzzle-color-text-muted);
@@ -196,14 +196,14 @@
   list-style: none;
 }
 
-.puzzle-tree__status-row [role="status"] {
+:where(.puzzle-tree__status-row [role="status"]) {
   display: inline-flex;
   align-items: center;
   gap: var(--puzzle-space-2, 0.5rem);
 }
 
-.puzzle-tree__status-row:not(.puzzle-tree__status-row--error)
-  [role="status"]::before {
+:where(.puzzle-tree__status-row:not(.puzzle-tree__status-row--error)
+  [role="status"])::before {
   width: 0.75rem;
   height: 0.75rem;
   border: var(--puzzle-border-width-strong, 2px) solid
@@ -214,12 +214,12 @@
   animation: puzzle-tree-spin 0.8s linear infinite;
 }
 
-.puzzle-tree--sm {
+:where(.puzzle-tree--sm) {
   --puzzle-tree-row-height: var(--puzzle-space-7, 1.75rem);
   --puzzle-tree-row-gap: 0;
 }
 
-.puzzle-tree--md {
+:where(.puzzle-tree--md) {
   --puzzle-tree-row-height: var(--puzzle-space-8, 2rem);
 }
 
@@ -230,71 +230,71 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .puzzle-tree__row,
-  .puzzle-tree__toggle::before {
+  :where(.puzzle-tree__row),
+  :where(.puzzle-tree__toggle)::before {
     transition: none;
   }
 
-  .puzzle-tree__status-row:not(.puzzle-tree__status-row--error)
-    [role="status"]::before {
+  :where(.puzzle-tree__status-row:not(.puzzle-tree__status-row--error)
+    [role="status"])::before {
     animation: none;
     border-block-start-color: var(--puzzle-color-border-strong);
   }
 }
 
 @media (forced-colors: active) {
-  .puzzle-tree__item[data-selected="true"] > .puzzle-tree__row {
+  :where(.puzzle-tree__item[data-selected="true"] > .puzzle-tree__row) {
     outline: 1px solid Highlight;
     outline-offset: -1px;
   }
 
-  .puzzle-tree__toggle::before {
+  :where(.puzzle-tree__toggle)::before {
     border-color: ButtonText;
   }
 
-  .puzzle-tree__item[aria-disabled="true"] > .puzzle-tree__row {
+  :where(.puzzle-tree__item[aria-disabled="true"] > .puzzle-tree__row) {
     color: GrayText;
   }
 }
 
-:dir(rtl) .puzzle-tree__toggle::before {
+:where(:dir(rtl) .puzzle-tree__toggle)::before {
   transform: rotate(135deg);
 }
 
-:dir(rtl) .puzzle-tree__toggle[data-expanded="true"]::before {
+:where(:dir(rtl) .puzzle-tree__toggle[data-expanded="true"])::before {
   transform: translateY(-0.125rem) rotate(225deg);
 }
 
-/* Puzzle Link inside TreeView should behave like a normal tree row. */
-.puzzle-tree__row.puzzle-link,
-.puzzle-tree__row.puzzle-link:hover {
+:where(/* Puzzle Link inside TreeView should behave like a normal tree row. */
+.puzzle-tree__row.puzzle-link),
+:where(.puzzle-tree__row.puzzle-link:hover) {
   color: inherit;
   text-decoration: none;
 }
 
-.puzzle-tree__row.puzzle-link:active {
+:where(.puzzle-tree__row.puzzle-link:active) {
   opacity: 1;
 }
 
-/* Active route is distinct from ARIA selection. */
-.puzzle-tree__item[data-active="true"] > .puzzle-tree__row,
-.puzzle-tree__item:has(> .puzzle-tree__row[aria-current="page"])
-  > .puzzle-tree__row {
+:where(/* Active route is distinct from ARIA selection. */
+.puzzle-tree__item[data-active="true"] > .puzzle-tree__row),
+:where(.puzzle-tree__item:has(> .puzzle-tree__row[aria-current="page"])
+  > .puzzle-tree__row) {
   background: color-mix(in srgb, var(--puzzle-color-primary) 12%, transparent);
   color: var(--puzzle-color-text);
 }
 
-.puzzle-tree__item[data-active="true"] > .puzzle-tree__row .puzzle-tree__label,
-.puzzle-tree__item:has(> .puzzle-tree__row[aria-current="page"])
+:where(.puzzle-tree__item[data-active="true"] > .puzzle-tree__row .puzzle-tree__label),
+:where(.puzzle-tree__item:has(> .puzzle-tree__row[aria-current="page"])
   > .puzzle-tree__row
-  .puzzle-tree__label {
+  .puzzle-tree__label) {
   font-weight: bold;
 }
 
 @media (forced-colors: active) {
-  .puzzle-tree__item[data-active="true"] > .puzzle-tree__row,
-  .puzzle-tree__item:has(> .puzzle-tree__row[aria-current="page"])
-    > .puzzle-tree__row {
+  :where(.puzzle-tree__item[data-active="true"] > .puzzle-tree__row),
+  :where(.puzzle-tree__item:has(> .puzzle-tree__row[aria-current="page"])
+    > .puzzle-tree__row) {
     outline: 1px solid Highlight;
     outline-offset: -1px;
   }

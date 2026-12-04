@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-switch {
+:where(.puzzle-switch) {
     --puzzle-switch-width: 2.5rem;
     --puzzle-switch-height: 1.375rem;
     --puzzle-switch-thumb-size: 1rem;
@@ -19,20 +19,20 @@
     -webkit-tap-highlight-color: transparent;
 }
 
-.puzzle-switch--sm {
+:where(.puzzle-switch--sm) {
     --puzzle-switch-width: 2rem;
     --puzzle-switch-height: 1.125rem;
     --puzzle-switch-thumb-size: 0.75rem;
 }
 
-.puzzle-switch--disabled {
+:where(.puzzle-switch--disabled) {
     cursor: not-allowed;
     opacity: 0.6;
 }
 
-/* Native input */
+:where(/* Native input */
 
-.puzzle-switch__input {
+.puzzle-switch__input) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -46,9 +46,9 @@
     border: 0;
 }
 
-/* Switch control */
+:where(/* Switch control */
 
-.puzzle-switch__control {
+.puzzle-switch__control) {
     position: relative;
     display: inline-flex;
     flex: 0 0 auto;
@@ -69,7 +69,7 @@
         border-color var(--puzzle-duration-fast, 150ms) var(--puzzle-easing-standard, ease);
 }
 
-.puzzle-switch__control::after {
+:where(.puzzle-switch__control)::after {
     display: block;
     width: var(--puzzle-switch-thumb-size);
     height: var(--puzzle-switch-thumb-size);
@@ -85,30 +85,30 @@
         background-color var(--puzzle-duration-fast, 150ms) var(--puzzle-easing-standard, ease);
 }
 
-/* Checked */
+:where(/* Checked */
 
-.puzzle-switch__input:checked + .puzzle-switch__control {
+.puzzle-switch__input:checked + .puzzle-switch__control) {
     border-color: var(--puzzle-color-primary);
     background-color: var(--puzzle-color-primary);
 }
 
-.puzzle-switch__input:checked + .puzzle-switch__control::after {
+:where(.puzzle-switch__input:checked + .puzzle-switch__control)::after {
     background-color: var(--puzzle-color-primary-foreground);
 
     /* Account for the border and padding on both sides. */
     transform: translateX(calc(var(--puzzle-switch-width) - var(--puzzle-switch-thumb-size) - 6px));
 }
 
-/* Focus */
+:where(/* Focus */
 
-.puzzle-switch__input:focus-visible + .puzzle-switch__control {
+.puzzle-switch__input:focus-visible + .puzzle-switch__control) {
     outline: 2px solid var(--puzzle-color-ring);
     outline-offset: 2px;
 }
 
-/* Content */
+:where(/* Content */
 
-.puzzle-switch__content {
+.puzzle-switch__content) {
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -120,8 +120,8 @@
     line-height: var(--puzzle-font-line-height-body2, 1.5);
 }
 
-.puzzle-switch__description,
-.puzzle-switch__content--description-only {
+:where(.puzzle-switch__description),
+:where(.puzzle-switch__content--description-only) {
     color: var(--puzzle-color-text-muted);
     font-size: var(--puzzle-font-size-xs, 0.75rem);
     font-weight: var(--puzzle-font-weight-normal, 400);
@@ -131,46 +131,46 @@
 /* High contrast / forced colors */
 
 @media (forced-colors: active) {
-    .puzzle-switch--disabled {
+    :where(.puzzle-switch--disabled) {
         opacity: 1;
         color: GrayText;
     }
 
-    .puzzle-switch--disabled .puzzle-switch__content,
-    .puzzle-switch--disabled .puzzle-switch__description {
+    :where(.puzzle-switch--disabled .puzzle-switch__content),
+    :where(.puzzle-switch--disabled .puzzle-switch__description) {
         color: GrayText;
     }
 
-    .puzzle-switch__control {
+    :where(.puzzle-switch__control) {
         border-color: CanvasText;
         background-color: Canvas;
     }
 
-    .puzzle-switch__control::after {
+    :where(.puzzle-switch__control)::after {
         background-color: CanvasText;
         box-shadow: none;
     }
 
-    .puzzle-switch__input:checked + .puzzle-switch__control {
+    :where(.puzzle-switch__input:checked + .puzzle-switch__control) {
         border-color: Highlight;
         background-color: Highlight;
     }
 
-    .puzzle-switch__input:checked + .puzzle-switch__control::after {
+    :where(.puzzle-switch__input:checked + .puzzle-switch__control)::after {
         background-color: HighlightText;
     }
 
-    .puzzle-switch__input:disabled + .puzzle-switch__control,
-    .puzzle-switch__input:disabled:checked + .puzzle-switch__control {
+    :where(.puzzle-switch__input:disabled + .puzzle-switch__control),
+    :where(.puzzle-switch__input:disabled:checked + .puzzle-switch__control) {
         border-color: GrayText;
         background-color: Canvas;
     }
 
-    .puzzle-switch__input:disabled + .puzzle-switch__control::after {
+    :where(.puzzle-switch__input:disabled + .puzzle-switch__control)::after {
         background-color: GrayText;
     }
 
-    .puzzle-switch__input:focus-visible + .puzzle-switch__control {
+    :where(.puzzle-switch__input:focus-visible + .puzzle-switch__control) {
         outline-color: Highlight;
     }
 }

@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-avatar {
+:where(.puzzle-avatar) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -18,15 +18,15 @@
     container-type: inline-size;
 }
 
-.puzzle-avatar-square {
+:where(.puzzle-avatar-square) {
     border-radius: var(--puzzle-radius-md, 0.5rem);
 }
 
-.puzzle-avatar-circle {
+:where(.puzzle-avatar-circle) {
     border-radius: var(--puzzle-radius-full, 9999px);
 }
 
-.puzzle-avatar-initials {
+:where(.puzzle-avatar-initials) {
     font-size: clamp(0.5rem, 32cqw, 4rem);
     font-weight: var(--puzzle-font-weight-bold, 700);
     line-height: var(--puzzle-font-line-height-none, 1);

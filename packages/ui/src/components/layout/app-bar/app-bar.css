@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-app-bar {
+:where(.puzzle-app-bar) {
     top: 0;
     position: var(--puzzle-app-bar-sticky, sticky);
     flex-shrink: 0;
@@ -12,7 +12,7 @@
     border-bottom: 1px solid var(--puzzle-color-border);
 }
 
-.puzzle-app-bar__inner {
+:where(.puzzle-app-bar__inner) {
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -21,7 +21,7 @@
     padding: var(--puzzle-space-4, 1rem);
 }
 
-.puzzle-app-bar__brand {
+:where(.puzzle-app-bar__brand) {
     display: inline-flex;
     align-items: center;
     justify-self: start;
@@ -31,20 +31,20 @@
     text-decoration: none;
 }
 
-.puzzle-app-bar__title {
+:where(.puzzle-app-bar__title) {
     overflow: hidden;
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.puzzle-app-bar__navigation {
+:where(.puzzle-app-bar__navigation) {
     grid-column: 2;
     grid-row: 1;
     justify-self: center;
 }
 
-.puzzle-app-bar__list {
+:where(.puzzle-app-bar__list) {
     display: flex;
     align-items: center;
     gap: var(--puzzle-space-2, 0.5rem);
@@ -53,7 +53,7 @@
     list-style: none;
 }
 
-.puzzle-app-bar__link {
+:where(.puzzle-app-bar__link) {
     display: inline-flex;
     align-items: center;
     flex-direction: row;
@@ -69,7 +69,7 @@
         background-color var(--puzzle-duration-fast, 150ms) var(--puzzle-easing-standard, ease);
 }
 
-.puzzle-app-bar__link-icon {
+:where(.puzzle-app-bar__link-icon) {
     display: inline-flex;
     flex: 0 0 auto;
     align-items: center;
@@ -77,13 +77,13 @@
     color: inherit;
 }
 
-.puzzle-app-bar__link:hover,
-.puzzle-app-bar__link[aria-current="page"] {
+:where(.puzzle-app-bar__link:hover),
+:where(.puzzle-app-bar__link[aria-current="page"]) {
     color: var(--puzzle-color-text);
     background: var(--puzzle-color-surface);
 }
 
-.puzzle-app-bar__actions {
+:where(.puzzle-app-bar__actions) {
     display: flex;
     grid-column: 3;
     grid-row: 1;
@@ -93,14 +93,14 @@
     min-width: 0;
 }
 
-.puzzle-app-bar__trailing {
+:where(.puzzle-app-bar__trailing) {
     display: flex;
     align-items: center;
     gap: var(--puzzle-space-2, 0.5rem);
     min-width: 0;
 }
 
-.puzzle-app-bar__menu-button {
+:where(.puzzle-app-bar__menu-button) {
     display: none;
     align-items: center;
     justify-content: center;
@@ -114,34 +114,34 @@
     cursor: pointer;
 }
 
-.puzzle-app-bar__menu-button svg {
+:where(.puzzle-app-bar__menu-button svg) {
     width: 1.5rem;
     height: 1.5rem;
 }
 
-.puzzle-app-bar__drawer .puzzle-app-bar__menu-button span {
+:where(.puzzle-app-bar__drawer .puzzle-app-bar__menu-button span) {
     font: inherit;
     font-size: 1.75rem;
     line-height: var(--puzzle-font-line-height-none, 1);
 }
 
-.puzzle-app-bar__mobile {
+:where(.puzzle-app-bar__mobile) {
     display: none;
 }
 
-.puzzle-app-bar__drawer {
+:where(.puzzle-app-bar__drawer) {
     width: min(22rem, calc(100vw - 2.5rem));
 }
 
-.puzzle-app-bar__drawer > .puzzle-drawer__resize-bar {
+:where(.puzzle-app-bar__drawer > .puzzle-drawer__resize-bar) {
     display: none;
 }
 
-.puzzle-app-bar__drawer-navigation {
+:where(.puzzle-app-bar__drawer-navigation) {
     width: 100%;
 }
 
-.puzzle-app-bar__drawer .puzzle-app-bar__list {
+:where(.puzzle-app-bar__drawer .puzzle-app-bar__list) {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -151,7 +151,7 @@
     list-style: none;
 }
 
-.puzzle-app-bar__drawer .puzzle-app-bar__link {
+:where(.puzzle-app-bar__drawer .puzzle-app-bar__link) {
     display: flex;
     align-items: center;
     width: 100%;
@@ -161,60 +161,60 @@
     text-decoration: none;
 }
 
-.puzzle-app-bar__drawer .puzzle-app-bar__link:hover {
+:where(.puzzle-app-bar__drawer .puzzle-app-bar__link:hover) {
     background: var(--puzzle-color-surface-sunken);
 }
 
-.puzzle-app-bar a:focus-visible,
-.puzzle-app-bar button:focus-visible {
+:where(.puzzle-app-bar a:focus-visible),
+:where(.puzzle-app-bar button:focus-visible) {
     outline: 2px solid var(--puzzle-color-ring);
     outline-offset: 3px;
 }
 
 @media (max-width: 1023px) {
-    .puzzle-app-bar__navigation {
+    :where(.puzzle-app-bar__navigation) {
         display: none;
     }
 
-    .puzzle-app-bar__inner {
+    :where(.puzzle-app-bar__inner) {
         display: flex;
         justify-content: space-between;
     }
 
-    .puzzle-app-bar__actions {
+    :where(.puzzle-app-bar__actions) {
         display: flex;
         align-items: center;
         gap: var(--puzzle-space-2, 0.5rem);
         margin-left: auto;
     }
 
-    .puzzle-app-bar__menu-button {
+    :where(.puzzle-app-bar__menu-button) {
         display: inline-flex;
     }
 
-    .puzzle-app-bar__mobile {
+    :where(.puzzle-app-bar__mobile) {
         display: block;
     }
 
-    .puzzle-app-bar__list {
+    :where(.puzzle-app-bar__list) {
         flex-direction: column;
         align-items: stretch;
         gap: var(--puzzle-space-1, 0.25rem);
     }
 
-    .puzzle-app-bar__link {
+    :where(.puzzle-app-bar__link) {
         width: 100%;
         white-space: normal;
     }
 
-    .puzzle-app-bar__menu-button {
+    :where(.puzzle-app-bar__menu-button) {
         display: inline-flex;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .puzzle-app-bar__link,
-    .puzzle-app-bar__navigation {
+    :where(.puzzle-app-bar__link),
+    :where(.puzzle-app-bar__navigation) {
         transition: none;
     }
 }

@@ -59,6 +59,106 @@ it("shows a visible themed keyboard focus indicator", async () => {
   expect(parseFloat(getComputedStyle(button).outlineWidth)).toBeGreaterThan(0);
 });
 
+it("uses the customizable border-radius token with the theme radius as its default", () => {
+  render(
+    <Theme scope="local">
+      <div data-testid="radius-scope"><Button>Action</Button></div>
+      <span
+        data-testid="theme-radius"
+        style={{ borderRadius: "var(--puzzle-radius-md)" }}
+      />
+    </Theme>,
+  );
+  const button = screen.getByRole("button", { name: "Action" });
+  const themeRadius = getComputedStyle(screen.getByTestId("theme-radius"));
+
+  expect(getComputedStyle(button).borderRadius).toBe(themeRadius.borderRadius);
+
+  screen.getByTestId("radius-scope").style.setProperty("--puzzle-button-border-radius", "13px");
+  expect(getComputedStyle(button).borderRadius).toBe("13px");
+});
+
+it("uses the theme stylesheet default without a Theme provider", () => {
+  render(<Button>Action</Button>);
+
+  const styles = getComputedStyle(
+    screen.getByRole("button", { name: "Action" }),
+  );
+  expect(styles.borderRadius).toBe("6px");
+  expect(styles.gap).toBe("8px");
+  expect(styles.paddingLeft).toBe("16px");
+  expect(styles.paddingTop).toBe("0px");
+});
+
+it("preserves size-specific padding when the Theme paddingX token is unset", () => {
+  render(
+    <Theme scope="local">
+      <Button size="xs">Action</Button>
+      <span
+        data-testid="size-padding"
+        style={{ paddingLeft: "var(--puzzle-space-1, 0.5rem)" }}
+      />
+    </Theme>,
+  );
+
+  expect(
+    getComputedStyle(screen.getByRole("button", { name: "Action" }))
+      .paddingLeft,
+  ).toBe(getComputedStyle(screen.getByTestId("size-padding")).paddingLeft);
+});
+
+it("allows Theme tokens to override the button border radius", () => {
+  render(
+    <Theme scope="local" tokens={{ button: { borderRadius: "13px" } }}>
+      <Button>Action</Button>
+    </Theme>,
+  );
+
+  expect(
+    getComputedStyle(screen.getByRole("button", { name: "Action" }))
+      .borderRadius,
+  ).toBe("13px");
+});
+
+it("applies Theme gap and padding tokens to the Button", () => {
+  render(
+    <Theme
+      scope="local"
+      tokens={{
+        button: { gap: "12px", paddingX: "16px", paddingY: "4px" },
+      }}
+    >
+      <Button>Action</Button>
+    </Theme>,
+  );
+
+  const styles = getComputedStyle(
+    screen.getByRole("button", { name: "Action" }),
+  );
+  expect(styles.gap).toBe("12px");
+  expect(styles.paddingLeft).toBe("16px");
+  expect(styles.paddingRight).toBe("16px");
+  expect(styles.paddingTop).toBe("4px");
+  expect(styles.paddingBottom).toBe("4px");
+});
+
+it("allows utility classes to override component styles", () => {
+  const utilityStyles = document.createElement("style");
+  utilityStyles.textContent =
+    "@layer components { .rounded-full { border-radius: 9999px; } }";
+  document.head.prepend(utilityStyles);
+
+  try {
+    render(<Button className="rounded-full">Action</Button>);
+    expect(
+      getComputedStyle(screen.getByRole("button", { name: "Action" }))
+        .borderRadius,
+    ).toBe("9999px");
+  } finally {
+    utilityStyles.remove();
+  }
+});
+
 it.each(["light", "dark"] as const)("uses the outline colors, radius fallback, and translucent background in %s mode", async (theme) => {
   render(
     <Theme theme={theme} scope="local">

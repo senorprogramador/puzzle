@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-file-upload {
+:where(.puzzle-file-upload) {
     display: flex;
     flex-direction: column;
     gap: var(--puzzle-space-3, 0.75rem);
@@ -10,7 +10,7 @@
     color: var(--puzzle-color-text);
 }
 
-.puzzle-file-upload__input {
+:where(.puzzle-file-upload__input) {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -19,9 +19,9 @@
     white-space: nowrap;
 }
 
-/* Dropzone */
+:where(/* Dropzone */
 
-.puzzle-file-upload__dropzone {
+.puzzle-file-upload__dropzone) {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -44,42 +44,42 @@
         background-color var(--puzzle-duration-fast, 150ms) ease;
 }
 
-.puzzle-file-upload__dropzone:hover {
+:where(.puzzle-file-upload__dropzone:hover) {
     border-color: var(--puzzle-color-primary);
     background: color-mix(in srgb, var(--puzzle-color-primary), transparent 97%);
 }
 
-.puzzle-file-upload__dropzone:focus-visible {
+:where(.puzzle-file-upload__dropzone:focus-visible) {
     outline: 2px solid var(--puzzle-color-ring);
     outline-offset: 3px;
 }
 
-.puzzle-file-upload__dropzone[data-dragging="true"] {
+:where(.puzzle-file-upload__dropzone[data-dragging="true"]) {
     border: 2px dashed var(--puzzle-color-primary);
     background: color-mix(in srgb, var(--puzzle-color-primary), transparent 92%);
 }
 
-.puzzle-file-upload__dropzone[data-rejected="true"] {
+:where(.puzzle-file-upload__dropzone[data-rejected="true"]) {
     border-color: var(--puzzle-color-danger);
     background: color-mix(in srgb, var(--puzzle-color-danger), transparent 94%);
 }
 
-.puzzle-file-upload[data-disabled="true"] {
+:where(.puzzle-file-upload[data-disabled="true"]) {
     opacity: 0.55;
 }
 
-.puzzle-file-upload[data-disabled="true"] .puzzle-file-upload__dropzone {
+:where(.puzzle-file-upload[data-disabled="true"] .puzzle-file-upload__dropzone) {
     cursor: not-allowed;
 }
 
-.puzzle-file-upload[data-disabled="true"] .puzzle-file-upload__dropzone:hover {
+:where(.puzzle-file-upload[data-disabled="true"] .puzzle-file-upload__dropzone:hover) {
     border-color: var(--puzzle-color-border);
     background: var(--puzzle-color-surface);
 }
 
-/* Dropzone content */
+:where(/* Dropzone content */
 
-.puzzle-file-upload__icon {
+.puzzle-file-upload__icon) {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -95,39 +95,39 @@
     font-size: 1.75rem;
 }
 
-.puzzle-file-upload__title {
+:where(.puzzle-file-upload__title) {
     color: var(--puzzle-color-text);
     font-size: var(--puzzle-font-size-md, 1rem);
     font-weight: var(--puzzle-font-weight-medium, 500);
 }
 
-.puzzle-file-upload__description {
+:where(.puzzle-file-upload__description) {
     max-width: 28rem;
     color: var(--puzzle-color-text-muted);
     font-size: var(--puzzle-font-size-sm, 0.875rem);
 }
 
-.puzzle-file-upload__browse {
+:where(.puzzle-file-upload__browse) {
     color: var(--puzzle-color-primary);
     font-size: var(--puzzle-font-size-sm, 0.875rem);
     font-weight: var(--puzzle-font-weight-medium, 500);
 }
 
-.puzzle-file-upload__hint {
+:where(.puzzle-file-upload__hint) {
     color: var(--puzzle-color-text-muted);
     font-size: var(--puzzle-font-size-xs, 0.75rem);
 }
 
-/* File list */
+:where(/* File list */
 
-.puzzle-file-upload__files {
+.puzzle-file-upload__files) {
     display: flex;
     flex-direction: column;
     gap: var(--puzzle-space-2, 0.5rem);
     min-width: 0;
 }
 
-.puzzle-file-upload__files-header {
+:where(.puzzle-file-upload__files-header) {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -138,7 +138,7 @@
     font-weight: var(--puzzle-font-weight-medium, 500);
 }
 
-.puzzle-file-upload__list {
+:where(.puzzle-file-upload__list) {
     display: flex;
     flex-direction: column;
     gap: var(--puzzle-space-2, 0.5rem);
@@ -148,7 +148,7 @@
     list-style: none;
 }
 
-.puzzle-file-upload__item {
+:where(.puzzle-file-upload__item) {
     display: flex;
     align-items: flex-start;
     gap: var(--puzzle-space-3, 0.75rem);
@@ -162,7 +162,7 @@
     background: var(--puzzle-color-surface);
 }
 
-.puzzle-file-upload__file-icon {
+:where(.puzzle-file-upload__file-icon) {
     display: flex;
     flex: 0 0 auto;
     align-items: center;
@@ -177,7 +177,7 @@
     color: var(--puzzle-color-text-muted);
 }
 
-.puzzle-file-upload__file-content {
+:where(.puzzle-file-upload__file-content) {
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
@@ -186,7 +186,7 @@
     min-width: 0;
 }
 
-.puzzle-file-upload__file-header {
+:where(.puzzle-file-upload__file-header) {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -195,7 +195,7 @@
     min-width: 0;
 }
 
-.puzzle-file-upload__filename {
+:where(.puzzle-file-upload__filename) {
     overflow: hidden;
     min-width: 0;
 
@@ -207,24 +207,24 @@
     white-space: nowrap;
 }
 
-.puzzle-file-upload__filesize {
+:where(.puzzle-file-upload__filesize) {
     flex: 0 0 auto;
     color: var(--puzzle-color-text-muted);
     font-size: var(--puzzle-font-size-xs, 0.75rem);
 }
 
-.puzzle-file-upload__progress {
+:where(.puzzle-file-upload__progress) {
     display: flex;
     align-items: center;
     gap: var(--puzzle-space-2, 0.5rem);
 }
 
-.puzzle-file-upload__progress > div {
+:where(.puzzle-file-upload__progress > div) {
     flex: 1;
     min-width: 0;
 }
 
-.puzzle-file-upload__progress > span {
+:where(.puzzle-file-upload__progress > span) {
     flex: 0 0 auto;
     min-width: 2.5rem;
 
@@ -234,23 +234,23 @@
     text-align: end;
 }
 
-.puzzle-file-upload__status {
+:where(.puzzle-file-upload__status) {
     color: var(--puzzle-color-text-muted);
     font-size: var(--puzzle-font-size-xs, 0.75rem);
 }
 
-.puzzle-file-upload__status--success {
+:where(.puzzle-file-upload__status--success) {
     color: var(--puzzle-color-success);
 }
 
-.puzzle-file-upload__status--error {
+:where(.puzzle-file-upload__status--error) {
     color: var(--puzzle-color-danger);
 }
 
-/* File actions */
+:where(/* File actions */
 
-.puzzle-file-upload__remove,
-.puzzle-file-upload__retry {
+.puzzle-file-upload__remove),
+:where(.puzzle-file-upload__retry) {
     display: flex;
     flex: 0 0 auto;
     align-items: center;
@@ -269,37 +269,37 @@
     cursor: pointer;
 }
 
-.puzzle-file-upload__remove:hover,
-.puzzle-file-upload__retry:hover {
+:where(.puzzle-file-upload__remove:hover),
+:where(.puzzle-file-upload__retry:hover) {
     background: var(--puzzle-color-surface-secondary, var(--puzzle-color-border));
     color: var(--puzzle-color-text);
 }
 
-.puzzle-file-upload__remove:focus-visible,
-.puzzle-file-upload__retry:focus-visible {
+:where(.puzzle-file-upload__remove:focus-visible),
+:where(.puzzle-file-upload__retry:focus-visible) {
     outline: 2px solid var(--puzzle-color-ring);
     outline-offset: 2px;
 }
 
-.puzzle-file-upload__remove:disabled,
-.puzzle-file-upload__retry:disabled {
+:where(.puzzle-file-upload__remove:disabled),
+:where(.puzzle-file-upload__retry:disabled) {
     cursor: not-allowed;
     opacity: 0.5;
 }
 
-.puzzle-file-upload__retry {
+:where(.puzzle-file-upload__retry) {
     color: var(--puzzle-color-primary);
 }
 
-/* Rejections */
+:where(/* Rejections */
 
-.puzzle-file-upload__rejections {
+.puzzle-file-upload__rejections) {
     display: flex;
     flex-direction: column;
     gap: var(--puzzle-space-2, 0.5rem);
 }
 
-.puzzle-file-upload__rejection {
+:where(.puzzle-file-upload__rejection) {
     display: flex;
     align-items: flex-start;
     gap: var(--puzzle-space-2, 0.5rem);
@@ -309,7 +309,7 @@
     line-height: var(--puzzle-font-line-height-normal, 1.5);
 }
 
-.puzzle-file-upload__rejection svg {
+:where(.puzzle-file-upload__rejection svg) {
     flex: 0 0 auto;
     margin-top: 0.125rem;
 }
@@ -317,7 +317,7 @@
 /* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
-    .puzzle-file-upload__dropzone {
+    :where(.puzzle-file-upload__dropzone) {
         transition: none;
     }
 }
@@ -325,17 +325,17 @@
 /* High contrast */
 
 @media (forced-colors: active) {
-    .puzzle-file-upload__dropzone {
+    :where(.puzzle-file-upload__dropzone) {
         border-color: ButtonText;
     }
 
-    .puzzle-file-upload__dropzone:focus-visible,
-    .puzzle-file-upload__remove:focus-visible,
-    .puzzle-file-upload__retry:focus-visible {
+    :where(.puzzle-file-upload__dropzone:focus-visible),
+    :where(.puzzle-file-upload__remove:focus-visible),
+    :where(.puzzle-file-upload__retry:focus-visible) {
         outline: 2px solid Highlight;
     }
 
-    .puzzle-file-upload__status--success {
+    :where(.puzzle-file-upload__status--success) {
         color: LinkText;
     }
 }

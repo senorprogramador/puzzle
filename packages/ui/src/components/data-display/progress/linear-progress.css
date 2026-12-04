@@ -1,17 +1,17 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-linear-progress {
+:where(.puzzle-linear-progress) {
     transform-origin: left;
     width: 100%;
     height: 100%;
     transition: transform 0.3s;
 }
-.puzzle-linear-progress.puzzle-linear-progress-indeterminate {
+:where(.puzzle-linear-progress.puzzle-linear-progress-indeterminate) {
     transform-origin: center;
     animation: puzzle-linear-progress 1s linear infinite;
 }
-.puzzle-linear-progress-track {
+:where(.puzzle-linear-progress-track) {
     overflow: hidden;
     background-color: transparent;
     position: relative;
@@ -19,7 +19,7 @@
     width: 100%;
 }
 
-.puzzle-linear-progress-show-track {
+:where(.puzzle-linear-progress-show-track) {
     background-color: color-mix(in srgb, currentColor, transparent 80%);
 }
 
@@ -39,11 +39,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .puzzle-linear-progress {
+    :where(.puzzle-linear-progress) {
         transition: none;
     }
 
-    .puzzle-linear-progress.puzzle-linear-progress-indeterminate {
+    :where(.puzzle-linear-progress.puzzle-linear-progress-indeterminate) {
         animation: none;
     }
 }

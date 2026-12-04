@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-backdrop {
+:where(.puzzle-backdrop) {
     position: fixed;
     inset: 0;
 

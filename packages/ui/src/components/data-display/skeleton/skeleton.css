@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-skeleton {
+:where(.puzzle-skeleton) {
     position: relative;
     display: block;
     overflow: hidden;
@@ -10,7 +10,7 @@
     isolation: isolate;
 }
 
-.puzzle-skeleton::after {
+:where(.puzzle-skeleton)::after {
     position: absolute;
     inset: 0;
     content: "";
@@ -26,15 +26,15 @@
     pointer-events: none;
 }
 
-.puzzle-skeleton-none {
+:where(.puzzle-skeleton-none) {
     border-radius: 0;
 }
 
-.puzzle-skeleton-standard {
+:where(.puzzle-skeleton-standard) {
     border-radius: var(--puzzle-radius-md, 0.5rem);
 }
 
-.puzzle-skeleton-full {
+:where(.puzzle-skeleton-full) {
     border-radius: var(--puzzle-radius-full, 9999px);
 }
 
@@ -45,7 +45,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .puzzle-skeleton::after {
+    :where(.puzzle-skeleton)::after {
         animation: none;
         display: none;
     }

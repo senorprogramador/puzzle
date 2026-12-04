@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-preview {
+:where(.puzzle-preview) {
   --_puzzle-preview-device-width: 390px;
   --_puzzle-preview-device-height: 844px;
   width: 100%;
@@ -14,7 +14,7 @@
   border-radius: var(--puzzle-radius-lg, 0.75rem);
 }
 
-.puzzle-preview__toolbar {
+:where(.puzzle-preview__toolbar) {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -24,14 +24,14 @@
   border-bottom: 1px solid var(--puzzle-color-border, #e5e0d6);
 }
 
-.puzzle-preview__tabs {
+:where(.puzzle-preview__tabs) {
   display: flex;
   align-items: center;
   flex-shrink: 0;
   gap: 0.25rem;
 }
 
-.puzzle-preview__tab {
+:where(.puzzle-preview__tab) {
   appearance: none;
   border: 1px solid transparent;
   border-radius: var(--puzzle-radius-md, 0.5rem);
@@ -47,25 +47,25 @@
     border-color 150ms ease;
 }
 
-.puzzle-preview__tab:hover {
+:where(.puzzle-preview__tab:hover) {
   color: var(--puzzle-color-text, #171717);
   background: var(--puzzle-color-surface-sunken, #f1eee6);
 }
 
-.puzzle-preview__tab--active {
+:where(.puzzle-preview__tab--active) {
   color: var(--puzzle-color-text, #171717);
   background: var(--puzzle-color-surface-sunken, #f1eee6);
   border-color: var(--puzzle-color-border, #e5e0d6);
 }
 
-.puzzle-preview__tab:focus-visible,
-.puzzle-preview__device:focus-visible,
-.puzzle-preview__copy:focus-visible {
+:where(.puzzle-preview__tab:focus-visible),
+:where(.puzzle-preview__device:focus-visible),
+:where(.puzzle-preview__copy:focus-visible) {
   outline: 2px solid var(--puzzle-color-ring, #2563eb);
   outline-offset: 2px;
 }
 
-.puzzle-preview__toolbar-actions {
+:where(.puzzle-preview__toolbar-actions) {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -74,14 +74,14 @@
   min-width: 0;
 }
 
-.puzzle-preview__devices {
+:where(.puzzle-preview__devices) {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.25rem;
 }
 
-.puzzle-preview__device {
+:where(.puzzle-preview__device) {
   appearance: none;
   border: 1px solid transparent;
   border-radius: var(--puzzle-radius-md, 0.5rem);
@@ -97,25 +97,25 @@
     border-color 150ms ease;
 }
 
-.puzzle-preview__device:hover {
+:where(.puzzle-preview__device:hover) {
   color: var(--puzzle-color-text, #171717);
   background: var(--puzzle-color-surface-sunken, #f1eee6);
 }
 
-.puzzle-preview__device--active {
+:where(.puzzle-preview__device--active) {
   color: var(--puzzle-color-text, #171717);
   background: var(--puzzle-color-surface-sunken, #f1eee6);
   border-color: var(--puzzle-color-border, #e5e0d6);
 }
 
-.puzzle-preview__dimensions {
+:where(.puzzle-preview__dimensions) {
   flex-shrink: 0;
   color: var(--puzzle-color-text-muted, #666666);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
 
-.puzzle-preview__copy {
+:where(.puzzle-preview__copy) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -135,19 +135,19 @@
     border-color 150ms ease;
 }
 
-.puzzle-preview__copy:hover {
+:where(.puzzle-preview__copy:hover) {
   background: var(--puzzle-color-surface-sunken, #f1eee6);
 }
 
-.puzzle-preview__copy svg {
+:where(.puzzle-preview__copy svg) {
   flex-shrink: 0;
 }
 
-.puzzle-preview__panel {
+:where(.puzzle-preview__panel) {
   min-width: 0;
 }
 
-.puzzle-preview__stage {
+:where(.puzzle-preview__stage) {
   display: flex;
   container-type: inline-size;
   min-width: 0;
@@ -157,17 +157,17 @@
   -ms-overflow-style: none;
 }
 
-.puzzle-preview__stage[hidden] {
+:where(.puzzle-preview__stage[hidden]) {
   display: none;
 }
 
-.puzzle-preview__stage::-webkit-scrollbar {
+:where(.puzzle-preview__stage)::-webkit-scrollbar {
   display: none;
   width: 0;
   height: 0;
 }
 
-.puzzle-preview__viewport {
+:where(.puzzle-preview__viewport) {
   /* atan2/tan converts the container/device width ratio to a unitless scale. */
   --_puzzle-preview-scale: min(1, tan(atan2(100cqw, var(--_puzzle-preview-device-width))));
   position: relative;
@@ -182,7 +182,7 @@
   box-shadow: 0 2px 12px rgb(0 0 0 / 10%);
 }
 
-.puzzle-preview__frame {
+:where(.puzzle-preview__frame) {
   position: absolute;
   top: 0;
   left: 0;
@@ -195,7 +195,7 @@
   background: var(--puzzle-color-background, #ffffff);
 }
 
-.puzzle-preview__loading {
+:where(.puzzle-preview__loading) {
   position: absolute;
   inset: 0;
   display: grid;
@@ -204,11 +204,11 @@
   text-align: center;
 }
 
-.puzzle-preview__loading .puzzle-circular-progress {
+:where(.puzzle-preview__loading .puzzle-circular-progress) {
   max-width: 100%;
 }
 
-.puzzle-preview__content {
+:where(.puzzle-preview__content) {
   padding: var(--puzzle-space-2, 0.5rem);
   font-family: var(--puzzle-font-family-body1, system-ui, sans-serif);
   font-size: var(--puzzle-font-size-body1, 1rem);
@@ -217,16 +217,16 @@
   letter-spacing: var(--puzzle-font-letter-spacing-body1, 0);
 }
 
-.puzzle-preview__content[data-device="tablet"] {
+:where(.puzzle-preview__content[data-device="tablet"]) {
   padding: var(--puzzle-space-4, 1rem);
 }
 
-.puzzle-preview__content[data-device="desktop"] {
+:where(.puzzle-preview__content[data-device="desktop"]) {
   padding: var(--puzzle-space-8, 2rem);
 }
 
-/* Server-rendered stand-in shown until the iframe content has been measured. */
-.puzzle-preview__placeholder {
+:where(/* Server-rendered stand-in shown until the iframe content has been measured. */
+.puzzle-preview__placeholder) {
   width: var(--_puzzle-preview-device-width);
   max-width: none;
   zoom: var(--_puzzle-preview-scale);
@@ -237,30 +237,30 @@
 }
 
 @media (min-width: 768px) {
-  .puzzle-preview[data-auto-device] {
+  :where(.puzzle-preview[data-auto-device]) {
     --_puzzle-preview-device-width: 768px;
     --_puzzle-preview-device-height: 1024px;
   }
 
-  .puzzle-preview__placeholder:not([data-device]) {
+  :where(.puzzle-preview__placeholder:not([data-device])) {
     padding: var(--puzzle-space-4, 1rem);
   }
 }
 
 @media (min-width: 1024px) {
-  .puzzle-preview[data-auto-device] {
+  :where(.puzzle-preview[data-auto-device]) {
     --_puzzle-preview-device-width: 1024px;
     --_puzzle-preview-device-height: 768px;
   }
 
-  .puzzle-preview__placeholder:not([data-device]) {
+  :where(.puzzle-preview__placeholder:not([data-device])) {
     padding: var(--puzzle-space-8, 2rem);
   }
 }
 
-/* Code view */
+:where(/* Code view */
 
-.puzzle-preview__code {
+.puzzle-preview__code) {
   min-width: 0;
   max-height: 75vh;
   overflow: auto;
@@ -269,7 +269,7 @@
   scrollbar-width: thin;
 }
 
-.puzzle-preview__code pre {
+:where(.puzzle-preview__code pre) {
   margin: 0;
   padding: 1.25rem 1.5rem;
   overflow: visible;
@@ -280,37 +280,37 @@
   white-space: pre;
 }
 
-.puzzle-preview__code code {
+:where(.puzzle-preview__code code) {
   display: block;
   min-width: fit-content;
   color: inherit;
   font: inherit;
 }
 
-/* Syntax highlighting */
+:where(/* Syntax highlighting */
 
-.puzzle-preview__token--comment {
+.puzzle-preview__token--comment) {
   color: var(--puzzle-color-text-muted, #666666);
   font-style: italic;
 }
 
-.puzzle-preview__token--string {
+:where(.puzzle-preview__token--string) {
   color: var(--puzzle-color-success, #15803d);
 }
 
-.puzzle-preview__token--keyword {
+:where(.puzzle-preview__token--keyword) {
   color: var(--puzzle-color-accent, #7c3aed);
 }
 
-.puzzle-preview__token--number {
+:where(.puzzle-preview__token--number) {
   color: var(--puzzle-color-warning, #fabc0a);
 }
 
-.puzzle-preview__token--type {
+:where(.puzzle-preview__token--type) {
   color: var(--puzzle-color-info, #0369a1);
 }
 
-.puzzle-preview__copy-status {
+:where(.puzzle-preview__copy-status) {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -323,47 +323,47 @@
 }
 
 @media (max-width: 480px) {
-  .puzzle-preview__toolbar {
+  :where(.puzzle-preview__toolbar) {
     align-items: flex-start;
     flex-direction: column;
     gap: 0.5rem;
   }
 
-  .puzzle-preview__toolbar-actions {
+  :where(.puzzle-preview__toolbar-actions) {
     width: 100%;
     justify-content: space-between;
   }
 
-  .puzzle-preview__stage {
+  :where(.puzzle-preview__stage) {
     padding: var(--puzzle-space-4, 1rem);
   }
 
-  .puzzle-preview__code pre {
+  :where(.puzzle-preview__code pre) {
     padding: 1rem;
     font-size: 0.75rem;
   }
 }
 
 @media (width < 768px) {
-  .puzzle-preview__devices {
+  :where(.puzzle-preview__devices) {
     display: none;
   }
 }
 
 @media (768px <= width < 1024px) {
-  .puzzle-preview__device[data-device="desktop"] {
+  :where(.puzzle-preview__device[data-device="desktop"]) {
     display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .puzzle-preview__loading .puzzle-circular-progress {
+  :where(.puzzle-preview__loading .puzzle-circular-progress) {
     animation: none;
   }
 
-  .puzzle-preview__tab,
-  .puzzle-preview__device,
-  .puzzle-preview__copy {
+  :where(.puzzle-preview__tab),
+  :where(.puzzle-preview__device),
+  :where(.puzzle-preview__copy) {
     transition: none;
   }
 }

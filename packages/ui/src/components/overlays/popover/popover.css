@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-popover {
+:where(.puzzle-popover) {
   display: flex;
   flex-direction: column;
   gap: var(--puzzle-space-2, 0.5rem);
@@ -12,21 +12,21 @@
   outline: none;
 }
 
-.puzzle-popover__header {
+:where(.puzzle-popover__header) {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--puzzle-space-3, 0.75rem);
 }
 
-.puzzle-popover__title {
+:where(.puzzle-popover__title) {
   min-width: 0;
   font-size: var(--puzzle-font-size-base, 1rem);
   font-weight: var(--puzzle-font-weight-semibold, 600);
   overflow-wrap: anywhere;
 }
 
-.puzzle-popover__close {
+:where(.puzzle-popover__close) {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
@@ -50,16 +50,16 @@
   cursor: pointer;
 }
 
-.puzzle-popover__close:hover {
+:where(.puzzle-popover__close:hover) {
   background: var(--puzzle-color-surface-sunken, #f1eee6);
 }
 
-.puzzle-popover__close:focus-visible {
+:where(.puzzle-popover__close:focus-visible) {
   outline: 2px solid var(--puzzle-color-ring, #2563eb);
   outline-offset: 2px;
 }
 
-.puzzle-popover__body {
+:where(.puzzle-popover__body) {
   min-width: 0;
   font-size: var(--puzzle-font-size-sm, 0.875rem);
 }

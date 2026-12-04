@@ -12,6 +12,9 @@ const getTranspiledPackages = (auth: boolean) => [
 
 const cloudflareVitePlugin = `cloudflare({ viteEnvironment: { name: "ssr" } })`;
 
+// OpenNext 1.20.19 does not patch the dynamic manifest require added in Next.js 16.5.
+const OPENNEXT_COMPATIBLE_NEXT_VERSION = "~16.4.6";
+
 const configureNext = async (
   directory: string,
   auth: boolean,
@@ -33,6 +36,25 @@ export default nextConfig;
 ${d1 ? "\n// Exposes local Cloudflare bindings, such as D1, to `next dev`.\ninitOpenNextCloudflareForDev();\n" : ""}`;
 
   await writeFile(configPath, config, "utf8");
+
+  if (d1) {
+    const packageJsonPath = path.join(directory, "package.json");
+    const packageJson = JSON.parse(await readFile(packageJsonPath, "utf8")) as {
+      dependencies?: Record<string, string>;
+    };
+    const dependencies = packageJson.dependencies;
+
+    if (!dependencies?.next) {
+      throw new Error("Generated Next.js project does not declare next as a dependency.");
+    }
+
+    dependencies.next = OPENNEXT_COMPATIBLE_NEXT_VERSION;
+    await writeFile(
+      packageJsonPath,
+      `${JSON.stringify(packageJson, null, 2)}\n`,
+      "utf8",
+    );
+  }
 };
 
 const addCloudflarePlugin = (config: string) => {

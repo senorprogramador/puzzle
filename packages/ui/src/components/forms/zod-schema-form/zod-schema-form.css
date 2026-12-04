@@ -1,105 +1,105 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-zod-schema-form {
+:where(.puzzle-zod-schema-form) {
   display: block;
   inline-size: 100%;
 }
 
-.puzzle-zod-schema-form__array .puzzle-field-array__item {
+:where(.puzzle-zod-schema-form__array .puzzle-field-array__item) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
 }
 
-.puzzle-zod-schema-form__array .puzzle-field-array__item-legend {
+:where(.puzzle-zod-schema-form__array .puzzle-field-array__item-legend) {
   grid-column: 1 / -1;
 }
 
-.puzzle-zod-schema-form__array .puzzle-field-array__item-content {
+:where(.puzzle-zod-schema-form__array .puzzle-field-array__item-content) {
   grid-column: 1;
 }
 
-.puzzle-zod-schema-form__array .puzzle-field-array__item-actions {
+:where(.puzzle-zod-schema-form__array .puzzle-field-array__item-actions) {
   grid-column: 2;
   align-self: end;
 }
 
-.puzzle-zod-schema-form__array
+:where(.puzzle-zod-schema-form__array
   .puzzle-field-array__item-actions
-  > .puzzle-button:last-child {
+  > .puzzle-button:last-child) {
   min-height: 2.5rem;
 }
 
-.puzzle-zod-schema-form__object,
-.puzzle-zod-schema-form__group {
+:where(.puzzle-zod-schema-form__object),
+:where(.puzzle-zod-schema-form__group) {
   min-inline-size: 0;
   margin: 0;
 }
 
-.puzzle-zod-schema-form__object--bordered {
+:where(.puzzle-zod-schema-form__object--bordered) {
   border: 0;
   border-inline-start: var(--puzzle-border-width, 1px) solid var(--puzzle-color-border);
   border-radius: 0;
 }
 
-.puzzle-zod-schema-form__object--padded {
+:where(.puzzle-zod-schema-form__object--padded) {
   padding-block: var(--puzzle-space-2, 0.5rem);
   padding-inline: var(--puzzle-space-2, 0.5rem) 0;
 }
 
-.puzzle-zod-schema-form__object-label,
-.puzzle-zod-schema-form__group-label {
+:where(.puzzle-zod-schema-form__object-label),
+:where(.puzzle-zod-schema-form__group-label) {
   margin-inline: 0;
   padding-inline: 0;
   font-weight: 600;
 }
 
-.puzzle-zod-schema-form__object-content {
+:where(.puzzle-zod-schema-form__object-content) {
   min-inline-size: 0;
   inline-size: 100%;
 }
 
-.puzzle-zod-schema-form__group {
+:where(.puzzle-zod-schema-form__group) {
   padding: 0;
   border: 0;
 }
 
-.puzzle-zod-schema-form__description {
+:where(.puzzle-zod-schema-form__description) {
   margin: 0;
   color: var(--puzzle-color-text-secondary);
   font-size: 0.875rem;
 }
 
-.puzzle-zod-schema-form__summary {
+:where(.puzzle-zod-schema-form__summary) {
   cursor: pointer;
   font-weight: 600;
 }
 
-.puzzle-zod-schema-form__object--invalid {
+:where(.puzzle-zod-schema-form__object--invalid) {
   border-color: var(--puzzle-color-danger, #b42318);
 }
 
-.puzzle-zod-schema-form__object-error,
-.puzzle-zod-schema-form__form-error,
-.puzzle-zod-schema-form__unsupported {
+:where(.puzzle-zod-schema-form__object-error),
+:where(.puzzle-zod-schema-form__form-error),
+:where(.puzzle-zod-schema-form__unsupported) {
   color: var(--puzzle-color-danger, #b42318);
 }
 
-.puzzle-zod-schema-form__error-list,
-.puzzle-zod-schema-form__diagnostics {
+:where(.puzzle-zod-schema-form__error-list),
+:where(.puzzle-zod-schema-form__diagnostics) {
   margin: 0;
   padding-inline-start: var(--puzzle-space-4, 1rem);
 }
 
-.puzzle-zod-schema-form__unsupported {
+:where(.puzzle-zod-schema-form__unsupported) {
   display: grid;
   gap: var(--puzzle-space-1, 0.25rem);
   border-inline-start: var(--puzzle-border-width, 1px) solid currentColor;
   padding-inline-start: var(--puzzle-space-3, 0.75rem);
 }
 
-.puzzle-zod-schema-form__diagnostics {
+:where(.puzzle-zod-schema-form__diagnostics) {
   color: var(--puzzle-color-warning, #8a4b08);
   font-size: 0.875rem;
 }

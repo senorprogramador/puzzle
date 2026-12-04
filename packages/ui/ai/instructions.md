@@ -19,10 +19,16 @@ Prefer semantic HTML, keyboard-accessible native behavior, visible focus,
 existing Theme tokens, and the documented controlled/uncontrolled API. Keep
 server/client imports separate and do not access browser APIs at module load.
 
-UI styles are in the `components` cascade layer. Tailwind utilities passed via
-`className` override them when the standard `theme, base, components, utilities`
-layer order is established first. Inline styles set by component props still
-take precedence; `className` applies to the component's documented element.
+UI component selectors generally use `:where(...)` in the `components` cascade
+layer to keep their specificity low. Link defaults use the nested
+`components.link` layer so composed components can override them without
+specificity escalation. A few narrowly scoped selectors retain specificity to
+preserve behavior against unlayered resets. Tailwind utilities passed via
+`className` can override low-specificity component styles even when consumer
+CSS is unlayered; the standard `theme, base, components, utilities` layer order
+also places utilities above components. Inline styles set by component props
+still take precedence; `className` applies to the component's documented
+element.
 
 Use `AppBar` for a responsive application header with branding and navigation.
 Its `navigationItems` support `prefixIcon` and `suffixIcon` React nodes; a

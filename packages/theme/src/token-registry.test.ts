@@ -78,6 +78,9 @@ const expectedCssVariable = (
   const prefixes: Record<string, string> = {
     spacing: "space",
     radius: "radius",
+    button: "button",
+    card: "card",
+    dialog: "dialog",
     shadows: "shadow",
     elevation: "elevation",
     breakpoints: "breakpoint",
@@ -167,6 +170,9 @@ describe("THEME_TOKEN_REGISTRY", () => {
       );
 
     expect(findEntry("spacing", "4")?.inputKind).toBe("dimension");
+    expect(findEntry("button", "borderRadius")?.inputKind).toBe("dimension");
+    expect(findEntry("card", "paddingX")?.inputKind).toBe("dimension");
+    expect(findEntry("dialog", "paddingY")?.inputKind).toBe("dimension");
     expect(
       findEntry("typography.roles.display1", "fontSize")?.inputKind,
     ).toBe("dimension");

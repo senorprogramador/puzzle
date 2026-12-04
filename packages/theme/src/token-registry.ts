@@ -68,6 +68,9 @@ const TYPOGRAPHY_ROLE_VARIABLE_PREFIXES = {
 const GROUP_VARIABLE_PREFIXES = {
   spacing: "space",
   radius: "radius",
+  button: "button",
+  card: "card",
+  dialog: "dialog",
   shadows: "shadow",
   elevation: "elevation",
   breakpoints: "breakpoint",
@@ -109,7 +112,14 @@ const getInputKind = (
 
   if (group === "typography.fontGap") return "dimension";
 
-  if (group === "spacing" || group === "radius" || group === "breakpoints") {
+  if (
+    group === "spacing" ||
+    group === "radius" ||
+    group === "button" ||
+    group === "card" ||
+    group === "dialog" ||
+    group === "breakpoints"
+  ) {
     return "dimension";
   }
 

@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-pagination {
+:where(.puzzle-pagination) {
     --puzzle-pagination-size: 2.25rem;
     --puzzle-pagination-gap: var(--puzzle-space-1, 0.25rem);
     --puzzle-pagination-radius: var(--puzzle-radius-md, 0.375rem);
@@ -18,15 +18,15 @@
     color: var(--puzzle-pagination-color);
 }
 
-.puzzle-pagination--sm {
+:where(.puzzle-pagination--sm) {
     --puzzle-pagination-size: 1.875rem;
 }
 
-.puzzle-pagination--md {
+:where(.puzzle-pagination--md) {
     --puzzle-pagination-size: 2.25rem;
 }
 
-.puzzle-pagination__list {
+:where(.puzzle-pagination__list) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -38,37 +38,37 @@
     list-style: none;
 }
 
-.puzzle-pagination__item {
+:where(.puzzle-pagination__item) {
     display: flex;
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
 }
 
-.puzzle-pagination__item--compact-only {
+:where(.puzzle-pagination__item--compact-only) {
     display: none;
 }
 
 @media (max-width: 767px) {
-    .puzzle-pagination {
+    :where(.puzzle-pagination) {
         --puzzle-pagination-size: 2rem;
         --puzzle-pagination-gap: 0;
     }
 
-    .puzzle-pagination--sm {
+    :where(.puzzle-pagination--sm) {
         --puzzle-pagination-size: 1.875rem;
     }
 
-    .puzzle-pagination__item--expanded-only {
+    :where(.puzzle-pagination__item--expanded-only) {
         display: none;
     }
 
-    .puzzle-pagination__item--compact-only {
+    :where(.puzzle-pagination__item--compact-only) {
         display: flex;
     }
 }
 
-.puzzle-pagination__control {
+:where(.puzzle-pagination__control) {
     display: inline-flex;
     width: var(--puzzle-pagination-size);
     height: var(--puzzle-pagination-size);
@@ -98,37 +98,37 @@
         border-color var(--puzzle-duration-fast, 150ms) ease;
 }
 
-.puzzle-pagination__control:hover:not(:disabled):not(.puzzle-pagination__control--disabled):not(
+:where(.puzzle-pagination__control:hover:not(:disabled):not(.puzzle-pagination__control--disabled):not(
         .puzzle-pagination__page--active
-    ) {
+    )) {
     background: var(--puzzle-color-action-hover, rgb(128 128 128 / 10%));
 }
 
-.puzzle-pagination__control:focus-visible {
+:where(.puzzle-pagination__control:focus-visible) {
     outline: 2px solid var(--puzzle-pagination-focus);
     outline-offset: 2px;
 }
 
-.puzzle-pagination__page--active {
+:where(.puzzle-pagination__page--active) {
     border-color: var(--puzzle-pagination-active-bg);
     background: var(--puzzle-pagination-active-bg);
     color: var(--puzzle-pagination-active-color);
     cursor: default;
 }
 
-.puzzle-pagination__navigation {
+:where(.puzzle-pagination__navigation) {
     border-color: var(--puzzle-pagination-border);
     font-size: 1.25rem;
 }
 
-.puzzle-pagination__control:disabled,
-.puzzle-pagination__control--disabled {
+:where(.puzzle-pagination__control:disabled),
+:where(.puzzle-pagination__control--disabled) {
     color: var(--puzzle-pagination-muted);
     cursor: not-allowed;
     opacity: 0.45;
 }
 
-.puzzle-pagination__ellipsis {
+:where(.puzzle-pagination__ellipsis) {
     display: inline-flex;
     width: var(--puzzle-pagination-size);
     height: var(--puzzle-pagination-size);
@@ -140,34 +140,34 @@
     user-select: none;
 }
 
-.puzzle-pagination[data-disabled] {
+:where(.puzzle-pagination[data-disabled]) {
     opacity: 0.65;
 }
 
 @media (forced-colors: active) {
-    .puzzle-pagination__control {
+    :where(.puzzle-pagination__control) {
         border-color: ButtonText;
     }
 
-    .puzzle-pagination__page--active {
+    :where(.puzzle-pagination__page--active) {
         border: 2px solid Highlight;
         background: Highlight;
         color: HighlightText;
     }
 
-    .puzzle-pagination__control:focus-visible {
+    :where(.puzzle-pagination__control:focus-visible) {
         outline: 2px solid Highlight;
     }
 
-    .puzzle-pagination__control:disabled,
-    .puzzle-pagination__control--disabled {
+    :where(.puzzle-pagination__control:disabled),
+    :where(.puzzle-pagination__control--disabled) {
         color: GrayText;
         opacity: 1;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .puzzle-pagination__control {
+    :where(.puzzle-pagination__control) {
         transition: none;
     }
 }

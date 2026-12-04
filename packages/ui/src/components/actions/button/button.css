@@ -1,16 +1,17 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-    .puzzle-button {
+    :where(:where(.puzzle-button)) {
         box-sizing: border-box;
         display: inline-flex;
         flex: 0 0 auto;
         align-items: center;
         justify-content: center;
         gap: var(--puzzle-button-gap, var(--puzzle-space-2, 0.5rem));
+        padding-block: var(--puzzle-button-padding-y, 0);
 
         border: 1px solid transparent;
-        border-radius: var(--puzzle-radius-md, 0.5rem);
+        border-radius: var(--puzzle-button-border-radius, var(--puzzle-radius-md, 0.375rem));
 
         font-family: var(--puzzle-font-family-button, inherit);
         font-size: var(--puzzle-font-size-button, 0.875rem);
@@ -32,73 +33,71 @@
             filter var(--puzzle-duration-fast, 150ms) var(--puzzle-easing-standard, ease);
     }
 
-    /* Accessibility */
-    .puzzle-button:focus-visible {
+    :where(/* Accessibility */
+    :where(.puzzle-button:focus-visible)) {
         outline: 2px solid var(--puzzle-color-ring);
         outline-offset: 2px;
     }
 
-    .puzzle-button:disabled,
-    .puzzle-button[aria-disabled="true"] {
+    :where(:where(.puzzle-button:disabled, .puzzle-button[aria-disabled="true"])) {
         cursor: not-allowed;
         opacity: 0.6;
     }
 
-    .puzzle-button:disabled:hover,
-    .puzzle-button[aria-disabled="true"]:hover {
+    :where(:where(.puzzle-button:disabled:hover, .puzzle-button[aria-disabled="true"]:hover)) {
         filter: none;
     }
 
-    /* Variants */
-    .puzzle-button--primary {
+    :where(/* Variants */
+    :where(.puzzle-button--primary)) {
         color: var(--puzzle-color-primary-foreground);
         background: var(--puzzle-color-primary);
     }
 
-    .puzzle-button--primary:hover:not(:disabled):not([aria-disabled="true"]) {
+    :where(:where(.puzzle-button--primary:hover:not(:disabled):not([aria-disabled="true"]))) {
         background: color-mix(in srgb, var(--puzzle-color-primary) 88%, var(--puzzle-color-text));
     }
 
-    .puzzle-button--secondary {
+    :where(:where(.puzzle-button--secondary)) {
         color: var(--puzzle-color-text);
         background: var(--puzzle-color-surface-sunken);
     }
 
-    .puzzle-button--secondary:hover:not(:disabled):not([aria-disabled="true"]) {
+    :where(:where(.puzzle-button--secondary:hover:not(:disabled):not([aria-disabled="true"]))) {
         background: color-mix(in srgb, var(--puzzle-color-surface-sunken) 85%, var(--puzzle-color-text));
     }
 
-    .puzzle-button--outline {
+    :where(:where(.puzzle-button--outline)) {
         color: var(--puzzle-color-text);
         background-color: color-mix(in oklab, var(--puzzle-color-background) 5%, transparent);
         backdrop-filter: blur(var(--puzzle-radius-lg, 0.75rem));
         border-color: var(--puzzle-color-border);
     }
 
-    .puzzle-button--outline:hover:not(:disabled):not([aria-disabled="true"]) {
+    :where(:where(.puzzle-button--outline:hover:not(:disabled):not([aria-disabled="true"]))) {
         color: var(--puzzle-color-text);
         background: var(--puzzle-color-surface-sunken);
     }
 
-    .puzzle-button--ghost {
+    :where(:where(.puzzle-button--ghost)) {
         color: var(--puzzle-color-text);
         background: transparent;
     }
 
-    .puzzle-button--ghost:hover:not(:disabled):not([aria-disabled="true"]) {
+    :where(:where(.puzzle-button--ghost:hover:not(:disabled):not([aria-disabled="true"]))) {
         background: var(--puzzle-color-surface-sunken);
     }
 
-    .puzzle-button--danger {
+    :where(:where(.puzzle-button--danger)) {
         color: var(--puzzle-color-danger-foreground);
         background: var(--puzzle-color-danger);
     }
 
-    .puzzle-button--danger:hover:not(:disabled):not([aria-disabled="true"]) {
+    :where(:where(.puzzle-button--danger:hover:not(:disabled):not([aria-disabled="true"]))) {
         filter: brightness(0.93);
     }
 
-    .puzzle-button--link {
+    :where(:where(.puzzle-button--link)) {
         min-height: auto;
         padding-inline: 0;
         border-color: transparent;
@@ -109,52 +108,52 @@
         text-underline-offset: 0.2em;
     }
 
-    .puzzle-button--link:hover:not(:disabled):not([aria-disabled="true"]) {
+    :where(:where(.puzzle-button--link:hover:not(:disabled):not([aria-disabled="true"]))) {
         opacity: 0.8;
     }
 
-    .puzzle-button--toggle {
+    :where(:where(.puzzle-button--toggle)) {
         color: var(--puzzle-color-text);
         background: transparent;
         border: 1px solid var(--puzzle-color-border);
     }
 
-    .puzzle-button--toggle:hover:not(:disabled):not([aria-disabled="true"]) {
+    :where(:where(.puzzle-button--toggle:hover:not(:disabled):not([aria-disabled="true"]))) {
         filter: brightness(0.96);
     }
 
-    .puzzle-button--toggle-active {
+    :where(:where(.puzzle-button--toggle-active)) {
         color: var(--puzzle-color-primary);
         background-color: color-mix(in srgb, var(--puzzle-color-primary), transparent 90%);
         border: 1px solid var(--puzzle-color-border);
     }
 
-    /* Sizes */
-    .puzzle-button--xs {
+    :where(/* Sizes */
+    :where(.puzzle-button--xs)) {
         min-height: 1.75rem;
-        padding-inline: var(--puzzle-space-1, 0.5rem);
+        padding-inline: var(--puzzle-button-padding-x, var(--puzzle-space-1, 0.5rem));
         font-size: var(--puzzle-font-size-xs, 0.75rem);
     }
 
-    .puzzle-button--sm {
+    :where(:where(.puzzle-button--sm)) {
         min-height: 2rem;
-        padding-inline: var(--puzzle-space-2, 0.75rem);
+        padding-inline: var(--puzzle-button-padding-x, var(--puzzle-space-2, 0.75rem));
         font-size: var(--puzzle-font-size-sm, 0.8125rem);
     }
 
-    .puzzle-button--md {
+    :where(:where(.puzzle-button--md)) {
         min-height: 2.5rem;
-        padding-inline: var(--puzzle-space-3, 1rem);
+        padding-inline: var(--puzzle-button-padding-x, var(--puzzle-space-3, 1rem));
         font-size: var(--puzzle-font-size-sm, 0.875rem);
     }
 
-    .puzzle-button--lg {
+    :where(:where(.puzzle-button--lg)) {
         min-height: 3rem;
-        padding-inline: var(--puzzle-space-4, 1.25rem);
+        padding-inline: var(--puzzle-button-padding-x, var(--puzzle-space-4, 1.25rem));
         font-size: var(--puzzle-font-size-base, 1rem);
     }
 
-    .puzzle-button--icon {
+    :where(:where(.puzzle-button--icon)) {
         width: var(--puzzle-button-icon-size, 2.5rem);
         height: var(--puzzle-button-icon-size, 2.5rem);
         min-height: 0;
@@ -162,37 +161,37 @@
         padding: 0;
     }
 
-    /* Layout */
-    .puzzle-button--full-width {
+    :where(/* Layout */
+    :where(.puzzle-button--full-width)) {
         display: flex;
         width: 100%;
     }
 
-    .puzzle-button__leading,
-    .puzzle-button__trailing,
-    .puzzle-button__content,
-    .puzzle-button__spinner {
+    :where(.puzzle-button__leading),
+    :where(.puzzle-button__trailing),
+    :where(.puzzle-button__content),
+    :where(.puzzle-button__spinner) {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         min-width: 0;
     }
 
-    .puzzle-button__content {
+    :where(.puzzle-button__content) {
         flex: 0 1 auto;
         display: inline-flex;
         flex-direction: row;
         gap: var(--puzzle-button-gap, var(--puzzle-space-2, 0.5rem));
     }
 
-    .puzzle-button__leading,
-    .puzzle-button__trailing,
-    .puzzle-button__spinner {
+    :where(.puzzle-button__leading),
+    :where(.puzzle-button__trailing),
+    :where(.puzzle-button__spinner) {
         flex-shrink: 0;
     }
 
-    /* Loading indicator */
-    .puzzle-button__spinner svg {
+    :where(/* Loading indicator */
+    .puzzle-button__spinner svg) {
         display: block;
         width: 1em;
         height: 1em;
@@ -206,11 +205,11 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .puzzle-button {
+        :where(:where(.puzzle-button)) {
             transition: none;
         }
 
-        .puzzle-button__spinner svg {
+        :where(.puzzle-button__spinner svg) {
             animation: none;
         }
     }

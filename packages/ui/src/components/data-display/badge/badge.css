@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-badge {
+:where(.puzzle-badge) {
     position: relative;
     display: flex;
     width: fit-content;
@@ -9,7 +9,7 @@
     justify-content: center;
 }
 
-.puzzle-badge > .puzzle-badge-indicator {
+:where(.puzzle-badge > .puzzle-badge-indicator) {
     position: absolute;
     display: inline-flex;
     align-items: center;
@@ -26,85 +26,85 @@
     vertical-align: middle;
 }
 
-.puzzle-badge > .puzzle-badge-indicator--single {
+:where(.puzzle-badge > .puzzle-badge-indicator--single) {
     padding-inline: var(--puzzle-space-1);
     aspect-ratio: 1;
 }
 
-.puzzle-badge-primary > .puzzle-badge-indicator {
+:where(.puzzle-badge-primary > .puzzle-badge-indicator) {
     background-color: var(--puzzle-color-primary);
     color: var(--puzzle-color-primary-foreground);
 }
 
-.puzzle-badge-secondary > .puzzle-badge-indicator {
+:where(.puzzle-badge-secondary > .puzzle-badge-indicator) {
     background-color: var(--puzzle-color-secondary);
     color: var(--puzzle-color-secondary-foreground);
 }
 
-.puzzle-badge-accent > .puzzle-badge-indicator {
+:where(.puzzle-badge-accent > .puzzle-badge-indicator) {
     background-color: var(--puzzle-color-accent);
     color: var(--puzzle-color-accent-foreground);
 }
 
-.puzzle-badge-danger > .puzzle-badge-indicator {
+:where(.puzzle-badge-danger > .puzzle-badge-indicator) {
     background-color: var(--puzzle-color-danger);
     color: var(--puzzle-color-danger-foreground);
 }
 
-.puzzle-badge-info > .puzzle-badge-indicator {
+:where(.puzzle-badge-info > .puzzle-badge-indicator) {
     background-color: var(--puzzle-color-info);
     color: var(--puzzle-color-info-foreground);
 }
 
-.puzzle-badge.rectangular.top.left > .puzzle-badge-indicator {
+:where(.puzzle-badge.rectangular.top.left > .puzzle-badge-indicator) {
     top: 0;
     left: 0;
     transform: translate(-50%, -50%);
 }
 
-.puzzle-badge.rectangular.bottom.left > .puzzle-badge-indicator {
+:where(.puzzle-badge.rectangular.bottom.left > .puzzle-badge-indicator) {
     bottom: 0;
     left: 0;
     transform: translate(-50%, 50%);
 }
 
-.puzzle-badge.rectangular.top.right > .puzzle-badge-indicator {
+:where(.puzzle-badge.rectangular.top.right > .puzzle-badge-indicator) {
     top: 0;
     right: 0;
     transform: translate(50%, -50%);
 }
 
-.puzzle-badge.rectangular.bottom.right > .puzzle-badge-indicator {
+:where(.puzzle-badge.rectangular.bottom.right > .puzzle-badge-indicator) {
     bottom: 0;
     right: 0;
     transform: translate(50%, 50%);
 }
 
-.puzzle-badge.circular.top.left > .puzzle-badge-indicator {
+:where(.puzzle-badge.circular.top.left > .puzzle-badge-indicator) {
     top: calc(50% - sin(135deg) * 50%);
     left: calc(50% + cos(135deg) * 50%);
     transform: translate(-50%, -50%);
 }
 
-.puzzle-badge.circular.top.right > .puzzle-badge-indicator {
+:where(.puzzle-badge.circular.top.right > .puzzle-badge-indicator) {
     top: calc(50% - sin(45deg) * 50%);
     left: calc(50% + cos(45deg) * 50%);
     transform: translate(-50%, -50%);
 }
 
-.puzzle-badge.circular.bottom.left > .puzzle-badge-indicator {
+:where(.puzzle-badge.circular.bottom.left > .puzzle-badge-indicator) {
     top: calc(50% - sin(225deg) * 45%);
     left: calc(50% + cos(225deg) * 45%);
     transform: translate(-50%, -50%);
 }
 
-.puzzle-badge.circular.bottom.right > .puzzle-badge-indicator {
+:where(.puzzle-badge.circular.bottom.right > .puzzle-badge-indicator) {
     top: calc(50% - sin(315deg) * 50%);
     left: calc(50% + cos(315deg) * 50%);
     transform: translate(-50%, -50%);
 }
 
-.puzzle-badge.puzzle-badge-standalone > .puzzle-badge-indicator {
+:where(.puzzle-badge.puzzle-badge-standalone > .puzzle-badge-indicator) {
     position: static;
     transform: none;
 }

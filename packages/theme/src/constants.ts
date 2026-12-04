@@ -143,6 +143,24 @@ export const DEFAULT_TOKENS: ThemeTokens = {
     "3xl": "1.5rem",
     full: "9999px",
   },
+  button: {
+    borderRadius: "var(--puzzle-radius-md, 0.375rem)",
+    gap: "var(--puzzle-space-2, 0.5rem)",
+    paddingX: "unset",
+    paddingY: "0",
+  },
+  card: {
+    borderRadius: "unset",
+    gap: "unset",
+    paddingX: "unset",
+    paddingY: "unset",
+  },
+  dialog: {
+    borderRadius: "var(--puzzle-radius-lg, 1rem)",
+    gap: "unset",
+    paddingX: "unset",
+    paddingY: "unset",
+  },
   shadows: {
     none: "none",
     xs: "0 1px 2px 0 rgb(15 23 42 / 0.05)",

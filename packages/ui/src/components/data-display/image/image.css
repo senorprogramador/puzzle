@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-image {
+:where(.puzzle-image) {
     position: relative;
     display: inline-block;
     max-width: 100%;
@@ -9,10 +9,10 @@
     vertical-align: middle;
 }
 
-/*
+:where(/*
  * Base image
  */
-.puzzle-image__media {
+.puzzle-image__media) {
     position: relative;
     z-index: 1;
     display: block;
@@ -24,44 +24,44 @@
     object-position: center;
 }
 
-/*
+:where(/*
  * Responsive aspect ratio
  */
-.puzzle-image[data-image-ratio="true"] .puzzle-image__media {
+.puzzle-image[data-image-ratio="true"] .puzzle-image__media) {
     width: 100%;
     height: 100%;
 }
 
-/*
+:where(/*
  * Fill layout
  */
-.puzzle-image[data-image-fill="true"] .puzzle-image__media {
+.puzzle-image[data-image-fill="true"] .puzzle-image__media) {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
 }
 
-/*
+:where(/*
  * Picture element
  */
-.puzzle-image__picture {
+.puzzle-image__picture) {
     display: inline-block;
     max-width: 100%;
     vertical-align: top;
 }
 
-.puzzle-image[data-image-ratio="true"] .puzzle-image__picture,
-.puzzle-image[data-image-fill="true"] .puzzle-image__picture {
+:where(.puzzle-image[data-image-ratio="true"] .puzzle-image__picture),
+:where(.puzzle-image[data-image-fill="true"] .puzzle-image__picture) {
     display: block;
     width: 100%;
     height: 100%;
 }
 
-/*
+:where(/*
  * Blur placeholder
  */
-.puzzle-image__blur {
+.puzzle-image__blur) {
     position: absolute;
     z-index: 0;
     inset: 0;
@@ -78,10 +78,10 @@
     pointer-events: none;
 }
 
-/*
+:where(/*
  * Custom loading placeholder
  */
-.puzzle-image__placeholder {
+.puzzle-image__placeholder) {
     position: absolute;
     z-index: 2;
     inset: 0;
@@ -92,10 +92,10 @@
     pointer-events: none;
 }
 
-/*
+:where(/*
  * Fallback content
  */
-.puzzle-image__fallback {
+.puzzle-image__fallback) {
     position: relative;
     z-index: 1;
 
@@ -109,8 +109,8 @@
     overflow: hidden;
 }
 
-.puzzle-image[data-image-ratio="true"] .puzzle-image__fallback,
-.puzzle-image[data-image-fill="true"] .puzzle-image__fallback {
+:where(.puzzle-image[data-image-ratio="true"] .puzzle-image__fallback),
+:where(.puzzle-image[data-image-fill="true"] .puzzle-image__fallback) {
     width: 100%;
     height: 100%;
 }

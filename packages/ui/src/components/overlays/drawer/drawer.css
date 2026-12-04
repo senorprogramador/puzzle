@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-drawer {
+:where(.puzzle-drawer) {
     position: fixed;
     z-index: var(--puzzle-z-index-modal, 1300);
 
@@ -13,130 +13,130 @@
     flex-direction: column;
 }
 
-.puzzle-drawer__resize-bar {
+:where(.puzzle-drawer__resize-bar) {
     padding: var(--puzzle-space-4, 1rem);
     touch-action: none;
 }
 
-.puzzle-drawer__resize-bar:focus-visible {
+:where(.puzzle-drawer__resize-bar:focus-visible) {
     outline: 2px solid var(--puzzle-color-ring);
     outline-offset: -2px;
 }
 
-.puzzle-drawer__resize-bar-inner {
+:where(.puzzle-drawer__resize-bar-inner) {
     display: block;
     border-radius: var(--puzzle-radius-sm, 0.25rem);
 }
 
-.puzzle-drawer--top .puzzle-drawer__resize-bar,
-.puzzle-drawer--bottom .puzzle-drawer__resize-bar {
+:where(.puzzle-drawer--top .puzzle-drawer__resize-bar),
+:where(.puzzle-drawer--bottom .puzzle-drawer__resize-bar) {
     cursor: row-resize;
     width: 128px;
     margin: 0 auto;
 }
 
-.puzzle-drawer--top .puzzle-drawer__resize-bar-inner,
-.puzzle-drawer--bottom .puzzle-drawer__resize-bar-inner {
+:where(.puzzle-drawer--top .puzzle-drawer__resize-bar-inner),
+:where(.puzzle-drawer--bottom .puzzle-drawer__resize-bar-inner) {
     height: 4px;
     min-height: 4px;
     width: 100%;
     background-color: var(--puzzle-color-border-strong, rgba(0, 0, 0, 0.5));
 }
 
-.puzzle-drawer--left .puzzle-drawer__resize-bar,
-.puzzle-drawer--right .puzzle-drawer__resize-bar {
+:where(.puzzle-drawer--left .puzzle-drawer__resize-bar),
+:where(.puzzle-drawer--right .puzzle-drawer__resize-bar) {
     cursor: col-resize;
     height: 100%;
     padding: 0;
 }
 
-.puzzle-drawer--left .puzzle-drawer__resize-bar {
+:where(.puzzle-drawer--left .puzzle-drawer__resize-bar) {
     border-right: 2px solid var(--puzzle-color-border-strong, rgba(0, 0, 0, 0.5));
 }
 
-.puzzle-drawer--right .puzzle-drawer__resize-bar {
+:where(.puzzle-drawer--right .puzzle-drawer__resize-bar) {
     border-left: 2px solid var(--puzzle-color-border-strong, rgba(0, 0, 0, 0.5));
 }
 
-.puzzle-drawer--left .puzzle-drawer__resize-bar-inner,
-.puzzle-drawer--right .puzzle-drawer__resize-bar-inner {
+:where(.puzzle-drawer--left .puzzle-drawer__resize-bar-inner),
+:where(.puzzle-drawer--right .puzzle-drawer__resize-bar-inner) {
     width: 4px;
     min-width: 4px;
     height: 100%;
 }
 
-.puzzle-drawer--left {
+:where(.puzzle-drawer--left) {
     top: 0;
     left: 0;
     height: 100%;
     max-width: calc(100% - 2.5rem);
 }
 
-.puzzle-drawer--right {
+:where(.puzzle-drawer--right) {
     top: 0;
     right: 0;
     height: 100%;
     max-width: calc(100% - 2.5rem);
 }
 
-.puzzle-drawer--top {
+:where(.puzzle-drawer--top) {
     top: 0;
     left: 0;
     width: 100%;
     max-height: calc(100% - 2.5rem);
 }
 
-.puzzle-drawer--bottom {
+:where(.puzzle-drawer--bottom) {
     bottom: 0;
     left: 0;
     width: 100%;
     max-height: calc(100% - 2.5rem);
 }
 
-.puzzle-drawer__content-wrapper {
+:where(.puzzle-drawer__content-wrapper) {
     flex: 1 1 auto;
     overflow: hidden;
 }
 
-.puzzle-drawer__content {
+:where(.puzzle-drawer__content) {
     overflow-y: auto;
     max-height: 100%;
     flex: 1 1 auto;
 }
 
-.puzzle-drawer--top .puzzle-drawer__content-wrapper {
+:where(.puzzle-drawer--top .puzzle-drawer__content-wrapper) {
     padding: var(--puzzle-space-4, 1.5rem) var(--puzzle-space-2, 0.75rem) 0;
 }
 
-.puzzle-drawer--top .puzzle-drawer__content {
+:where(.puzzle-drawer--top .puzzle-drawer__content) {
     padding: 0 var(--puzzle-space-2, 0.75rem);
 }
 
-.puzzle-drawer--bottom .puzzle-drawer__content-wrapper {
+:where(.puzzle-drawer--bottom .puzzle-drawer__content-wrapper) {
     padding: 0 var(--puzzle-space-2, 0.75rem) var(--puzzle-space-4, 1.5rem);
 }
 
-.puzzle-drawer--bottom .puzzle-drawer__content {
+:where(.puzzle-drawer--bottom .puzzle-drawer__content) {
     padding: 0 var(--puzzle-space-2, 0.75rem);
 }
 
-.puzzle-drawer--left .puzzle-drawer__content-wrapper {
+:where(.puzzle-drawer--left .puzzle-drawer__content-wrapper) {
     padding: var(--puzzle-space-4, 1.5rem) var(--puzzle-space-2, 0.75rem) var(--puzzle-space-4, 1.5rem)
         var(--puzzle-space-4, 1.5rem);
     overflow-x: hidden;
 }
 
-.puzzle-drawer--left .puzzle-drawer__content {
+:where(.puzzle-drawer--left .puzzle-drawer__content) {
     padding: 0 var(--puzzle-space-2, 0.75rem);
     min-width: 96px;
 }
 
-.puzzle-drawer--right .puzzle-drawer__content-wrapper {
+:where(.puzzle-drawer--right .puzzle-drawer__content-wrapper) {
     padding: var(--puzzle-space-4, 1.5rem) var(--puzzle-space-2, 0.75rem) var(--puzzle-space-4, 1.5rem)
         var(--puzzle-space-2, 0.75rem);
 }
 
-.puzzle-drawer--right .puzzle-drawer__content {
+:where(.puzzle-drawer--right .puzzle-drawer__content) {
     padding: 0 var(--puzzle-space-2, 0.75rem);
 }
 

@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-sidebar {
+:where(.puzzle-sidebar) {
     position: sticky;
     top: var(--puzzle-sticky-offset, 0px);
 

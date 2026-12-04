@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-image-hotspot-editor {
+:where(.puzzle-image-hotspot-editor) {
   display: flex;
   flex-direction: column;
   gap: var(--puzzle-space-3, 0.75rem);
@@ -10,27 +10,27 @@
   color: var(--puzzle-color-text);
 }
 
-.puzzle-image-hotspot-editor__tools,
-.puzzle-image-hotspot-editor__hotspot-list {
+:where(.puzzle-image-hotspot-editor__tools),
+:where(.puzzle-image-hotspot-editor__hotspot-list) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--puzzle-space-2, 0.5rem);
 }
 
-.puzzle-image-hotspot-editor__hotspot-list {
+:where(.puzzle-image-hotspot-editor__hotspot-list) {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.puzzle-image-hotspot-editor__hotspot-list li {
+:where(.puzzle-image-hotspot-editor__hotspot-list li) {
   display: flex;
 }
 
-.puzzle-image-hotspot-editor__tool,
-.puzzle-image-hotspot-editor__hotspot-select,
-.puzzle-image-hotspot-editor__delete {
+:where(.puzzle-image-hotspot-editor__tool),
+:where(.puzzle-image-hotspot-editor__hotspot-select),
+:where(.puzzle-image-hotspot-editor__delete) {
   min-height: 2.25rem;
   padding: var(--puzzle-space-2, 0.5rem) var(--puzzle-space-3, 0.75rem);
   border: 1px solid var(--puzzle-color-border);
@@ -41,27 +41,27 @@
   cursor: pointer;
 }
 
-.puzzle-image-hotspot-editor__tool:hover,
-.puzzle-image-hotspot-editor__hotspot-select:hover,
-.puzzle-image-hotspot-editor__delete:hover {
+:where(.puzzle-image-hotspot-editor__tool:hover),
+:where(.puzzle-image-hotspot-editor__hotspot-select:hover),
+:where(.puzzle-image-hotspot-editor__delete:hover) {
   border-color: var(--puzzle-color-primary);
 }
 
-.puzzle-image-hotspot-editor__tool[aria-pressed="true"],
-.puzzle-image-hotspot-editor__hotspot-select[aria-pressed="true"] {
+:where(.puzzle-image-hotspot-editor__tool[aria-pressed="true"]),
+:where(.puzzle-image-hotspot-editor__hotspot-select[aria-pressed="true"]) {
   border-color: var(--puzzle-color-primary);
   background: color-mix(in srgb, var(--puzzle-color-primary), transparent 92%);
   color: var(--puzzle-color-primary);
 }
 
-.puzzle-image-hotspot-editor button:focus-visible,
-.puzzle-image-hotspot-editor input:focus-visible,
-.puzzle-image-hotspot-editor__stage:focus-visible {
+:where(.puzzle-image-hotspot-editor button:focus-visible),
+:where(.puzzle-image-hotspot-editor input:focus-visible),
+:where(.puzzle-image-hotspot-editor__stage:focus-visible) {
   outline: 2px solid var(--puzzle-color-ring);
   outline-offset: 3px;
 }
 
-.puzzle-image-hotspot-editor__stage {
+:where(.puzzle-image-hotspot-editor__stage) {
   position: relative;
   overflow: hidden;
   width: 100%;
@@ -73,22 +73,22 @@
   touch-action: none;
 }
 
-.puzzle-image-hotspot-editor__image {
+:where(.puzzle-image-hotspot-editor__image) {
   display: block;
   width: 100%;
   height: auto;
   user-select: none;
 }
 
-.puzzle-image-hotspot-editor__hotspot,
-.puzzle-image-hotspot-editor__focal,
-.puzzle-image-hotspot-editor__drawing {
+:where(.puzzle-image-hotspot-editor__hotspot),
+:where(.puzzle-image-hotspot-editor__focal),
+:where(.puzzle-image-hotspot-editor__drawing) {
   position: absolute;
   box-sizing: border-box;
   touch-action: none;
 }
 
-.puzzle-image-hotspot-editor__hotspot {
+:where(.puzzle-image-hotspot-editor__hotspot) {
   border: 2px solid var(--puzzle-color-primary);
   border-radius: var(--puzzle-radius-sm, 0.25rem);
   background: color-mix(in srgb, var(--puzzle-color-primary), transparent 84%);
@@ -97,19 +97,19 @@
   line-height: normal;
 }
 
-.puzzle-image-hotspot-editor__hotspot[data-kind="point"] {
+:where(.puzzle-image-hotspot-editor__hotspot[data-kind="point"]) {
   width: 1.5rem;
   height: 1.5rem;
   border-radius: 50%;
   transform: translate(-50%, -50%);
 }
 
-.puzzle-image-hotspot-editor__hotspot[aria-pressed="true"] {
+:where(.puzzle-image-hotspot-editor__hotspot[aria-pressed="true"]) {
   border-color: var(--puzzle-color-ring);
   box-shadow: 0 0 0 2px var(--puzzle-color-surface);
 }
 
-.puzzle-image-hotspot-editor__focal {
+:where(.puzzle-image-hotspot-editor__focal) {
   z-index: 1;
   width: 1.75rem;
   height: 1.75rem;
@@ -127,12 +127,12 @@
   transform: translate(-50%, -50%);
 }
 
-.puzzle-image-hotspot-editor__focal:focus-visible {
+:where(.puzzle-image-hotspot-editor__focal:focus-visible) {
   outline: 2px solid var(--puzzle-color-ring);
   outline-offset: 4px;
 }
 
-.puzzle-image-hotspot-editor__label {
+:where(.puzzle-image-hotspot-editor__label) {
   position: absolute;
   inset-inline-start: 0;
   inset-block-end: 100%;
@@ -147,32 +147,32 @@
   white-space: nowrap;
 }
 
-.puzzle-image-hotspot-editor__drawing {
+:where(.puzzle-image-hotspot-editor__drawing) {
   border: 2px dashed var(--puzzle-color-primary);
   background: color-mix(in srgb, var(--puzzle-color-primary), transparent 85%);
   pointer-events: none;
 }
 
-.puzzle-image-hotspot-editor__help {
+:where(.puzzle-image-hotspot-editor__help) {
   margin: 0;
   color: var(--puzzle-color-text-muted);
   font-size: var(--puzzle-font-size-xs, 0.75rem);
   line-height: 1.5;
 }
 
-.puzzle-image-hotspot-editor__list {
+:where(.puzzle-image-hotspot-editor__list) {
   display: flex;
   flex-direction: column;
   gap: var(--puzzle-space-2, 0.5rem);
 }
 
-.puzzle-image-hotspot-editor__list-label {
+:where(.puzzle-image-hotspot-editor__list-label) {
   color: var(--puzzle-color-text-muted);
   font-size: var(--puzzle-font-size-sm, 0.875rem);
   font-weight: var(--puzzle-font-weight-medium, 500);
 }
 
-.puzzle-image-hotspot-editor__details {
+:where(.puzzle-image-hotspot-editor__details) {
   display: flex;
   flex-wrap: wrap;
   align-items: end;
@@ -184,14 +184,14 @@
   border-radius: var(--puzzle-radius-md, 0.5rem);
 }
 
-.puzzle-image-hotspot-editor__details legend {
+:where(.puzzle-image-hotspot-editor__details legend) {
   padding-inline: var(--puzzle-space-1, 0.25rem);
   color: var(--puzzle-color-text);
   font-size: var(--puzzle-font-size-sm, 0.875rem);
   font-weight: var(--puzzle-font-weight-medium, 500);
 }
 
-.puzzle-image-hotspot-editor__details label {
+:where(.puzzle-image-hotspot-editor__details label) {
   display: flex;
   flex-direction: column;
   gap: var(--puzzle-space-1, 0.25rem);
@@ -200,7 +200,7 @@
   font-size: var(--puzzle-font-size-xs, 0.75rem);
 }
 
-.puzzle-image-hotspot-editor__details input {
+:where(.puzzle-image-hotspot-editor__details input) {
   box-sizing: border-box;
   width: 100%;
   min-height: 2.25rem;
@@ -212,21 +212,21 @@
   font: inherit;
 }
 
-.puzzle-image-hotspot-editor__delete {
+:where(.puzzle-image-hotspot-editor__delete) {
   border-color: var(--puzzle-color-danger);
   color: var(--puzzle-color-danger);
 }
 
-.puzzle-image-hotspot-editor[data-disabled="true"] {
+:where(.puzzle-image-hotspot-editor[data-disabled="true"]) {
   opacity: 0.6;
 }
 
-.puzzle-image-hotspot-editor [disabled] {
+:where(.puzzle-image-hotspot-editor [disabled]) {
   cursor: not-allowed;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .puzzle-image-hotspot-editor * {
+  :where(.puzzle-image-hotspot-editor *) {
     scroll-behavior: auto;
     transition-duration: 0.01ms;
   }

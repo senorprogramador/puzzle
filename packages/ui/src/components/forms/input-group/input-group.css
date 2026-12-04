@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-input-group {
+:where(.puzzle-input-group) {
     box-sizing: border-box;
     display: flex;
     align-items: stretch;
@@ -20,16 +20,16 @@
         box-shadow var(--puzzle-duration-fast, 150ms) var(--puzzle-easing-standard, ease);
 }
 
-/* Shared focus state */
+:where(/* Shared focus state */
 
-.puzzle-input-group:focus-within {
+.puzzle-input-group:focus-within) {
     border-color: var(--puzzle-color-ring);
     box-shadow: 0 0 0 2px color-mix(in srgb, var(--puzzle-color-ring), transparent 82%);
 }
 
-/* Existing TextInput */
+:where(/* Existing TextInput */
 
-.puzzle-input-group > .puzzle-input {
+.puzzle-input-group > .puzzle-input) {
     flex: 1 1 0;
 
     width: auto;
@@ -43,14 +43,14 @@
     box-shadow: none;
 }
 
-.puzzle-input-group > .puzzle-input:focus-within {
+:where(.puzzle-input-group > .puzzle-input:focus-within) {
     border-color: transparent;
     box-shadow: none;
 }
 
-/* Addons */
+:where(/* Addons */
 
-.puzzle-input-group__addon {
+.puzzle-input-group__addon) {
     display: inline-flex;
     flex: 0 0 auto;
     align-items: center;
@@ -65,20 +65,20 @@
     white-space: nowrap;
 }
 
-/* Visual positioning is independent of DOM order. */
+:where(/* Visual positioning is independent of DOM order. */
 
-.puzzle-input-group__addon[data-align="start"] {
+.puzzle-input-group__addon[data-align="start"]) {
     order: -1;
     border-inline-end: 1px solid var(--puzzle-color-border);
 }
 
-.puzzle-input-group__addon[data-align="end"] {
+:where(.puzzle-input-group__addon[data-align="end"]) {
     order: 1;
     border-inline-start: 1px solid var(--puzzle-color-border);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .puzzle-input-group {
+    :where(.puzzle-input-group) {
         transition: none;
     }
 }

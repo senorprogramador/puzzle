@@ -1,44 +1,44 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-paper {
+:where(.puzzle-paper) {
     background: var(--puzzle-color-surface, #ffffff);
     border-radius: var(--puzzle-radius-md, 0.5rem);
 }
 
-.puzzle-paper.elevation-1 {
+:where(.puzzle-paper.elevation-1) {
     box-shadow: var(--puzzle-elevation-1);
 }
 
-.puzzle-paper.elevation-2 {
+:where(.puzzle-paper.elevation-2) {
     box-shadow: var(--puzzle-elevation-2);
 }
 
-.puzzle-paper.elevation-3 {
+:where(.puzzle-paper.elevation-3) {
     box-shadow: var(--puzzle-elevation-3);
 }
 
-.puzzle-paper.elevation-4 {
+:where(.puzzle-paper.elevation-4) {
     box-shadow: var(--puzzle-elevation-4);
 }
 
-.puzzle-paper.elevation-6 {
+:where(.puzzle-paper.elevation-6) {
     box-shadow: var(--puzzle-elevation-6);
 }
 
-.puzzle-paper.elevation-8 {
+:where(.puzzle-paper.elevation-8) {
     box-shadow: var(--puzzle-elevation-8);
 }
 
-.puzzle-paper.elevation-12 {
+:where(.puzzle-paper.elevation-12) {
     box-shadow: var(--puzzle-elevation-12);
 }
 
-.puzzle-paper.elevation-16 {
+:where(.puzzle-paper.elevation-16) {
     box-shadow: var(--puzzle-elevation-16);
 }
 
-.puzzle-paper.elevation-24 {
+:where(.puzzle-paper.elevation-24) {
     box-shadow: var(--puzzle-elevation-24);
 }
 

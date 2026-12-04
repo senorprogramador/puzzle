@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-sortable-tree__root {
+:where(.puzzle-sortable-tree__root) {
   --puzzle-sortable-tree-indentation: var(--puzzle-space-4, 1rem);
   --puzzle-sortable-tree-row-height: var(--puzzle-space-9, 2.25rem);
   --puzzle-sortable-tree-duration: var(--puzzle-duration-fast, 120ms);
@@ -16,14 +16,14 @@
   list-style: none;
 }
 
-.puzzle-sortable-tree__item {
+:where(.puzzle-sortable-tree__item) {
   min-width: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.puzzle-sortable-tree__row {
+:where(.puzzle-sortable-tree__row) {
   display: flex;
   align-items: center;
   gap: var(--puzzle-space-1, 0.25rem);
@@ -34,30 +34,30 @@
   transition: background-color var(--puzzle-sortable-tree-duration) ease;
 }
 
-.puzzle-sortable-tree__item:hover > .puzzle-sortable-tree__row {
+:where(.puzzle-sortable-tree__item:hover > .puzzle-sortable-tree__row) {
   background: var(--puzzle-color-surface-sunken);
 }
 
-.puzzle-sortable-tree__item[aria-selected="true"] > .puzzle-sortable-tree__row {
+:where(.puzzle-sortable-tree__item[aria-selected="true"] > .puzzle-sortable-tree__row) {
   background: color-mix(in srgb, var(--puzzle-color-primary) 12%, transparent);
 }
 
-.puzzle-sortable-tree__item:focus-visible > .puzzle-sortable-tree__row {
+:where(.puzzle-sortable-tree__item:focus-visible > .puzzle-sortable-tree__row) {
   outline: 2px solid var(--puzzle-color-ring);
   outline-offset: -2px;
 }
 
-.puzzle-sortable-tree__item[data-dragging="true"] > .puzzle-sortable-tree__row {
+:where(.puzzle-sortable-tree__item[data-dragging="true"] > .puzzle-sortable-tree__row) {
   opacity: 0.55;
 }
 
-.puzzle-sortable-tree__item[data-drop-target="true"] > .puzzle-sortable-tree__row {
+:where(.puzzle-sortable-tree__item[data-drop-target="true"] > .puzzle-sortable-tree__row) {
   background: color-mix(in srgb, var(--puzzle-color-primary) 12%, transparent);
   box-shadow: inset 0 0 0 2px var(--puzzle-color-primary);
 }
 
-.puzzle-sortable-tree__handle,
-.puzzle-sortable-tree__toggle {
+:where(.puzzle-sortable-tree__handle),
+:where(.puzzle-sortable-tree__toggle) {
   display: inline-flex;
   flex: 0 0 var(--puzzle-space-6, 1.5rem);
   align-items: center;
@@ -70,24 +70,24 @@
   color: var(--puzzle-color-text-muted);
 }
 
-.puzzle-sortable-tree__handle {
+:where(.puzzle-sortable-tree__handle) {
   cursor: grab;
   touch-action: none;
 }
 
-.puzzle-sortable-tree__handle:active {
+:where(.puzzle-sortable-tree__handle:active) {
   cursor: grabbing;
 }
 
-.puzzle-sortable-tree__handle:disabled {
+:where(.puzzle-sortable-tree__handle:disabled) {
   cursor: default;
 }
 
-.puzzle-sortable-tree__toggle {
+:where(.puzzle-sortable-tree__toggle) {
   cursor: pointer;
 }
 
-.puzzle-sortable-tree__toggle > span {
+:where(.puzzle-sortable-tree__toggle > span) {
   width: 0.4rem;
   height: 0.4rem;
   border-inline-end: 2px solid currentColor;
@@ -96,21 +96,21 @@
   transition: transform var(--puzzle-sortable-tree-duration) ease;
 }
 
-.puzzle-sortable-tree__toggle[aria-expanded="true"] > span {
+:where(.puzzle-sortable-tree__toggle[aria-expanded="true"] > span) {
   transform: translateY(-0.1rem) rotate(45deg);
 }
 
-.puzzle-sortable-tree__toggle-spacer {
+:where(.puzzle-sortable-tree__toggle-spacer) {
   flex: 0 0 var(--puzzle-space-6, 1.5rem);
 }
 
-.puzzle-sortable-tree__handle:focus-visible,
-.puzzle-sortable-tree__toggle:focus-visible {
+:where(.puzzle-sortable-tree__handle:focus-visible),
+:where(.puzzle-sortable-tree__toggle:focus-visible) {
   outline: 2px solid var(--puzzle-color-ring);
   outline-offset: 1px;
 }
 
-.puzzle-sortable-tree__content {
+:where(.puzzle-sortable-tree__content) {
   display: flex;
   flex: 1 1 auto;
   align-items: center;
@@ -118,33 +118,33 @@
   min-width: 0;
 }
 
-.puzzle-sortable-tree__icon {
+:where(.puzzle-sortable-tree__icon) {
   display: inline-flex;
   flex: 0 0 auto;
   width: 1rem;
   height: 1rem;
 }
 
-.puzzle-sortable-tree__icon > svg {
+:where(.puzzle-sortable-tree__icon > svg) {
   width: 100%;
   height: 100%;
 }
 
-.puzzle-sortable-tree__label {
+:where(.puzzle-sortable-tree__label) {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.puzzle-sortable-tree__actions {
+:where(.puzzle-sortable-tree__actions) {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
   gap: var(--puzzle-space-1, 0.25rem);
 }
 
-.puzzle-sortable-tree__group {
+:where(.puzzle-sortable-tree__group) {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -154,11 +154,11 @@
   list-style: none;
 }
 
-.puzzle-sortable-tree--sm {
+:where(.puzzle-sortable-tree--sm) {
   --puzzle-sortable-tree-row-height: var(--puzzle-space-8, 2rem);
 }
 
-.puzzle-sortable-tree__visually-hidden {
+:where(.puzzle-sortable-tree__visually-hidden) {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -170,15 +170,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .puzzle-sortable-tree__row,
-  .puzzle-sortable-tree__toggle > span {
+  :where(.puzzle-sortable-tree__row),
+  :where(.puzzle-sortable-tree__toggle > span) {
     transition: none;
   }
 }
 
 @media (forced-colors: active) {
-  .puzzle-sortable-tree__item[data-drop-target="true"] > .puzzle-sortable-tree__row,
-  .puzzle-sortable-tree__item[aria-selected="true"] > .puzzle-sortable-tree__row {
+  :where(.puzzle-sortable-tree__item[data-drop-target="true"] > .puzzle-sortable-tree__row),
+  :where(.puzzle-sortable-tree__item[aria-selected="true"] > .puzzle-sortable-tree__row) {
     outline: 1px solid Highlight;
     outline-offset: -1px;
   }

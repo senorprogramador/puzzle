@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-stack {
+:where(.puzzle-stack) {
     --stack-align-h: flex-start;
     --stack-align-v: flex-start;
     --stack-main-alignment: var(--stack-align-v);
@@ -13,220 +13,220 @@
     align-items: stretch;
 }
 
-.puzzle-stack.has-alignment {
+:where(.puzzle-stack.has-alignment) {
     justify-content: var(--stack-main-alignment);
     align-items: var(--stack-cross-alignment);
 }
 
-.puzzle-stack.nowrap {
+:where(.puzzle-stack.nowrap) {
     flex-wrap: nowrap;
 }
-.puzzle-stack.wrap {
+:where(.puzzle-stack.wrap) {
     flex-wrap: wrap;
 }
-.puzzle-stack.wrap-reverse {
+:where(.puzzle-stack.wrap-reverse) {
     flex-wrap: wrap-reverse;
 }
 
-.puzzle-stack.gap-0 {
+:where(.puzzle-stack.gap-0) {
     gap: 0;
 }
-.puzzle-stack.gap-xs {
+:where(.puzzle-stack.gap-xs) {
     gap: var(--puzzle-space-1, 0.25rem);
 }
-.puzzle-stack.gap-sm {
+:where(.puzzle-stack.gap-sm) {
     gap: var(--puzzle-space-2, 0.5rem);
 }
-.puzzle-stack.gap-md {
+:where(.puzzle-stack.gap-md) {
     gap: var(--puzzle-space-4, 1rem);
 }
-.puzzle-stack.gap-lg {
+:where(.puzzle-stack.gap-lg) {
     gap: var(--puzzle-space-8, 2rem);
 }
-.puzzle-stack.gap-xl {
+:where(.puzzle-stack.gap-xl) {
     gap: var(--puzzle-space-16, 4rem);
 }
 
-.puzzle-stack.direction-mobile-row {
+:where(.puzzle-stack.direction-mobile-row) {
     flex-direction: row;
     --stack-main-alignment: var(--stack-align-h);
     --stack-cross-alignment: var(--stack-align-v);
 }
-.puzzle-stack.direction-mobile-row.reverse {
+:where(.puzzle-stack.direction-mobile-row.reverse) {
     flex-direction: row-reverse;
 }
-.puzzle-stack.direction-mobile-col {
+:where(.puzzle-stack.direction-mobile-col) {
     flex-direction: column;
     --stack-main-alignment: var(--stack-align-v);
     --stack-cross-alignment: var(--stack-align-h);
 }
-.puzzle-stack.direction-mobile-col.reverse {
+:where(.puzzle-stack.direction-mobile-col.reverse) {
     flex-direction: column-reverse;
 }
 
-.puzzle-stack.align-h-mobile-start {
+:where(.puzzle-stack.align-h-mobile-start) {
     --stack-align-h: flex-start;
 }
-.puzzle-stack.align-h-mobile-center {
+:where(.puzzle-stack.align-h-mobile-center) {
     --stack-align-h: center;
 }
-.puzzle-stack.align-h-mobile-end {
+:where(.puzzle-stack.align-h-mobile-end) {
     --stack-align-h: flex-end;
 }
-.puzzle-stack.align-h-mobile-stretch {
+:where(.puzzle-stack.align-h-mobile-stretch) {
     --stack-align-h: stretch;
 }
-.puzzle-stack.align-h-mobile-around {
+:where(.puzzle-stack.align-h-mobile-around) {
     --stack-align-h: space-around;
 }
-.puzzle-stack.align-h-mobile-between {
+:where(.puzzle-stack.align-h-mobile-between) {
     --stack-align-h: space-between;
 }
-.puzzle-stack.align-h-mobile-evenly {
+:where(.puzzle-stack.align-h-mobile-evenly) {
     --stack-align-h: space-evenly;
 }
-.puzzle-stack.align-v-mobile-start {
+:where(.puzzle-stack.align-v-mobile-start) {
     --stack-align-v: flex-start;
 }
-.puzzle-stack.align-v-mobile-center {
+:where(.puzzle-stack.align-v-mobile-center) {
     --stack-align-v: center;
 }
-.puzzle-stack.align-v-mobile-end {
+:where(.puzzle-stack.align-v-mobile-end) {
     --stack-align-v: flex-end;
 }
-.puzzle-stack.align-v-mobile-stretch {
+:where(.puzzle-stack.align-v-mobile-stretch) {
     --stack-align-v: stretch;
 }
-.puzzle-stack.align-v-mobile-around {
+:where(.puzzle-stack.align-v-mobile-around) {
     --stack-align-v: space-around;
 }
-.puzzle-stack.align-v-mobile-between {
+:where(.puzzle-stack.align-v-mobile-between) {
     --stack-align-v: space-between;
 }
-.puzzle-stack.align-v-mobile-evenly {
+:where(.puzzle-stack.align-v-mobile-evenly) {
     --stack-align-v: space-evenly;
 }
 
 @media (min-width: 768px) {
-    .puzzle-stack.direction-tablet-row {
+    :where(.puzzle-stack.direction-tablet-row) {
         flex-direction: row;
         --stack-main-alignment: var(--stack-align-h);
         --stack-cross-alignment: var(--stack-align-v);
     }
-    .puzzle-stack.direction-tablet-row.reverse {
+    :where(.puzzle-stack.direction-tablet-row.reverse) {
         flex-direction: row-reverse;
     }
-    .puzzle-stack.direction-tablet-col {
+    :where(.puzzle-stack.direction-tablet-col) {
         flex-direction: column;
         --stack-main-alignment: var(--stack-align-v);
         --stack-cross-alignment: var(--stack-align-h);
     }
-    .puzzle-stack.direction-tablet-col.reverse {
+    :where(.puzzle-stack.direction-tablet-col.reverse) {
         flex-direction: column-reverse;
     }
 
-    .puzzle-stack.align-h-tablet-start {
+    :where(.puzzle-stack.align-h-tablet-start) {
         --stack-align-h: flex-start;
     }
-    .puzzle-stack.align-h-tablet-center {
+    :where(.puzzle-stack.align-h-tablet-center) {
         --stack-align-h: center;
     }
-    .puzzle-stack.align-h-tablet-end {
+    :where(.puzzle-stack.align-h-tablet-end) {
         --stack-align-h: flex-end;
     }
-    .puzzle-stack.align-h-tablet-stretch {
+    :where(.puzzle-stack.align-h-tablet-stretch) {
         --stack-align-h: stretch;
     }
-    .puzzle-stack.align-h-tablet-around {
+    :where(.puzzle-stack.align-h-tablet-around) {
         --stack-align-h: space-around;
     }
-    .puzzle-stack.align-h-tablet-between {
+    :where(.puzzle-stack.align-h-tablet-between) {
         --stack-align-h: space-between;
     }
-    .puzzle-stack.align-h-tablet-evenly {
+    :where(.puzzle-stack.align-h-tablet-evenly) {
         --stack-align-h: space-evenly;
     }
-    .puzzle-stack.align-v-tablet-start {
+    :where(.puzzle-stack.align-v-tablet-start) {
         --stack-align-v: flex-start;
     }
-    .puzzle-stack.align-v-tablet-center {
+    :where(.puzzle-stack.align-v-tablet-center) {
         --stack-align-v: center;
     }
-    .puzzle-stack.align-v-tablet-end {
+    :where(.puzzle-stack.align-v-tablet-end) {
         --stack-align-v: flex-end;
     }
-    .puzzle-stack.align-v-tablet-stretch {
+    :where(.puzzle-stack.align-v-tablet-stretch) {
         --stack-align-v: stretch;
     }
-    .puzzle-stack.align-v-tablet-around {
+    :where(.puzzle-stack.align-v-tablet-around) {
         --stack-align-v: space-around;
     }
-    .puzzle-stack.align-v-tablet-between {
+    :where(.puzzle-stack.align-v-tablet-between) {
         --stack-align-v: space-between;
     }
-    .puzzle-stack.align-v-tablet-evenly {
+    :where(.puzzle-stack.align-v-tablet-evenly) {
         --stack-align-v: space-evenly;
     }
 }
 
 @media (min-width: 1024px) {
-    .puzzle-stack.direction-desktop-row {
+    :where(.puzzle-stack.direction-desktop-row) {
         flex-direction: row;
         --stack-main-alignment: var(--stack-align-h);
         --stack-cross-alignment: var(--stack-align-v);
     }
-    .puzzle-stack.direction-desktop-row.reverse {
+    :where(.puzzle-stack.direction-desktop-row.reverse) {
         flex-direction: row-reverse;
     }
-    .puzzle-stack.direction-desktop-col {
+    :where(.puzzle-stack.direction-desktop-col) {
         flex-direction: column;
         --stack-main-alignment: var(--stack-align-v);
         --stack-cross-alignment: var(--stack-align-h);
     }
-    .puzzle-stack.direction-desktop-col.reverse {
+    :where(.puzzle-stack.direction-desktop-col.reverse) {
         flex-direction: column-reverse;
     }
 
-    .puzzle-stack.align-h-desktop-start {
+    :where(.puzzle-stack.align-h-desktop-start) {
         --stack-align-h: flex-start;
     }
-    .puzzle-stack.align-h-desktop-center {
+    :where(.puzzle-stack.align-h-desktop-center) {
         --stack-align-h: center;
     }
-    .puzzle-stack.align-h-desktop-end {
+    :where(.puzzle-stack.align-h-desktop-end) {
         --stack-align-h: flex-end;
     }
-    .puzzle-stack.align-h-desktop-stretch {
+    :where(.puzzle-stack.align-h-desktop-stretch) {
         --stack-align-h: stretch;
     }
-    .puzzle-stack.align-h-desktop-around {
+    :where(.puzzle-stack.align-h-desktop-around) {
         --stack-align-h: space-around;
     }
-    .puzzle-stack.align-h-desktop-between {
+    :where(.puzzle-stack.align-h-desktop-between) {
         --stack-align-h: space-between;
     }
-    .puzzle-stack.align-h-desktop-evenly {
+    :where(.puzzle-stack.align-h-desktop-evenly) {
         --stack-align-h: space-evenly;
     }
-    .puzzle-stack.align-v-desktop-start {
+    :where(.puzzle-stack.align-v-desktop-start) {
         --stack-align-v: flex-start;
     }
-    .puzzle-stack.align-v-desktop-center {
+    :where(.puzzle-stack.align-v-desktop-center) {
         --stack-align-v: center;
     }
-    .puzzle-stack.align-v-desktop-end {
+    :where(.puzzle-stack.align-v-desktop-end) {
         --stack-align-v: flex-end;
     }
-    .puzzle-stack.align-v-desktop-stretch {
+    :where(.puzzle-stack.align-v-desktop-stretch) {
         --stack-align-v: stretch;
     }
-    .puzzle-stack.align-v-desktop-around {
+    :where(.puzzle-stack.align-v-desktop-around) {
         --stack-align-v: space-around;
     }
-    .puzzle-stack.align-v-desktop-between {
+    :where(.puzzle-stack.align-v-desktop-between) {
         --stack-align-v: space-between;
     }
-    .puzzle-stack.align-v-desktop-evenly {
+    :where(.puzzle-stack.align-v-desktop-evenly) {
         --stack-align-v: space-evenly;
     }
 }

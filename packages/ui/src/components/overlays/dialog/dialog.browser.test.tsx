@@ -1,4 +1,5 @@
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { Theme } from "@puzzle-ui/theme";
 import { useState } from "react";
 import { afterEach, describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
@@ -124,4 +125,48 @@ describe.each(["Dialog", "Drawer"] as const)("%s inputs (browser)", (container) 
     await waitFor(() => expect(dialog).not.toBeInTheDocument());
     await waitFor(() => expect(trigger).toHaveFocus());
   });
+});
+
+it("applies Theme shape and spacing tokens to Dialog", async () => {
+  render(
+    <Theme
+      tokens={{
+        dialog: {
+          borderRadius: "20px",
+          gap: "10px",
+          paddingX: "24px",
+          paddingY: "8px",
+        },
+      }}
+    >
+      <Dialog
+        open
+        onOpenChange={() => {}}
+        title="Tokenized dialog"
+        footer={<button type="button">Save</button>}
+      >
+        Dialog body
+      </Dialog>
+    </Theme>,
+  );
+
+  const dialog = await screen.findByRole("dialog", { name: "Tokenized dialog" });
+  const header = dialog.querySelector<HTMLElement>(".puzzle-dialog__header");
+  const body = dialog.querySelector<HTMLElement>(".puzzle-dialog__body");
+  const footer = dialog.querySelector<HTMLElement>(".puzzle-dialog__footer");
+
+  if (!header || !body || !footer) {
+    throw new Error("Dialog parts were not rendered.");
+  }
+
+  expect(getComputedStyle(dialog).borderRadius).toBe("20px");
+  expect(getComputedStyle(header).gap).toBe("10px");
+  expect(getComputedStyle(header).paddingLeft).toBe("24px");
+  expect(getComputedStyle(header).paddingTop).toBe("8px");
+  expect(getComputedStyle(header).paddingBottom).toBe("8px");
+  expect(getComputedStyle(body).paddingLeft).toBe("24px");
+  expect(getComputedStyle(body).paddingTop).toBe("8px");
+  expect(getComputedStyle(footer).gap).toBe("10px");
+  expect(getComputedStyle(footer).paddingLeft).toBe("24px");
+  expect(getComputedStyle(footer).paddingTop).toBe("8px");
 });

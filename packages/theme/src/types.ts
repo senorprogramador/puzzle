@@ -147,6 +147,27 @@ export type ThemeTokens = {
     full: string;
   };
 
+  button: {
+    borderRadius: string;
+    gap: string;
+    paddingX: string;
+    paddingY: string;
+  };
+
+  card: {
+    borderRadius: string;
+    gap: string;
+    paddingX: string;
+    paddingY: string;
+  };
+
+  dialog: {
+    borderRadius: string;
+    gap: string;
+    paddingX: string;
+    paddingY: string;
+  };
+
   shadows: {
     none: string;
     xs: string;

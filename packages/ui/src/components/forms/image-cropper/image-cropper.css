@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-image-cropper {
+:where(.puzzle-image-cropper) {
   display: flex;
   flex-direction: column;
   gap: var(--puzzle-space-3, 0.75rem);
@@ -10,8 +10,8 @@
   color: var(--puzzle-color-text);
 }
 
-.puzzle-image-cropper__presets,
-.puzzle-image-cropper__controls {
+:where(.puzzle-image-cropper__presets),
+:where(.puzzle-image-cropper__controls) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -19,8 +19,8 @@
   gap: var(--puzzle-space-2, 0.5rem);
 }
 
-.puzzle-image-cropper__preset,
-.puzzle-image-cropper__reset {
+:where(.puzzle-image-cropper__preset),
+:where(.puzzle-image-cropper__reset) {
   min-height: 2.25rem;
   padding: var(--puzzle-space-2, 0.5rem) var(--puzzle-space-3, 0.75rem);
   border: 1px solid var(--puzzle-color-border);
@@ -31,25 +31,25 @@
   cursor: pointer;
 }
 
-.puzzle-image-cropper__preset:hover,
-.puzzle-image-cropper__reset:hover {
+:where(.puzzle-image-cropper__preset:hover),
+:where(.puzzle-image-cropper__reset:hover) {
   border-color: var(--puzzle-color-primary);
 }
 
-.puzzle-image-cropper__preset[aria-pressed="true"] {
+:where(.puzzle-image-cropper__preset[aria-pressed="true"]) {
   border-color: var(--puzzle-color-primary);
   background: color-mix(in srgb, var(--puzzle-color-primary), transparent 92%);
   color: var(--puzzle-color-primary);
 }
 
-.puzzle-image-cropper button:focus-visible,
-.puzzle-image-cropper__selection:focus-visible,
-.puzzle-image-cropper__zoom input:focus-visible {
+:where(.puzzle-image-cropper button:focus-visible),
+:where(.puzzle-image-cropper__selection:focus-visible),
+:where(.puzzle-image-cropper__zoom input:focus-visible) {
   outline: 2px solid var(--puzzle-color-ring);
   outline-offset: 3px;
 }
 
-.puzzle-image-cropper__stage {
+:where(.puzzle-image-cropper__stage) {
   position: relative;
   overflow: hidden;
   width: 100%;
@@ -60,20 +60,20 @@
   touch-action: none;
 }
 
-.puzzle-image-cropper__image {
+:where(.puzzle-image-cropper__image) {
   display: block;
   width: 100%;
   height: auto;
   user-select: none;
 }
 
-.puzzle-image-cropper__overlay {
+:where(.puzzle-image-cropper__overlay) {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
-.puzzle-image-cropper__selection {
+:where(.puzzle-image-cropper__selection) {
   position: absolute;
   box-sizing: border-box;
   border: 2px solid white;
@@ -86,12 +86,12 @@
   user-select: none;
 }
 
-.puzzle-image-cropper__selection:focus-visible {
+:where(.puzzle-image-cropper__selection:focus-visible) {
   z-index: 1;
   outline-offset: 4px;
 }
 
-.puzzle-image-cropper__grid {
+:where(.puzzle-image-cropper__grid) {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -120,7 +120,7 @@
     );
 }
 
-.puzzle-image-cropper__resize {
+:where(.puzzle-image-cropper__resize) {
   position: absolute;
   inset-inline-end: -0.5rem;
   inset-block-end: -0.5rem;
@@ -134,7 +134,7 @@
   touch-action: none;
 }
 
-.puzzle-image-cropper__zoom {
+:where(.puzzle-image-cropper__zoom) {
   display: flex;
   flex: 1 1 12rem;
   align-items: center;
@@ -144,35 +144,35 @@
   font-size: var(--puzzle-font-size-sm, 0.875rem);
 }
 
-.puzzle-image-cropper__zoom input {
+:where(.puzzle-image-cropper__zoom input) {
   flex: 1;
   min-width: 4rem;
   accent-color: var(--puzzle-color-primary);
 }
 
-.puzzle-image-cropper__zoom output {
+:where(.puzzle-image-cropper__zoom output) {
   min-width: 2.5rem;
   color: var(--puzzle-color-text-muted);
   text-align: end;
 }
 
-.puzzle-image-cropper__help {
+:where(.puzzle-image-cropper__help) {
   margin: 0;
   color: var(--puzzle-color-text-muted);
   font-size: var(--puzzle-font-size-xs, 0.75rem);
   line-height: 1.5;
 }
 
-.puzzle-image-cropper[data-disabled="true"] {
+:where(.puzzle-image-cropper[data-disabled="true"]) {
   opacity: 0.6;
 }
 
-.puzzle-image-cropper [disabled] {
+:where(.puzzle-image-cropper [disabled]) {
   cursor: not-allowed;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .puzzle-image-cropper * {
+  :where(.puzzle-image-cropper *) {
     scroll-behavior: auto;
     transition-duration: 0.01ms;
   }

@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-label {
+:where(.puzzle-label) {
     display: inline-flex;
     align-items: baseline;
     gap: var(--puzzle-space-1, 0.25rem);
@@ -15,11 +15,11 @@
     cursor: pointer;
 }
 
-.puzzle-label__required {
+:where(.puzzle-label__required) {
     color: var(--puzzle-color-danger);
 }
 
-.puzzle-label__optional {
+:where(.puzzle-label__optional) {
     margin-inline-start: var(--puzzle-space-1, 0.25rem);
 
     color: var(--puzzle-color-text-muted);

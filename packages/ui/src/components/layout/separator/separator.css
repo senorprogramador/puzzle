@@ -1,22 +1,22 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-separator {
+:where(.puzzle-separator) {
     display: block;
     flex-shrink: 0;
     background-color: var(--puzzle-color-border);
 }
 
-/* Horizontal */
+:where(/* Horizontal */
 
-.puzzle-separator[data-orientation="horizontal"] {
+.puzzle-separator[data-orientation="horizontal"]) {
     width: 100%;
     height: var(--puzzle-border-width, 1px);
 }
 
-/* Vertical */
+:where(/* Vertical */
 
-.puzzle-separator[data-orientation="vertical"] {
+.puzzle-separator[data-orientation="vertical"]) {
     width: var(--puzzle-border-width, 1px);
     height: 100%;
 }

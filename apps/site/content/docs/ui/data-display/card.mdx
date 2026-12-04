@@ -224,6 +224,13 @@ Set `interactive` to add hover and focus styling when the whole card is clickabl
 
 When `interactive` is set without `as`, the card renders a `button` (or an `a` when `href` is passed) so it is keyboard operable. Do not combine `interactive` with `as="div"`: it only adds styling, not semantics.
 
+## Theme tokens
+
+Use `tokens.card.borderRadius`, `gap`, `paddingX`, and `paddingY` on `Theme` to
+customize the Card's shape and spacing. Unset token defaults preserve each Card
+size's built-in values. The `gap` override also applies to gaps between card
+parts and within content. See [Theme tokens](/docs/theme/tokens#card).
+
 ## API reference
 
 ### Card props

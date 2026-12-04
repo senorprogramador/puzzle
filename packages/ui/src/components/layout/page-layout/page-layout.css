@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-page-layout {
+:where(.puzzle-page-layout) {
     --puzzle-sticky-offset: 0px;
     --puzzle-page-content-direction: column;
     --puzzle-page-main-flex: 0 0 auto;
@@ -21,7 +21,7 @@
     box-sizing: border-box;
 }
 
-.puzzle-page-layout__content {
+:where(.puzzle-page-layout__content) {
     display: flex;
     flex: 1 0 auto;
     flex-direction: var(--puzzle-page-content-direction);
@@ -37,7 +37,7 @@
     box-sizing: border-box;
 }
 
-.puzzle-page-layout__main {
+:where(.puzzle-page-layout__main) {
     order: 0;
     flex: var(--puzzle-page-main-flex);
 
@@ -46,7 +46,7 @@
     background-color: var(--puzzle-color-background);
 }
 
-.puzzle-page-layout__sidebar {
+:where(.puzzle-page-layout__sidebar) {
     flex: var(--puzzle-page-sidebar-flex);
 
     min-width: 0;
@@ -54,15 +54,15 @@
     box-sizing: border-box;
 }
 
-.puzzle-page-layout__sidebar--left {
+:where(.puzzle-page-layout__sidebar--left) {
     order: var(--puzzle-page-sidebar-left-order);
 }
 
-.puzzle-page-layout__sidebar--right {
+:where(.puzzle-page-layout__sidebar--right) {
     order: var(--puzzle-page-sidebar-right-order);
 }
 
-.puzzle-page-layout__footer {
+:where(.puzzle-page-layout__footer) {
     display: flex;
     flex: 0 0 auto;
 
@@ -73,7 +73,7 @@
 /* Mobile: below by default */
 
 @media (max-width: 767.98px) {
-    .puzzle-page-layout[data-sidebar-placement-mobile="beside"] {
+    :where(.puzzle-page-layout[data-sidebar-placement-mobile="beside"]) {
         --puzzle-page-content-direction: row;
         --puzzle-page-main-flex: 1 1 0;
         --puzzle-page-sidebar-flex: 0 1 16rem;
@@ -85,7 +85,7 @@
 /* Tablet: below by default */
 
 @media (min-width: 768px) and (max-width: 1023.98px) {
-    .puzzle-page-layout[data-sidebar-placement-tablet="beside"] {
+    :where(.puzzle-page-layout[data-sidebar-placement-tablet="beside"]) {
         --puzzle-page-content-direction: row;
         --puzzle-page-main-flex: 1 1 0;
         --puzzle-page-sidebar-flex: 0 1 16rem;
@@ -97,7 +97,7 @@
 /* Desktop: beside by default */
 
 @media (min-width: 1024px) {
-    .puzzle-page-layout[data-sidebar-placement-desktop="beside"] {
+    :where(.puzzle-page-layout[data-sidebar-placement-desktop="beside"]) {
         --puzzle-page-content-direction: row;
         --puzzle-page-main-flex: 1 1 0;
         --puzzle-page-sidebar-flex: 0 1 16rem;

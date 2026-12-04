@@ -1,13 +1,13 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-circular-progress {
+:where(.puzzle-circular-progress) {
     transform: rotate(-90deg);
 }
-.puzzle-circular-progress-indeterminate {
+:where(.puzzle-circular-progress-indeterminate) {
     animation: puzzle-circular-progress-rotate 1s cubic-bezier(0.5, 0, 0.5, 1) infinite;
 }
-.puzzle-circular-progress-track {
+:where(.puzzle-circular-progress-track) {
     stroke: color-mix(in srgb, currentColor, transparent 80%);
 }
 
@@ -21,7 +21,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .puzzle-circular-progress-indeterminate {
+    :where(.puzzle-circular-progress-indeterminate) {
         animation: none;
     }
 }

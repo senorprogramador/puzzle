@@ -262,7 +262,7 @@
         "@puzzle-ui/core"
       ],
       "documentationUrl": "https://puzzle-ui.com/docs/theme",
-      "contentHash": "b29bed2f93ff7bdf0b1a7de5084b15bed5740d28314acfa9b261668dbbb6e9aa"
+      "contentHash": "fc24efb49032fe2436c71a094f4b7e2c1ec19124191908f20ac81db8745265bb"
     },
     {
       "name": "@puzzle-ui/ui",
@@ -276,7 +276,7 @@
         "@puzzle-ui/theme"
       ],
       "documentationUrl": "https://puzzle-ui.com/docs/ui",
-      "contentHash": "f6c948089e0a4d234079b8b231abda32a737c97bade832662859a726d039735b"
+      "contentHash": "2b7c1276795cb2dc242ba8422e7825bfc3fb193fcdd02e65a8f7dc4b0f1f1a39"
     }
   ]
 }

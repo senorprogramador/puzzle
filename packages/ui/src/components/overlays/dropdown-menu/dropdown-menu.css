@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-popout__content.puzzle-dropdown-menu__popover {
+:where(.puzzle-popout__content.puzzle-dropdown-menu__popover) {
     min-width: 11rem;
     padding: var(--puzzle-space-1, 0.25rem);
     overflow-x: hidden;
@@ -9,16 +9,16 @@
     scrollbar-width: thin;
 }
 
-.puzzle-dropdown-menu__trigger {
+:where(.puzzle-dropdown-menu__trigger) {
     touch-action: manipulation;
 }
 
-.puzzle-dropdown-menu__trigger:focus-visible {
+:where(.puzzle-dropdown-menu__trigger:focus-visible) {
     outline: 2px solid var(--puzzle-color-ring);
     outline-offset: 2px;
 }
 
-.puzzle-dropdown-menu__content {
+:where(.puzzle-dropdown-menu__content) {
     display: flex;
     flex-direction: column;
     gap: var(--puzzle-space-1, 0.25rem);
@@ -31,15 +31,15 @@
     outline: none;
 }
 
-.puzzle-dropdown-menu__group,
-.puzzle-dropdown-menu__radio-group {
+:where(.puzzle-dropdown-menu__group),
+:where(.puzzle-dropdown-menu__radio-group) {
     display: flex;
     flex-direction: column;
     gap: var(--puzzle-space-1, 0.25rem);
     min-width: 0;
 }
 
-.puzzle-dropdown-menu__label {
+:where(.puzzle-dropdown-menu__label) {
     padding: var(--puzzle-space-2, 0.5rem) var(--puzzle-space-3, 0.75rem);
     color: var(--puzzle-color-text-muted);
     font-size: var(--puzzle-font-size-xs, 0.75rem);
@@ -47,7 +47,7 @@
     line-height: var(--puzzle-font-line-height-body2, 1.4);
 }
 
-.puzzle-dropdown-menu__item {
+:where(.puzzle-dropdown-menu__item) {
     box-sizing: border-box;
     display: flex;
     align-items: center;
@@ -74,37 +74,37 @@
         border-color var(--puzzle-duration-fast, 150ms) ease;
 }
 
-.puzzle-dropdown-menu__item:hover:not(:disabled):not([aria-disabled="true"]),
-.puzzle-dropdown-menu__item:focus-visible:not(:disabled):not([aria-disabled="true"]) {
+:where(.puzzle-dropdown-menu__item:hover:not(:disabled):not([aria-disabled="true"])),
+:where(.puzzle-dropdown-menu__item:focus-visible:not(:disabled):not([aria-disabled="true"])) {
     background: var(--puzzle-color-surface-sunken);
     outline: none;
 }
 
-.puzzle-dropdown-menu__item:focus-visible:not(:disabled):not([aria-disabled="true"]) {
+:where(.puzzle-dropdown-menu__item:focus-visible:not(:disabled):not([aria-disabled="true"])) {
     border-color: var(--puzzle-color-ring);
 }
 
-.puzzle-dropdown-menu__item:disabled,
-.puzzle-dropdown-menu__item[aria-disabled="true"] {
+:where(.puzzle-dropdown-menu__item:disabled),
+:where(.puzzle-dropdown-menu__item[aria-disabled="true"]) {
     opacity: 0.5;
     cursor: not-allowed;
 }
 
-.puzzle-dropdown-menu__item--danger {
+:where(.puzzle-dropdown-menu__item--danger) {
     color: var(--puzzle-color-danger);
 }
 
-.puzzle-dropdown-menu__item--danger:hover:not(:disabled):not([aria-disabled="true"]),
-.puzzle-dropdown-menu__item--danger:focus-visible:not(:disabled):not([aria-disabled="true"]) {
+:where(.puzzle-dropdown-menu__item--danger:hover:not(:disabled):not([aria-disabled="true"])),
+:where(.puzzle-dropdown-menu__item--danger:focus-visible:not(:disabled):not([aria-disabled="true"])) {
     background: color-mix(in srgb, var(--puzzle-color-danger), transparent 92%);
 }
 
-.puzzle-dropdown-menu__item-label {
+:where(.puzzle-dropdown-menu__item-label) {
     flex: 1 1 auto;
     min-width: 0;
 }
 
-.puzzle-dropdown-menu__indicator {
+:where(.puzzle-dropdown-menu__indicator) {
     display: inline-flex;
     flex: 0 0 1rem;
     align-items: center;
@@ -116,7 +116,7 @@
     font-weight: var(--puzzle-font-weight-semibold, 600);
 }
 
-.puzzle-dropdown-menu__separator {
+:where(.puzzle-dropdown-menu__separator) {
     flex: 0 0 auto;
     height: 1px;
     margin-block: var(--puzzle-space-1, 0.25rem);
@@ -124,15 +124,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .puzzle-dropdown-menu__item,
-    .puzzle-dropdown-menu__trigger {
+    :where(.puzzle-dropdown-menu__item),
+    :where(.puzzle-dropdown-menu__trigger) {
         transition: none;
     }
 }
 
 @media (forced-colors: active) {
-    .puzzle-dropdown-menu__item:focus-visible:not(:disabled),
-    .puzzle-dropdown-menu__trigger:focus-visible {
+    :where(.puzzle-dropdown-menu__item:focus-visible:not(:disabled)),
+    :where(.puzzle-dropdown-menu__trigger:focus-visible) {
         outline: 2px solid Highlight;
         outline-offset: 2px;
     }

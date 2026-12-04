@@ -126,6 +126,7 @@ npm run start
 On a managed platform such as Vercel, add the production variables in the project settings and set `TRUSTED_CLIENT_IP_HEADER` to a header the platform overwrites, such as `x-real-ip` on Vercel.
 
 With D1, the project uses OpenNext for Cloudflare. Follow [Cloudflare D1](#cloudflare-d1), then run `npm run deploy`.
+The generated Next.js + D1 project currently keeps `next` on the `16.4.x` line because OpenNext does not yet support Next.js 16.5.
 
 ### TanStack Start
 

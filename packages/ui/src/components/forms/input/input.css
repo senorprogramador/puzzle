@@ -1,9 +1,9 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-/* Base input */
+:where(/* Base input */
 
-.puzzle-input {
+.puzzle-input) {
     box-sizing: border-box;
     display: flex;
     align-items: center;
@@ -27,19 +27,19 @@
         background-color var(--puzzle-duration-fast, 150ms) var(--puzzle-easing-standard, ease);
 }
 
-.puzzle-input:focus-within {
+:where(.puzzle-input:focus-within) {
     border-color: var(--puzzle-color-ring);
     box-shadow: 0 0 0 2px color-mix(in srgb, var(--puzzle-color-ring), transparent 82%);
 }
 
-.puzzle-input[data-disabled="true"] {
+:where(.puzzle-input[data-disabled="true"]) {
     opacity: 0.6;
     cursor: not-allowed;
 }
 
-/* Native input */
+:where(/* Native input */
 
-.puzzle-input__control {
+.puzzle-input__control) {
     box-sizing: border-box;
     display: block;
     flex: 1 1 auto;
@@ -59,19 +59,19 @@
     line-height: var(--puzzle-font-line-height-normal, 1.5);
 }
 
-.puzzle-input__control::placeholder,
-.puzzle-input--textarea::placeholder {
+:where(.puzzle-input__control)::placeholder,
+:where(.puzzle-input--textarea)::placeholder {
     color: var(--puzzle-color-text-subtle, var(--puzzle-color-text-muted));
     opacity: 1;
 }
 
-.puzzle-input__control:disabled {
+:where(.puzzle-input__control:disabled) {
     cursor: not-allowed;
 }
 
-/* Prefix and suffix */
+:where(/* Prefix and suffix */
 
-.puzzle-input__affix {
+.puzzle-input__affix) {
     display: inline-flex;
     flex: 0 0 auto;
     align-items: center;
@@ -80,15 +80,15 @@
     color: var(--puzzle-color-text-muted);
 }
 
-.puzzle-input__affix > svg {
+:where(.puzzle-input__affix > svg) {
     width: 1.125em;
     height: 1.125em;
 }
 
-/* Icon buttons */
+:where(/* Icon buttons */
 
-.puzzle-input__icon-button,
-.puzzle-input__stepper {
+.puzzle-input__icon-button),
+:where(.puzzle-input__stepper) {
     display: inline-flex;
     flex: 0 0 auto;
     align-items: center;
@@ -104,33 +104,33 @@
     touch-action: manipulation;
 }
 
-.puzzle-input__icon-button {
+:where(.puzzle-input__icon-button) {
     width: 2rem;
     height: 2rem;
 
     border-radius: var(--puzzle-radius-sm, 0.375rem);
 }
 
-.puzzle-input__icon-button:hover:not(:disabled),
-.puzzle-input__stepper:hover:not(:disabled) {
+:where(.puzzle-input__icon-button:hover:not(:disabled)),
+:where(.puzzle-input__stepper:hover:not(:disabled)) {
     color: var(--puzzle-color-text);
 }
 
-.puzzle-input__icon-button:focus-visible,
-.puzzle-input__stepper:focus-visible {
+:where(.puzzle-input__icon-button:focus-visible),
+:where(.puzzle-input__stepper:focus-visible) {
     outline: 2px solid var(--puzzle-color-ring);
     outline-offset: 2px;
 }
 
-.puzzle-input__icon-button:disabled,
-.puzzle-input__stepper:disabled {
+:where(.puzzle-input__icon-button:disabled),
+:where(.puzzle-input__stepper:disabled) {
     opacity: 0.35;
     cursor: not-allowed;
 }
 
-/* Textarea */
+:where(/* Textarea */
 
-.puzzle-input--textarea {
+.puzzle-input--textarea) {
     display: block;
 
     width: 100%;
@@ -154,29 +154,29 @@
         box-shadow var(--puzzle-duration-fast, 150ms) var(--puzzle-easing-standard, ease);
 }
 
-.puzzle-input--textarea:focus {
+:where(.puzzle-input--textarea:focus) {
     border-color: var(--puzzle-color-ring);
     box-shadow: 0 0 0 2px color-mix(in srgb, var(--puzzle-color-ring), transparent 82%);
 }
 
-.puzzle-input--textarea:disabled {
+:where(.puzzle-input--textarea:disabled) {
     opacity: 0.6;
     cursor: not-allowed;
 }
 
-/* Number input */
+:where(/* Number input */
 
-.puzzle-input--number {
+.puzzle-input--number) {
     gap: var(--puzzle-space-2, 0.5rem);
     padding-inline: 0.1rem;
 }
 
-.puzzle-input--number .puzzle-input__control {
+:where(.puzzle-input--number .puzzle-input__control) {
     text-align: center;
     font-variant-numeric: tabular-nums;
 }
 
-.puzzle-input__stepper {
+:where(.puzzle-input__stepper) {
     width: 2rem;
     height: 2rem;
 
@@ -186,14 +186,14 @@
     user-select: none;
 }
 
-.puzzle-input__stepper svg {
+:where(.puzzle-input__stepper svg) {
     width: 1.125rem;
     height: 1.125rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .puzzle-input,
-    .puzzle-input--textarea {
+    :where(.puzzle-input),
+    :where(.puzzle-input--textarea) {
         transition: none;
     }
 }

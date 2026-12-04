@@ -1,15 +1,15 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-background {
+:where(.puzzle-background) {
     position: relative;
     isolation: isolate;
 }
 
-/* Background layers */
+:where(/* Background layers */
 
-.puzzle-background::before,
-.puzzle-background::after {
+.puzzle-background)::before,
+:where(.puzzle-background)::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -17,18 +17,18 @@
     pointer-events: none;
 }
 
-.puzzle-background::before {
+:where(.puzzle-background)::before {
     z-index: -2;
     background-color: var(--_background-color, transparent);
 }
 
-.puzzle-background::after {
+:where(.puzzle-background)::after {
     z-index: -1;
 }
 
-/* Grid */
+:where(/* Grid */
 
-.puzzle-background--grid::after {
+.puzzle-background--grid)::after {
     opacity: var(--_pattern-opacity, 0.5);
 
     background-image:
@@ -46,9 +46,9 @@
     background-size: var(--_background-size, 24px) var(--_background-size, 24px);
 }
 
-/* Dots */
+:where(/* Dots */
 
-.puzzle-background--dots::after {
+.puzzle-background--dots)::after {
     opacity: var(--_pattern-opacity, 0.6);
 
     background-image: radial-gradient(
@@ -60,9 +60,9 @@
     background-size: var(--_background-size, 24px) var(--_background-size, 24px);
 }
 
-/* Checkerboard */
+:where(/* Checkerboard */
 
-.puzzle-background--checkerboard::after {
+.puzzle-background--checkerboard)::after {
     opacity: var(--_pattern-opacity, 0.2);
 
     background-image: conic-gradient(
@@ -76,9 +76,9 @@
         calc(var(--_background-size, 24px) + var(--_background-size, 24px));
 }
 
-/* Diagonal stripes */
+:where(/* Diagonal stripes */
 
-.puzzle-background--stripes::after {
+.puzzle-background--stripes)::after {
     opacity: var(--_pattern-opacity, 0.5);
 
     background-image: repeating-linear-gradient(
@@ -88,9 +88,9 @@
     );
 }
 
-/* Crosshatch */
+:where(/* Crosshatch */
 
-.puzzle-background--crosshatch::after {
+.puzzle-background--crosshatch)::after {
     opacity: var(--_pattern-opacity, 0.35);
 
     background-image:
@@ -106,9 +106,9 @@
         );
 }
 
-/* Radial glow */
+:where(/* Radial glow */
 
-.puzzle-background--glow::after {
+.puzzle-background--glow)::after {
     opacity: var(--_pattern-opacity, 0.28);
 
     background-image: radial-gradient(
@@ -120,9 +120,9 @@
     background-size: 100% 100%;
 }
 
-/* Blueprint */
+:where(/* Blueprint */
 
-.puzzle-background--blueprint::after {
+.puzzle-background--blueprint)::after {
     opacity: var(--_pattern-opacity, 0.55);
 
     --_blueprint-major-size: var(
@@ -164,9 +164,9 @@
         var(--_background-size, 24px) var(--_background-size, 24px);
 }
 
-/* Topographic */
+:where(/* Topographic */
 
-.puzzle-background--topographic::after {
+.puzzle-background--topographic)::after {
     opacity: var(--_pattern-opacity, 0.3);
 
     background-image:
@@ -199,9 +199,9 @@
     background-repeat: no-repeat;
 }
 
-/* Mesh gradient */
+:where(/* Mesh gradient */
 
-.puzzle-background--mesh::after {
+.puzzle-background--mesh)::after {
     opacity: var(--_pattern-opacity, 0.55);
 
     background-image:
@@ -230,24 +230,24 @@
     background-repeat: no-repeat;
 }
 
-/* Fade modifiers */
+:where(/* Fade modifiers */
 
-.puzzle-background[data-fade="bottom"]::after {
+.puzzle-background[data-fade="bottom"])::after {
     -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
 }
 
-.puzzle-background[data-fade="top"]::after {
+:where(.puzzle-background[data-fade="top"])::after {
     -webkit-mask-image: linear-gradient(to top, #000 0%, #000 35%, transparent 100%);
     mask-image: linear-gradient(to top, #000 0%, #000 35%, transparent 100%);
 }
 
-.puzzle-background[data-fade="right"]::after {
+:where(.puzzle-background[data-fade="right"])::after {
     -webkit-mask-image: linear-gradient(to right, #000 0%, #000 35%, transparent 100%);
     mask-image: linear-gradient(to right, #000 0%, #000 35%, transparent 100%);
 }
 
-.puzzle-background[data-fade="left"]::after {
+:where(.puzzle-background[data-fade="left"])::after {
     -webkit-mask-image: linear-gradient(to left, #000 0%, #000 35%, transparent 100%);
     mask-image: linear-gradient(to left, #000 0%, #000 35%, transparent 100%);
 }

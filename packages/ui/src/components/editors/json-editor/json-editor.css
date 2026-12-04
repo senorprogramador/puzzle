@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-json-editor {
+:where(.puzzle-json-editor) {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -14,7 +14,7 @@
     font-family: inherit;
 }
 
-.puzzle-json-editor__label {
+:where(.puzzle-json-editor__label) {
     align-self: flex-start;
 
     color: var(--puzzle-color-text);
@@ -22,23 +22,23 @@
     font-weight: var(--puzzle-font-weight-medium, 500);
 }
 
-.puzzle-json-editor__required {
+:where(.puzzle-json-editor__required) {
     color: var(--puzzle-color-danger);
 }
 
-.puzzle-json-editor__description,
-.puzzle-json-editor__error,
-.puzzle-json-editor__success {
+:where(.puzzle-json-editor__description),
+:where(.puzzle-json-editor__error),
+:where(.puzzle-json-editor__success) {
     margin: 0;
     font-size: var(--puzzle-font-size-xs, 0.75rem);
     line-height: var(--puzzle-font-line-height-normal, 1.5);
 }
 
-.puzzle-json-editor__description {
+:where(.puzzle-json-editor__description) {
     color: var(--puzzle-color-text-muted);
 }
 
-.puzzle-json-editor__textarea {
+:where(.puzzle-json-editor__textarea) {
     box-sizing: border-box;
 
     display: block;
@@ -61,56 +61,56 @@
     resize: vertical;
 }
 
-.puzzle-json-editor__textarea:focus-visible {
+:where(.puzzle-json-editor__textarea:focus-visible) {
     outline: 2px solid var(--puzzle-color-ring);
     outline-offset: 2px;
 }
 
-.puzzle-json-editor__textarea:disabled {
+:where(.puzzle-json-editor__textarea:disabled) {
     opacity: 0.6;
     cursor: not-allowed;
 }
 
-.puzzle-json-editor__textarea[aria-invalid="true"] {
+:where(.puzzle-json-editor__textarea[aria-invalid="true"]) {
     border-color: var(--puzzle-color-danger);
 }
 
-.puzzle-json-editor__error {
+:where(.puzzle-json-editor__error) {
     color: var(--puzzle-color-danger);
 }
 
-.puzzle-json-editor__success {
+:where(.puzzle-json-editor__success) {
     color: var(--puzzle-color-success);
 }
 
-.puzzle-json-editor__actions {
+:where(.puzzle-json-editor__actions) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--puzzle-space-2, 0.5rem);
 }
 
-.puzzle-json-editor[data-disabled="true"] {
+:where(.puzzle-json-editor[data-disabled="true"]) {
     cursor: not-allowed;
 }
 
-.puzzle-json-editor[data-disabled="true"] .puzzle-json-editor__label,
-.puzzle-json-editor[data-disabled="true"] .puzzle-json-editor__description {
+:where(.puzzle-json-editor[data-disabled="true"] .puzzle-json-editor__label),
+:where(.puzzle-json-editor[data-disabled="true"] .puzzle-json-editor__description) {
     color: var(--puzzle-color-text-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .puzzle-json-editor__textarea {
+    :where(.puzzle-json-editor__textarea) {
         scroll-behavior: auto;
     }
 }
 
 @media (forced-colors: active) {
-    .puzzle-json-editor__error {
+    :where(.puzzle-json-editor__error) {
         color: Mark;
     }
 
-    .puzzle-json-editor__success {
+    :where(.puzzle-json-editor__success) {
         color: CanvasText;
     }
 }

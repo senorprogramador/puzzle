@@ -27,3 +27,29 @@ it("uses the local dark theme text color inside a light root theme", () => {
   expect(darkColor).toBe(getComputedStyle(screen.getByText("Dark card")).color);
   expect(darkColor).not.toBe(getComputedStyle(screen.getByTestId("light-card")).color);
 });
+
+it("applies Theme shape and spacing tokens to Card", () => {
+  render(
+    <Theme
+      scope="local"
+      tokens={{
+        card: {
+          borderRadius: "18px",
+          gap: "10px",
+          paddingX: "20px",
+          paddingY: "8px",
+        },
+      }}
+    >
+      <Card data-testid="token-card" size="sm">
+        Card content
+      </Card>
+    </Theme>,
+  );
+
+  const styles = getComputedStyle(screen.getByTestId("token-card"));
+  expect(styles.borderRadius).toBe("18px");
+  expect(styles.gap).toBe("10px");
+  expect(styles.paddingLeft).toBe("20px");
+  expect(styles.paddingTop).toBe("8px");
+});

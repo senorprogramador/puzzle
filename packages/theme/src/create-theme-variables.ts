@@ -173,6 +173,9 @@ export const createThemeVariables = (
   );
 
   setGroupVariables(output, "radius", resolvedTokens.radius);
+  setGroupVariables(output, "button", resolvedTokens.button);
+  setGroupVariables(output, "card", resolvedTokens.card);
+  setGroupVariables(output, "dialog", resolvedTokens.dialog);
   setGroupVariables(output, "shadow", resolvedTokens.shadows);
   setGroupVariables(output, "elevation", resolvedTokens.elevation);
   setGroupVariables(output, "breakpoint", resolvedTokens.breakpoints);

@@ -65,6 +65,14 @@ Supported div attributes, classes, and styles apply to the dialog content. The c
 
 Native controls retain browser keyboard behavior. Verify the component and its interactive content with a keyboard in your application; the API maturity label is not an accessibility certification.
 
+## Theme tokens
+
+Use `tokens.dialog.borderRadius`, `gap`, `paddingX`, and `paddingY` on `Theme`
+to customize the dialog's shape and spacing. The gap applies to the header and
+footer; padding overrides the header, body, and footer. Unset spacing defaults
+preserve the existing section-specific values. See
+[Theme tokens](/docs/theme/tokens#dialog).
+
 **Framework compatibility:** The UI package declares React and React DOM 19 as peers. Components do not require a router; framework-specific and server-rendering compatibility are not guaranteed, so verify behavior in your target framework.
 
 ## Related documentation

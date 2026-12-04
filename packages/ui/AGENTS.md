@@ -20,7 +20,7 @@ Runtime dependencies are `@puzzle-ui/core`, `@puzzle-ui/hooks`, `@puzzle-ui/icon
 
 ## 5. Implementation conventions
 
-Use semantic HTML and native browser behavior first. Preserve keyboard and focus behavior, accessible relationships, disabled/loading/error states, responsive layouts, and reduced-motion preferences. Keep CSS scoped to the component and use existing `--puzzle-*` tokens. Keep UI state limited to interaction; follow each component's documented controlled/uncontrolled API rather than adding application state.
+Use semantic HTML and native browser behavior first. Preserve keyboard and focus behavior, accessible relationships, disabled/loading/error states, responsive layouts, and reduced-motion preferences. Keep CSS scoped to the component, use existing `--puzzle-*` tokens, and wrap component selectors in `:where(...)` so consumer classes can override them without specificity conflicts. Keep any specificity exceptions narrow and document them when they must preserve behavior against unlayered resets or composed component styles. Keep UI state limited to interaction; follow each component's documented controlled/uncontrolled API rather than adding application state.
 
 Maintain server/client isolation and SSR-safe initial output. Interactive modules should follow existing client boundaries; do not access browser APIs at module load.
 

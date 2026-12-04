@@ -1,32 +1,32 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-transition-fade-from {
+:where(.puzzle-transition-fade-from) {
   opacity: 0;
 }
 
-.puzzle-transition-fade-active,
-.puzzle-transition-fade-exit {
+:where(.puzzle-transition-fade-active),
+:where(.puzzle-transition-fade-exit) {
   transition: opacity
     var(--puzzle-transition-duration, var(--puzzle-duration-normal, 300ms))
     var(--puzzle-easing-out, ease-out);
 }
 
-.puzzle-transition-fade-active {
+:where(.puzzle-transition-fade-active) {
   opacity: 1;
 }
 
-.puzzle-transition-fade-exit {
+:where(.puzzle-transition-fade-exit) {
   opacity: 0;
 }
 
-.puzzle-transition-slide-in-up-from {
+:where(.puzzle-transition-slide-in-up-from) {
   transform: translateY(100%);
   opacity: 0;
 }
 
-.puzzle-transition-slide-in-up-active,
-.puzzle-transition-slide-in-up-exit {
+:where(.puzzle-transition-slide-in-up-active),
+:where(.puzzle-transition-slide-in-up-exit) {
   transition:
     transform
       var(--puzzle-transition-duration, var(--puzzle-duration-normal, 300ms))
@@ -36,23 +36,23 @@
       var(--puzzle-easing-out, ease-out);
 }
 
-.puzzle-transition-slide-in-up-active {
+:where(.puzzle-transition-slide-in-up-active) {
   transform: translateY(0);
   opacity: 1;
 }
 
-.puzzle-transition-slide-in-up-exit {
+:where(.puzzle-transition-slide-in-up-exit) {
   transform: translateY(100%);
   opacity: 0;
 }
 
-.puzzle-transition-slide-in-down-from {
+:where(.puzzle-transition-slide-in-down-from) {
   transform: translateY(-100%);
   opacity: 0;
 }
 
-.puzzle-transition-slide-in-down-active,
-.puzzle-transition-slide-in-down-exit {
+:where(.puzzle-transition-slide-in-down-active),
+:where(.puzzle-transition-slide-in-down-exit) {
   transition:
     transform
       var(--puzzle-transition-duration, var(--puzzle-duration-normal, 300ms))
@@ -62,23 +62,23 @@
       var(--puzzle-easing-out, ease-out);
 }
 
-.puzzle-transition-slide-in-down-active {
+:where(.puzzle-transition-slide-in-down-active) {
   transform: translateY(0);
   opacity: 1;
 }
 
-.puzzle-transition-slide-in-down-exit {
+:where(.puzzle-transition-slide-in-down-exit) {
   transform: translateY(-100%);
   opacity: 0;
 }
 
-.puzzle-transition-slide-in-left-from {
+:where(.puzzle-transition-slide-in-left-from) {
   transform: translateX(100%);
   opacity: 0;
 }
 
-.puzzle-transition-slide-in-left-active,
-.puzzle-transition-slide-in-left-exit {
+:where(.puzzle-transition-slide-in-left-active),
+:where(.puzzle-transition-slide-in-left-exit) {
   transition:
     transform
       var(--puzzle-transition-duration, var(--puzzle-duration-normal, 300ms))
@@ -88,23 +88,23 @@
       var(--puzzle-easing-out, ease-out);
 }
 
-.puzzle-transition-slide-in-left-active {
+:where(.puzzle-transition-slide-in-left-active) {
   transform: translateX(0);
   opacity: 1;
 }
 
-.puzzle-transition-slide-in-left-exit {
+:where(.puzzle-transition-slide-in-left-exit) {
   transform: translateX(100%);
   opacity: 0;
 }
 
-.puzzle-transition-slide-in-right-from {
+:where(.puzzle-transition-slide-in-right-from) {
   transform: translateX(-100%);
   opacity: 0;
 }
 
-.puzzle-transition-slide-in-right-active,
-.puzzle-transition-slide-in-right-exit {
+:where(.puzzle-transition-slide-in-right-active),
+:where(.puzzle-transition-slide-in-right-exit) {
   transition:
     transform
       var(--puzzle-transition-duration, var(--puzzle-duration-normal, 300ms))
@@ -114,31 +114,31 @@
       var(--puzzle-easing-out, ease-out);
 }
 
-.puzzle-transition-slide-in-right-active {
+:where(.puzzle-transition-slide-in-right-active) {
   transform: translateX(0);
   opacity: 1;
 }
 
-.puzzle-transition-slide-in-right-exit {
+:where(.puzzle-transition-slide-in-right-exit) {
   transform: translateX(-100%);
   opacity: 0;
 }
 
-/* Accordion */
-.puzzle-transition-accordion-from,
-.puzzle-transition-accordion-exit {
+:where(/* Accordion */
+.puzzle-transition-accordion-from),
+:where(.puzzle-transition-accordion-exit) {
   grid-template-rows: 0fr;
   opacity: 0;
 }
 
-.puzzle-transition-accordion-active {
+:where(.puzzle-transition-accordion-active) {
   grid-template-rows: 1fr;
   opacity: 1;
 }
 
-.puzzle-transition-accordion-from,
-.puzzle-transition-accordion-active,
-.puzzle-transition-accordion-exit {
+:where(.puzzle-transition-accordion-from),
+:where(.puzzle-transition-accordion-active),
+:where(.puzzle-transition-accordion-exit) {
   display: grid;
   min-height: 0;
   overflow: hidden;
@@ -153,19 +153,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .puzzle-transition-fade-active,
-  .puzzle-transition-fade-exit,
-  .puzzle-transition-slide-in-up-active,
-  .puzzle-transition-slide-in-up-exit,
-  .puzzle-transition-slide-in-down-active,
-  .puzzle-transition-slide-in-down-exit,
-  .puzzle-transition-slide-in-left-active,
-  .puzzle-transition-slide-in-left-exit,
-  .puzzle-transition-slide-in-right-active,
-  .puzzle-transition-slide-in-right-exit,
-  .puzzle-transition-accordion-from,
-  .puzzle-transition-accordion-active,
-  .puzzle-transition-accordion-exit {
+  :where(.puzzle-transition-fade-active),
+  :where(.puzzle-transition-fade-exit),
+  :where(.puzzle-transition-slide-in-up-active),
+  :where(.puzzle-transition-slide-in-up-exit),
+  :where(.puzzle-transition-slide-in-down-active),
+  :where(.puzzle-transition-slide-in-down-exit),
+  :where(.puzzle-transition-slide-in-left-active),
+  :where(.puzzle-transition-slide-in-left-exit),
+  :where(.puzzle-transition-slide-in-right-active),
+  :where(.puzzle-transition-slide-in-right-exit),
+  :where(.puzzle-transition-accordion-from),
+  :where(.puzzle-transition-accordion-active),
+  :where(.puzzle-transition-accordion-exit) {
     transition: none;
   }
 }

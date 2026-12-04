@@ -399,6 +399,16 @@ This ensures that native button attributes and link attributes are correctly typ
 
 For example, `type` is only available on the native button version, while `href` is required for the link version.
 
+## Styling
+
+Set `--puzzle-button-border-radius` on a Button or one of its ancestors to
+customize its corners. Its default follows the theme's `--puzzle-radius-md`
+token. The `button.gap`, `button.paddingX`, and `button.paddingY` Theme tokens
+control the spacing between content and the Button's padding. See
+[Theme tokens](/docs/theme/tokens#button).
+Styles added through `className`, including utility classes from a CSS framework,
+can override the Button's default styling.
+
 ## Accessibility
 
 The Button component includes accessibility behavior for both native buttons and links.

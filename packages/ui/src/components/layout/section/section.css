@@ -1,13 +1,13 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-section-stack {
+:where(.puzzle-section-stack) {
     display: flex;
     flex-direction: column;
     min-width: 0;
 }
 
-.puzzle-section {
+:where(.puzzle-section) {
     --section-padding-y: var(--puzzle-container-gutter, clamp(2rem, 6vw, 6rem));
 
     --section-gap: var(--puzzle-space-4, 1rem);
@@ -27,7 +27,7 @@
     color: var(--section-color);
 }
 
-.puzzle-section::before {
+:where(.puzzle-section)::before {
     content: "";
     position: absolute;
     inset-block: 0;
@@ -37,60 +37,60 @@
     pointer-events: none;
 }
 
-.puzzle-section__content {
+:where(.puzzle-section__content) {
     display: flex;
     flex-direction: column;
     gap: var(--section-gap);
 }
 
-.puzzle-section--divider {
+:where(.puzzle-section--divider) {
     border: none;
     border-top: var(--puzzle-border-width, 1px) solid var(--puzzle-color-border);
     margin-top: var(--section-padding-y);
 }
 
-.puzzle-section--compact-top {
+:where(.puzzle-section--compact-top) {
     padding-block-start: calc(var(--section-padding-y) / 2);
 }
 
-.puzzle-section--compact-bottom {
+:where(.puzzle-section--compact-bottom) {
     padding-block-end: calc(var(--section-padding-y) / 2);
 }
 
-.puzzle-section--no-padding {
+:where(.puzzle-section--no-padding) {
     padding-block: 0;
 }
 
-.puzzle-section[data-theme="default"] {
+:where(.puzzle-section[data-theme="default"]) {
     --section-background: var(--puzzle-color-background);
     --section-color: var(--puzzle-color-text);
 }
 
-.puzzle-section[data-theme="default"] .puzzle-section--divider {
+:where(.puzzle-section[data-theme="default"] .puzzle-section--divider) {
     border-top-color: var(--puzzle-color-border);
 }
 
-.puzzle-section[data-theme="light"] {
+:where(.puzzle-section[data-theme="light"]) {
     --section-background: var(--puzzle-color-surface);
     --section-color: var(--puzzle-color-text);
 }
 
-.puzzle-section[data-theme="dark"] {
+:where(.puzzle-section[data-theme="dark"]) {
     --section-background: var(--puzzle-color-surface-sunken);
     --section-color: var(--puzzle-color-text);
 }
 
-.puzzle-section[data-theme="primary"] {
+:where(.puzzle-section[data-theme="primary"]) {
     --section-background: var(--puzzle-color-primary);
     --section-color: var(--puzzle-color-primary-foreground);
 }
 
-.puzzle-section[data-theme="secondary"] {
+:where(.puzzle-section[data-theme="secondary"]) {
     --section-background: var(--puzzle-color-secondary);
     --section-color: var(--puzzle-color-secondary-foreground);
 }
 
-.puzzle-section[data-theme="accent"] {
+:where(.puzzle-section[data-theme="accent"]) {
     --section-background: var(--puzzle-color-accent);
     --section-color: var(--puzzle-color-accent-foreground);
 }

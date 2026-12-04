@@ -1,69 +1,69 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-button-group {
+:where(.puzzle-button-group) {
     display: inline-flex;
     align-items: stretch;
     gap: var(--puzzle-button-group-gap, 0.5rem);
     min-width: 0;
 }
 
-.puzzle-button-group--horizontal {
+:where(.puzzle-button-group--horizontal) {
     flex-direction: row;
 }
 
-.puzzle-button-group--vertical {
+:where(.puzzle-button-group--vertical) {
     flex-direction: column;
 }
 
-.puzzle-button-group--full-width {
+:where(.puzzle-button-group--full-width) {
     display: flex;
     width: 100%;
 }
 
-.puzzle-button-group--full-width > * {
+:where(.puzzle-button-group--full-width > *) {
     flex: 1 1 0;
     min-width: 0;
 }
 
-.puzzle-button-group--attached {
+:where(.puzzle-button-group--attached) {
     --puzzle-button-group-divider-color: var(--puzzle-color-border);
     isolation: isolate;
     gap: 0;
 }
 
-/* Lift the interactive child so its focus ring and border sit above neighbors. */
-.puzzle-button-group--attached > :is(:hover, :focus-visible) {
+:where(/* Lift the interactive child so its focus ring and border sit above neighbors. */
+.puzzle-button-group--attached > :is(:hover, :focus-visible)) {
     position: relative;
     z-index: 1;
 }
 
-/* Each child overlaps its predecessor by the border width, leaving a single divider. */
-.puzzle-button-group--horizontal.puzzle-button-group--attached > *:not(:first-child) {
+:where(/* Each child overlaps its predecessor by the border width, leaving a single divider. */
+.puzzle-button-group--horizontal.puzzle-button-group--attached > *:not(:first-child)) {
     margin-inline-start: -1px;
     border-inline-start: 1px solid var(--puzzle-button-group-divider-color);
     border-start-start-radius: 0;
     border-end-start-radius: 0;
 }
 
-.puzzle-button-group--horizontal.puzzle-button-group--attached > *:not(:last-child) {
+:where(.puzzle-button-group--horizontal.puzzle-button-group--attached > *:not(:last-child)) {
     border-start-end-radius: 0;
     border-end-end-radius: 0;
 }
 
-.puzzle-button-group--vertical.puzzle-button-group--attached > *:not(:first-child) {
+:where(.puzzle-button-group--vertical.puzzle-button-group--attached > *:not(:first-child)) {
     margin-block-start: -1px;
     border-block-start: 1px solid var(--puzzle-button-group-divider-color);
     border-start-start-radius: 0;
     border-start-end-radius: 0;
 }
 
-.puzzle-button-group--vertical.puzzle-button-group--attached > *:not(:last-child) {
+:where(.puzzle-button-group--vertical.puzzle-button-group--attached > *:not(:last-child)) {
     border-end-start-radius: 0;
     border-end-end-radius: 0;
 }
 
-.puzzle-button-group--disabled {
+:where(.puzzle-button-group--disabled) {
     cursor: not-allowed;
 }
 

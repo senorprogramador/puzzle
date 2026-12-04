@@ -81,12 +81,22 @@ export default defineConfig({
   });
 
   it("adds the OpenNext dev bindings for Next.js on D1", async () => {
+    await writeFile(
+      path.join(cwd, "package.json"),
+      JSON.stringify({ dependencies: { next: "16.5.0" } }),
+      "utf8",
+    );
+
     await configureFramework(cwd, "next", true, "d1");
 
     const config = await readFile(path.join(cwd, "next.config.ts"), "utf8");
+    const packageJson = JSON.parse(
+      await readFile(path.join(cwd, "package.json"), "utf8"),
+    );
 
     expect(config).toContain("@opennextjs/cloudflare");
     expect(config).toContain("initOpenNextCloudflareForDev();");
+    expect(packageJson.dependencies.next).toBe("~16.4.6");
   });
 
   it("adds the Cloudflare Vite plugin for TanStack Start on D1", async () => {

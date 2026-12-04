@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-scroll-area {
+:where(.puzzle-scroll-area) {
     display: block;
     min-width: 0;
     min-height: 0;
@@ -11,16 +11,16 @@
     scrollbar-color: var(--puzzle-color-border) transparent;
 }
 
-.puzzle-scroll-area::-webkit-scrollbar {
+:where(.puzzle-scroll-area)::-webkit-scrollbar {
     width: 0.5rem;
     height: 0.5rem;
 }
 
-.puzzle-scroll-area::-webkit-scrollbar-track {
+:where(.puzzle-scroll-area)::-webkit-scrollbar-track {
     background: transparent;
 }
 
-.puzzle-scroll-area::-webkit-scrollbar-thumb {
+:where(.puzzle-scroll-area)::-webkit-scrollbar-thumb {
     border: 2px solid transparent;
     border-radius: 999px;
     background-color: var(--puzzle-color-border);

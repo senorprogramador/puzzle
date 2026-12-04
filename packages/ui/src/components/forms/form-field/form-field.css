@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-form-field {
+:where(.puzzle-form-field) {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -11,40 +11,40 @@
     width: 100%;
 }
 
-.puzzle-form-field__label {
+:where(.puzzle-form-field__label) {
     align-self: flex-start;
 }
 
-.puzzle-form-field__control {
+:where(.puzzle-form-field__control) {
     min-width: 0;
     width: 100%;
 }
 
-.puzzle-form-field__description,
-.puzzle-form-field__error {
+:where(.puzzle-form-field__description),
+:where(.puzzle-form-field__error) {
     font-size: var(--puzzle-font-size-xs, 0.75rem);
     line-height: var(--puzzle-font-line-height-normal, 1.5);
 }
 
-.puzzle-form-field__description {
+:where(.puzzle-form-field__description) {
     color: var(--puzzle-color-text-muted);
 }
 
-.puzzle-form-field__error {
+:where(.puzzle-form-field__error) {
     color: var(--puzzle-color-danger);
 }
 
-.puzzle-form-field[data-disabled="true"] {
+:where(.puzzle-form-field[data-disabled="true"]) {
     cursor: not-allowed;
 }
 
-.puzzle-form-field[data-disabled="true"] .puzzle-form-field__label,
-.puzzle-form-field[data-disabled="true"] .puzzle-form-field__description {
+:where(.puzzle-form-field[data-disabled="true"] .puzzle-form-field__label),
+:where(.puzzle-form-field[data-disabled="true"] .puzzle-form-field__description) {
     color: var(--puzzle-color-text-muted);
 }
 
 @media (forced-colors: active) {
-    .puzzle-form-field__error {
+    :where(.puzzle-form-field__error) {
         color: Mark;
     }
 }

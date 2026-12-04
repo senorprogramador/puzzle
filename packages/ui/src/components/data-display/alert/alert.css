@@ -1,7 +1,7 @@
 @layer theme, base, components, utilities;
 
 @layer components {
-.puzzle-alert {
+:where(.puzzle-alert) {
     --alert-color: var(--puzzle-color-info, #3b82f6);
     --alert-background: color-mix(in srgb, var(--alert-color) 10%, transparent);
     --alert-border: color-mix(in srgb, var(--alert-color) 30%, transparent);
@@ -25,46 +25,46 @@
     line-height: var(--puzzle-font-line-height-normal, 1.5);
 }
 
-.puzzle-alert--success {
+:where(.puzzle-alert--success) {
     --alert-color: var(--puzzle-color-success, #22c55e);
 }
 
-.puzzle-alert--info {
+:where(.puzzle-alert--info) {
     --alert-color: var(--puzzle-color-info, #3b82f6);
 }
 
-.puzzle-alert--warning {
+:where(.puzzle-alert--warning) {
     --alert-color: var(--puzzle-color-warning, #f59e0b);
 }
 
-.puzzle-alert--error {
+:where(.puzzle-alert--error) {
     --alert-color: var(--puzzle-color-danger, #ef4444);
 }
 
-/* Variants */
+:where(/* Variants */
 
-.puzzle-alert--standard {
+.puzzle-alert--standard) {
     border-color: var(--alert-border);
 }
 
-.puzzle-alert--outlined {
+:where(.puzzle-alert--outlined) {
     background: transparent;
     border-color: var(--alert-color);
 }
 
-.puzzle-alert--filled {
+:where(.puzzle-alert--filled) {
     background: var(--alert-color);
     color: var(--puzzle-color-primary-foreground, #fff);
 }
 
-.puzzle-alert--filled .puzzle-alert__icon,
-.puzzle-alert--filled .puzzle-alert__close {
+:where(.puzzle-alert--filled .puzzle-alert__icon),
+:where(.puzzle-alert--filled .puzzle-alert__close) {
     color: inherit;
 }
 
-/* Layout */
+:where(/* Layout */
 
-.puzzle-alert__icon-wrapper {
+.puzzle-alert__icon-wrapper) {
     display: flex;
     flex-shrink: 0;
     align-items: flex-start;
@@ -72,16 +72,16 @@
     color: var(--alert-color);
 }
 
-.puzzle-alert--filled .puzzle-alert__icon-wrapper {
+:where(.puzzle-alert--filled .puzzle-alert__icon-wrapper) {
     color: inherit;
 }
 
-.puzzle-alert__icon {
+:where(.puzzle-alert__icon) {
     display: block;
     flex-shrink: 0;
 }
 
-.puzzle-alert__content {
+:where(.puzzle-alert__content) {
     display: flex;
     flex: 1;
     flex-direction: column;
@@ -89,25 +89,25 @@
     gap: var(--puzzle-space-1, 0.25rem);
 }
 
-.puzzle-alert__title {
+:where(.puzzle-alert__title) {
     font-weight: var(--puzzle-font-weight-semibold, 600);
 }
 
-.puzzle-alert__description {
+:where(.puzzle-alert__description) {
     min-width: 0;
 }
 
-.puzzle-alert__description > :first-child {
+:where(.puzzle-alert__description > :first-child) {
     margin-top: 0;
 }
 
-.puzzle-alert__description > :last-child {
+:where(.puzzle-alert__description > :last-child) {
     margin-bottom: 0;
 }
 
-/* Close button */
+:where(/* Close button */
 
-.puzzle-alert__close {
+.puzzle-alert__close) {
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
@@ -127,21 +127,21 @@
     cursor: pointer;
 }
 
-.puzzle-alert--filled .puzzle-alert__close {
+:where(.puzzle-alert--filled .puzzle-alert__close) {
     color: inherit;
 }
 
-.puzzle-alert__close:hover {
+:where(.puzzle-alert__close:hover) {
     background: color-mix(in srgb, currentColor 10%, transparent);
 }
 
-.puzzle-alert__close:focus-visible {
+:where(.puzzle-alert__close:focus-visible) {
     outline: 2px solid currentColor;
     outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .puzzle-alert__close {
+    :where(.puzzle-alert__close) {
         transition: background-color 120ms ease;
     }
 }

@@ -76,6 +76,66 @@ Emitted as `--puzzle-radius-{key}`.
 | `3xl`  | `1.5rem`   |
 | `full` | `9999px`   |
 
+### Button
+
+Button tokens are emitted as `--puzzle-button-{key}`.
+
+| Token | CSS variable | Default |
+| --- | --- | --- |
+| `button.borderRadius` | `--puzzle-button-border-radius` | `var(--puzzle-radius-md, 0.375rem)` |
+| `button.gap` | `--puzzle-button-gap` | `var(--puzzle-space-2, 0.5rem)` |
+| `button.paddingX` | `--puzzle-button-padding-x` | `unset` (keeps size-specific padding) |
+| `button.paddingY` | `--puzzle-button-padding-y` | `0` |
+
+Override Button shape and spacing independently:
+
+```tsx
+<Theme
+  tokens={{
+    button: {
+      borderRadius: "9999px",
+      gap: "0.75rem",
+      paddingX: "1.25rem",
+      paddingY: "0.5rem",
+    },
+  }}
+>
+  <App />
+</Theme>
+```
+
+By default, `paddingX` is `unset`, so each Button size keeps its built-in
+horizontal padding. Setting it overrides horizontal padding for every size.
+
+### Card
+
+Card tokens are emitted as `--puzzle-card-{key}`.
+
+| Token | CSS variable | Default |
+| --- | --- | --- |
+| `card.borderRadius` | `--puzzle-card-border-radius` | `unset` (keeps size-specific radius) |
+| `card.gap` | `--puzzle-card-gap` | `unset` (keeps size-specific gaps) |
+| `card.paddingX` | `--puzzle-card-padding-x` | `unset` (keeps size-specific padding) |
+| `card.paddingY` | `--puzzle-card-padding-y` | `unset` (keeps size-specific padding) |
+
+Set any of these values on `Theme` to override the corresponding Card style.
+The gap token applies to the card layout and its internal content gaps.
+
+### Dialog
+
+Dialog tokens are emitted as `--puzzle-dialog-{key}`.
+
+| Token | CSS variable | Default |
+| --- | --- | --- |
+| `dialog.borderRadius` | `--puzzle-dialog-border-radius` | `var(--puzzle-radius-lg, 1rem)` |
+| `dialog.gap` | `--puzzle-dialog-gap` | `unset` (keeps section-specific gaps) |
+| `dialog.paddingX` | `--puzzle-dialog-padding-x` | `unset` (keeps section-specific padding) |
+| `dialog.paddingY` | `--puzzle-dialog-padding-y` | `unset` (keeps section-specific padding) |
+
+The Dialog gap token controls the header and footer gaps. Horizontal and
+vertical padding tokens override the padding for the header, body, and footer.
+Unset values retain each section's built-in spacing.
+
 ### Shadows
 
 Emitted as `--puzzle-shadow-{key}` with keys `none`, `xs`, `sm`, `md`, `lg`, and `xl`.

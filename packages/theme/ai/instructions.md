@@ -16,6 +16,10 @@ import type { ThemeProps, ThemeScope } from "@puzzle-ui/theme";
 Use semantic tokens and typed overrides instead of hard-coded colors, spacing,
 or a parallel theme system. Preserve light/dark/system behavior and keep
 server-rendered output deterministic.
+Use `tokens.button.borderRadius`, `gap`, `paddingX`, and `paddingY` to customize
+Button shape and spacing through Theme. The radius default follows `radius.md`.
+Use `tokens.card.*` and `tokens.dialog.*` for those components' shape and
+spacing; unset spacing defaults preserve their size- or section-specific styles.
 
 Do not import private token source files or access browser-only scope targets
 during server rendering. See the [Theme documentation](https://puzzle-ui.com/docs/theme).
