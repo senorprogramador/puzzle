@@ -108,6 +108,14 @@
         text-underline-offset: 0.2em;
     }
 
+    a.puzzle-button {
+        text-decoration: none;
+    }
+
+    a.puzzle-button.puzzle-button--link {
+        text-decoration: underline;
+    }
+
     :where(:where(.puzzle-button--link:hover:not(:disabled):not([aria-disabled="true"]))) {
         opacity: 0.8;
     }

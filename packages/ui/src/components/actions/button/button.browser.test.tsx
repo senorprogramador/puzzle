@@ -142,6 +142,26 @@ it("applies Theme gap and padding tokens to the Button", () => {
   expect(styles.paddingBottom).toBe("4px");
 });
 
+it("removes Link underlining from href Buttons but keeps the link variant underlined", () => {
+  render(
+    <>
+      <Button href="/about">About</Button>
+      <Button href="/more" variant="link">
+        More
+      </Button>
+    </>,
+  );
+
+  expect(
+    getComputedStyle(screen.getByRole("link", { name: "About" }))
+      .textDecorationLine,
+  ).toBe("none");
+  expect(
+    getComputedStyle(screen.getByRole("link", { name: "More" }))
+      .textDecorationLine,
+  ).toBe("underline");
+});
+
 it("allows utility classes to override component styles", () => {
   const utilityStyles = document.createElement("style");
   utilityStyles.textContent =
