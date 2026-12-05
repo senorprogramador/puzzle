@@ -114,6 +114,40 @@ try {
         `${path} has no horizontal page overflow at ${width}px (${geometry.document}px)`,
       );
 
+      const cardLinks = page.locator(
+        ".puzzle-site-docs a.puzzle-card--interactive",
+      );
+      const cardDecorations = await cardLinks.evaluateAll((cards) =>
+        cards.map((card) => getComputedStyle(card).textDecorationLine),
+      );
+      assert.ok(
+        cardDecorations.every((decoration) => decoration === "none"),
+        `${path} interactive cards have no underlined text`,
+      );
+
+      const proseOverrides = await page
+        .locator(
+          `.puzzle-site-docs .prose :is(
+            h1, h2, h3, h4, h5, h6, p, a, blockquote, figure, figcaption,
+            strong, em, kbd, code, pre, ol, ul, li, table, thead, tr, th,
+            td, img, video, hr
+          ):is([class^="puzzle-"], [class*=" puzzle-"])`,
+        )
+        .evaluateAll((elements) =>
+          elements
+            .filter((element) => element.closest(".not-prose") === null)
+            .slice(0, 10)
+            .map((element) => ({
+              tag: element.tagName.toLowerCase(),
+              className: element.className,
+            })),
+        );
+      assert.deepEqual(
+        proseOverrides,
+        [],
+        `${path} Puzzle elements are excluded from prose styling`,
+      );
+
       if (categoryPaths.has(path)) {
         const grid = page.locator(".puzzle-component-catalog");
         assert.ok((await grid.count()) > 0, `${path} renders its catalog`);

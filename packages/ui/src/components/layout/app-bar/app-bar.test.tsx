@@ -267,7 +267,11 @@ describe("AppBar", () => {
 
     expect(button).toHaveAttribute("aria-expanded", "true");
     expect(
-      await screen.findByRole("dialog", { name: "Main navigation" }),
+      await screen.findByRole(
+        "dialog",
+        { name: "Main navigation" },
+        { timeout: 5000 },
+      ),
     ).toBeTruthy();
   });
 

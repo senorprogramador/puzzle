@@ -24,7 +24,7 @@ export const UIComponentCatalog = ({
 }: {
   category: ComponentCategory;
 }) => (
-  <ul className="puzzle-component-catalog">
+  <ul className="puzzle-component-catalog not-prose">
     {components
       .filter((component) => component.href.startsWith(`/docs/ui/${category}/`))
       .map((component) => (

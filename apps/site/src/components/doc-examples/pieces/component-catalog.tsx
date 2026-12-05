@@ -17,7 +17,7 @@ export const PiecesComponentCatalog = () => {
   });
 
   return (
-    <ul className="puzzle-component-catalog">
+    <ul className="puzzle-component-catalog not-prose">
       {components.map((component) => (
         <li key={component.href} className="puzzle-component-catalog__item">
           <Card

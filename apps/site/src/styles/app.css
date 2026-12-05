@@ -40,6 +40,14 @@
     top: var(--puzzle-sticky-offset);
 }
 
+/* Interactive cards are whole-card links, not inline prose links. */
+.puzzle-site-docs a.puzzle-card--interactive,
+.puzzle-site-docs a.puzzle-card--interactive:hover,
+.puzzle-site-docs a.puzzle-card--interactive:focus-visible,
+.puzzle-site-docs a.puzzle-card--interactive:active {
+    text-decoration: none;
+}
+
 /* The docs sidebar is disabled; hide its leftover mobile trigger. */
 [aria-controls="nd-sidebar-mobile"] {
     display: none;

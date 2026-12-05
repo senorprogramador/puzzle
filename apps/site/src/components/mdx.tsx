@@ -3,6 +3,7 @@ import type { ComponentProps, ComponentType } from "react";
 import type { MDXComponents } from "mdx/types";
 import { cn } from "@puzzle-ui/core";
 import { PackageManagerTab, PackageManagerTabs } from "./package-manager-tabs";
+import { Link } from "@puzzle-ui/ui";
 
 type HeadingTag = "h1" | "h2" | "h3" | "h4";
 
@@ -16,6 +17,7 @@ const createHeading = (tag: HeadingTag, level: string) => {
     <Base
       {...props}
       className={cn(
+        "not-prose",
         "puzzle-docs-heading",
         `puzzle-typography-${level}`,
         props.className,
@@ -35,6 +37,16 @@ const headings = {
 
 export const DocsHeading2 = headings.h2;
 
+const createLink = () => {
+  return (props: ComponentProps<"a">) => (
+    <Link
+      {...props}
+      className={cn("not-prose", props.className)}
+      href={props.href ?? "#"}
+    />
+  );
+};
+
 export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
@@ -42,6 +54,7 @@ export function getMDXComponents(components?: MDXComponents) {
     PackageManagerTabs,
     PackageManagerTab,
     ...components,
+    a: createLink(),
   } satisfies MDXComponents;
 }
 export const useMDXComponents = getMDXComponents;
