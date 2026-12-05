@@ -1,0 +1,67 @@
+name: Deploy website
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Build & Deploy Puzzle website
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            --pull \
+            -t puzzle-site:${{ github.sha }} \
+            .
+
+      - name: Export Docker image
+        run: |
+          mkdir -p docker-images
+
+          docker save puzzle-site:${{ github.sha }} \
+            -o docker-images/puzzle-site.tar
+
+          chmod -R a+r docker-images
+
+      - name: Upload Docker image to server
+        uses: appleboy/scp-action@v1.0.0
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          source: docker-images/puzzle-site.tar
+          target: /deploy
+
+      - name: Deploy on server
+        uses: appleboy/ssh-action@v1.2.5
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          script: |
+            set -e
+
+            echo "Loading Puzzle Docker image..."
+            docker load -i /deploy/docker-images/puzzle-site.tar
+
+            echo "Updating server configuration..."
+            cd /opt
+            git pull --ff-only
+
+            echo "Deploying Puzzle..."
+            cd /opt/sites/puzzle-ui.com
+
+            IMAGE_TAG=${{ github.sha }} \
+              docker compose up -d --no-deps --force-recreate puzzle-site
+
+            echo "Puzzle deployment complete!"

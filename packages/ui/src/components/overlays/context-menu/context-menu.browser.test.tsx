@@ -85,10 +85,10 @@ describe("ContextMenu browser behavior", () => {
       </ContextMenu>,
     );
 
-    await user.pointer({
-      target: screen.getByText("Right-click area"),
-      keys: "[MouseRight]",
-    });
+    const trigger = screen.getByText("Right-click area");
+    trigger.focus();
+    await user.keyboard("{Shift>}{F10}{/Shift}");
+    await screen.findByRole("menu");
 
     const subTrigger = await screen.findByRole("menuitem", {
       name: "More options",
@@ -132,10 +132,10 @@ describe("ContextMenu browser behavior", () => {
       </ContextMenu>,
     );
 
-    await user.pointer({
-      target: screen.getByText("Right-click area"),
-      keys: "[MouseRight]",
-    });
+    const trigger = screen.getByText("Right-click area");
+    trigger.focus();
+    await user.keyboard("{Shift>}{F10}{/Shift}");
+    await screen.findByRole("menu");
 
     const subTrigger = await screen.findByRole("menuitem", {
       name: "More options",
@@ -176,10 +176,10 @@ describe("ContextMenu browser behavior", () => {
       </ContextMenu>,
     );
 
-    await user.pointer({
-      target: screen.getByText("Right-click area"),
-      keys: "[MouseRight]",
-    });
+    const trigger = screen.getByText("Right-click area");
+    trigger.focus();
+    await user.keyboard("{Shift>}{F10}{/Shift}");
+    await screen.findByRole("menu");
 
     const subTrigger = await screen.findByRole("menuitem", {
       name: "More options",
