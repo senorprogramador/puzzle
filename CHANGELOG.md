@@ -10,6 +10,13 @@ Individual package changelogs contain their own history.
 
 ### Security
 
+## 0.25.0 - 2026-12-05
+
+### `@puzzle-ui/ui`
+
+- Fixed `Button` rendered as a link (with `href`) showing an underline; link-style underlining is now removed except for the `link` variant, which stays underlined.
+- Reformatted the `Link` component styles within the `components.link` layer, with no change to its appearance.
+
 ## 0.24.0 - 2026-12-04
 
 ### `@puzzle-ui/theme`

@@ -3,6 +3,11 @@
 All notable changes to `@puzzle-ui/ui` are documented in this file.
 Puzzle packages are released in lockstep; versions without package changes are noted as such.
 
+## 0.25.0 - 2026-12-05
+
+- Fixed `Button` rendered as a link (with `href`) showing an underline; link-style underlining is now removed except for the `link` variant, which stays underlined.
+- Reformatted the `Link` component styles within the `components.link` layer, with no change to its appearance.
+
 ## 0.24.0 - 2026-12-04
 
 - Button, Card and Dialog now respond to the new Theme tokens for corner radius, gap and padding, and Button also exposes `--puzzle-button-border-radius`.

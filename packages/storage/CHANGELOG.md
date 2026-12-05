@@ -3,6 +3,10 @@
 All notable changes to `@puzzle-ui/storage` are documented in this file.
 Puzzle packages are released in lockstep; versions without package changes are noted as such.
 
+## 0.25.0 - 2026-12-05
+
+- No changes; version bumped in lockstep.
+
 ## 0.24.0 - 2026-12-04
 
 - No changes; version bumped in lockstep.
