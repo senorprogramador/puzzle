@@ -316,7 +316,12 @@ describe("createProject", () => {
     );
     expect(runner).toHaveBeenCalledWith(
       "bun",
-      ["add", "-D", "@cloudflare/vite-plugin@latest", "wrangler@latest"],
+      [
+        "add",
+        "-D",
+        "@cloudflare/vite-plugin@^1.72.2",
+        "wrangler@^4.171.0",
+      ],
       options,
     );
     expect(runner).toHaveBeenCalledWith("bun", ["run", "fonts:download"], options);
