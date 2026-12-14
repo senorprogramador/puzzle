@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "packageName": "@puzzle-ui/icons",
-  "instructionVersion": 1,
+  "instructionVersion": 3,
   "contentFile": "instructions.md",
   "instructionDependencies": [
     "@puzzle-ui/core"

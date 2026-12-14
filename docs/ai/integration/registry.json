@@ -117,7 +117,7 @@
     {
       "name": "@puzzle-ui/icons",
       "version": "0.25.0",
-      "instructionVersion": 1,
+      "instructionVersion": 3,
       "files": [
         "ai/manifest.json",
         "ai/instructions.md"
@@ -126,7 +126,7 @@
         "@puzzle-ui/core"
       ],
       "documentationUrl": "https://puzzle-ui.com/docs/icons",
-      "contentHash": "52e2b9026dabe9dd5087e317c0a4add65c320b01741e333c2311e91b2116c2e7"
+      "contentHash": "244eb9c291e7d320767d2fd7f76e69900ff5072bae5e107c85faa7e4bea45734"
     },
     {
       "name": "@puzzle-ui/media",

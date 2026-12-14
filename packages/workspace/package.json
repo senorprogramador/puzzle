@@ -53,9 +53,10 @@
     "@puzzle-ui/auth": "workspace:*",
     "@puzzle-ui/storage-mongodb": "workspace:*",
     "@types/node": "^22.10.2",
+    "@typescript/native": "npm:typescript@^7.1.1-rc",
     "bun": "^1.4.4",
     "mongodb": "^7.8.0",
     "tsdown": "^0.23.1",
-    "typescript": "^7.0.2"
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
   }
 }

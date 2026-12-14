@@ -5,7 +5,9 @@ export default defineConfig({
   format: ["esm"],
   target: "node20.19",
   platform: "node",
-  dts: true,
+  dts: {
+    generator: "tsc",
+  },
   clean: true,
   sourcemap: true,
   treeshake: true,

@@ -7,7 +7,9 @@ export default defineConfig({
   unbundle: true,
   format: ["esm", "cjs"],
   fixedExtension: false,
-  dts: true,
+  dts: {
+    generator: "tsc",
+  },
   clean: true,
   sourcemap: true,
   copy: ["../../LICENSE"],

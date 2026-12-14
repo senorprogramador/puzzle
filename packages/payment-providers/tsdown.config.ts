@@ -11,7 +11,9 @@ export default defineConfig({
   root: "src",
   format: ["esm", "cjs"],
   fixedExtension: false,
-  dts: true,
+  dts: {
+    generator: "tsc",
+  },
   clean: true,
   sourcemap: true,
   copy: ["../../LICENSE"],

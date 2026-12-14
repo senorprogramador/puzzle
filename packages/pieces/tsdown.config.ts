@@ -6,7 +6,9 @@ export default defineConfig({
   format: ["esm", "cjs"],
   fixedExtension: false,
   css: { inject: true },
-  dts: true,
+  dts: {
+    generator: "tsc",
+  },
   clean: true,
   sourcemap: true,
   copy: ["../../LICENSE"],

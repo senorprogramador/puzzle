@@ -193,7 +193,7 @@ function RootDocument({
 
       <body>
         <Theme
-          theme="light"
+          theme="system"
           fonts={fonts}
           fontSource="local"
           fontPreload={false}

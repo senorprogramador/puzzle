@@ -1,6 +1,7 @@
 {
   "name": "puzzle-ui",
   "private": true,
+  "packageManager": "bun@1.4.4",
   "homepage": "https://puzzle-ui.com",
   "repository": {
     "type": "git",

@@ -27,7 +27,9 @@ export default defineConfig({
   css: {
     inject: true,
   },
-  dts: true,
+  dts: {
+    generator: "tsc",
+  },
   clean: true,
   sourcemap: true,
   copy: ["../../LICENSE"],

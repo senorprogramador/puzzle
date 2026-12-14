@@ -51,10 +51,11 @@
   "devDependencies": {
     "@types/bun": "^1.4.4",
     "@types/node": "^26.6.6",
+    "@typescript/native": "npm:typescript@^7.1.1-rc",
     "bun": "^1.4.4",
     "miniflare": "^4.20260730.0",
     "tsdown": "^0.23.1",
-    "typescript": "^7.0.2"
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
   },
   "dependencies": {
     "@puzzle-ui/storage": "^0.25.0"

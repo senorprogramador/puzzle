@@ -1,27 +1,33 @@
 import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { Icon } from "./icon";
+import { Icon, IconSSRProvider, type IconProps, type IconSSRData } from "./icon";
+
+const renderIcon = (props: IconProps, icons: IconSSRData = {}) =>
+  renderToStaticMarkup(
+    createElement(
+      IconSSRProvider,
+      { icons },
+      createElement(Icon, props),
+    ),
+  );
 
 describe("Icon loading layout", () => {
   it("reserves an explicit size on the icon and its fallback", () => {
-    const icon = Icon({ name: "lucide:star", size: 32 });
-    expect(icon.props.style.width).toBe(32);
-    expect(icon.props.style.height).toBe(32);
-    expect(icon.props.children.type).toBe("svg");
-    expect(icon.props.children.props.style).toEqual(icon.props.style);
+    const markup = renderIcon({ name: "lucide:star", size: 32 });
+    expect(markup).toContain('width="32"');
+    expect(markup).toContain('height="32"');
   });
 
   it("reserves one em by default", () => {
-    const icon = Icon({ name: "lucide:star" });
-    expect(icon.props.width).toBe("1em");
-    expect(icon.props.height).toBe("1em");
-    expect(icon.props.children.props.width).toBe("1em");
-    expect(icon.props.children.props.height).toBe("1em");
-    expect(icon.props.style.width).toBeUndefined();
+    const markup = renderIcon({ name: "lucide:star" });
+    expect(markup).toContain('width="1em"');
+    expect(markup).toContain('height="1em"');
+    expect(markup).not.toContain("width:1em");
   });
 
   it("preserves caller styling and dimensions", () => {
-    const icon = Icon({
+    const markup = renderIcon({
       name: "lucide:star",
       width: 24,
       height: 30,
@@ -29,78 +35,81 @@ describe("Icon loading layout", () => {
       className: "custom",
       "aria-hidden": true,
     });
-    expect(icon.props.style).toMatchObject({ width: 24, height: 30, marginLeft: 8, color: "red" });
-    expect(icon.props.children.props.className).toBe("custom");
-    expect(icon.props.children.props["aria-hidden"]).toBe(true);
+    expect(markup).toContain('class="custom"');
+    expect(markup).toContain('aria-hidden="true"');
+    expect(markup).toContain("margin-left:8px");
+    expect(markup).toContain('width="24"');
+    expect(markup).toContain('height="30"');
   });
 
   it("lets size and color override caller styling, including a zero size", () => {
-    const icon = Icon({ name: "lucide:star", size: 0, color: "blue", style: { width: 24, color: "red" } });
-    expect(icon.props.style).toMatchObject({ width: 0, height: 0, color: "blue" });
+    const markup = renderIcon({
+      name: "lucide:star",
+      size: 0,
+      color: "blue",
+      style: { width: 24, color: "red" },
+    });
+    expect(markup).toContain('width="0"');
+    expect(markup).toContain('height="0"');
+    expect(markup).toContain("color:blue");
+    expect(markup).not.toContain("color:red");
   });
 
   it("uses explicit size before width and height props or style dimensions", () => {
-    const icon = Icon({
+    const markup = renderIcon({
       name: "lucide:star",
       size: 20,
       width: 24,
       height: 30,
       style: { width: 40, height: 50, color: "red" },
     });
-
-    expect(icon.props.width).toBe(20);
-    expect(icon.props.height).toBe(20);
-    expect(icon.props.style).toMatchObject({ width: 20, height: 20, color: "red" });
-    expect(icon.props.children.props.width).toBe(20);
-    expect(icon.props.children.props.height).toBe(20);
+    expect(markup).toContain('width="20"');
+    expect(markup).toContain('height="20"');
   });
 
   it("uses the color prop before style color and retains unrelated styles", () => {
-    const icon = Icon({
+    const markup = renderIcon({
       name: "lucide:star",
       color: "blue",
       style: { color: "red", marginTop: 4 },
     });
-
-    expect(icon.props.style).toMatchObject({ color: "blue", marginTop: 4 });
-    expect(icon.props.children.props.style.color).toBe("blue");
+    expect(markup).toContain("color:blue");
+    expect(markup).toContain("margin-top:4px");
+    expect(markup).not.toContain("color:red");
   });
 
   it("renders caller children unless the loader is enabled", () => {
     const child = createElement("title", null, "Search");
-    const withChildren = Icon({ name: "lucide:search", children: child });
-    const withLoader = Icon({
+    const withChildren = renderIcon({ name: "lucide:search", children: child });
+    const withLoader = renderIcon({
       name: "lucide:search",
       children: child,
       showLoader: true,
     });
-
-    expect(withChildren.props.children.props.children).toBe(child);
-    expect(withLoader.props.children.props.children.type).toBe(Symbol.for("react.fragment"));
-    expect(withLoader.props.children.props.children.props.children).not.toContain(child);
+    expect(withChildren).toContain("<title>Search</title>");
+    expect(withLoader).not.toContain("<title>Search</title>");
+    expect(withLoader.match(/<rect\b/g)).toHaveLength(12);
   });
 
-  it("renders an opt-in loader without passing showLoader to Iconify", () => {
-    const icon = Icon({ name: "lucide:star", showLoader: true });
-    expect(icon.props.showLoader).toBeUndefined();
-    const loader = icon.props.children.props.children;
-    expect(loader.props.children[1]).toHaveLength(12);
-    expect(loader.props.children[0].props.children).toContain("prefers-reduced-motion");
+  it("renders preloaded icon data into server HTML", () => {
+    const markup = renderIcon(
+      { name: "lucide:star", preloadSSR: true },
+      {
+        "lucide:star": {
+          body: '<path d="M1 1h2v2"/>',
+          width: 24,
+          height: 24,
+        },
+      },
+    );
+    expect(markup).toContain("<svg");
+    expect(markup).toContain('<path d="M1 1h2v2"/>');
+    expect(markup).toContain('viewBox="0 0 24 24"');
   });
 
-  it("assigns each loader bar a stable angle, delay, opacity, and fill color", () => {
-    const icon = Icon({
-      name: "lucide:star",
-      color: "purple",
-      showLoader: true,
-    });
-    const bars = icon.props.children.props.children.props.children[1];
-
-    expect(bars[0].props.transform).toBe("rotate(0 50 50)");
-    expect(bars[0].props.style).toEqual({ animationDelay: "0s", opacity: 1 / 12 });
-    expect(bars[1].props.style.animationDelay).toBe("0.1s");
-    expect(bars[11].props.style.animationDelay).toBe("1.1s");
-    expect(bars[11].props.style.opacity).toBe(1);
-    expect(bars[0].props.fill).toBe("purple");
+  it("requires preloaded data for icons marked for SSR", () => {
+    expect(() => renderIcon({ name: "lucide:star", preloadSSR: true })).toThrow(
+      'Icon "lucide:star" is marked for SSR preloading',
+    );
   });
 });

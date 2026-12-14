@@ -104,17 +104,81 @@ Icon(props: IconProps): import("react").JSX.Element
 | `size` | `number` | `undefined` | Width and height in pixels. Overrides `width` and `height`. |
 | `color` | `string` | Inherited `currentColor` | CSS color applied to the icon. Accepts CSS values such as `var(--puzzle-color-primary)`. |
 | `showLoader` | `boolean` | `false` | Renders an animated loading indicator in place of the icon. Animation is disabled for users who prefer reduced motion. |
+| `preloadSSR` | `boolean` | `false` | Renders the preloaded icon data immediately during SSR. Requires matching data from `preloadSSRIcons` inside `IconSSRProvider`. |
 | SVG attributes | `ComponentProps<"svg">` except `mode`, `onLoad`, and `rotate` | — | Standard SVG properties such as `width`, `height`, `className`, `style`, `role`, and `aria-*` are forwarded. |
 
-`IconProps` is exported as a type. The package root `@puzzle-ui/icons` is the only public entry point; generated icon-set files are not package subpaths.
+`IconProps` is exported as a type. The package also provides `@puzzle-ui/icons/server` for SSR preloading and the optional `@puzzle-ui/icons/vite` integration. Generated icon-set files are not package subpaths.
 
 ## SSR and production notes
 
-The component can be included in server-rendered React applications, but Iconify may load requested icon data asynchronously in the browser. Ensure the icon set is available under your network and Content Security Policy rules, or use a controlled asset strategy appropriate to your deployment. `showLoader` provides a visual loading indicator; it is not a substitute for an accessible status message when loading state matters to users.
+To include the SVG in the initial server-rendered HTML, load the names used by the request before rendering and provide their data:
+
+```tsx
+import { Icon, IconSSRProvider } from "@puzzle-ui/icons";
+import { preloadSSRIcons } from "@puzzle-ui/icons/server";
+
+const icons = await preloadSSRIcons(["lucide:house", "lucide:search"]);
+
+return (
+  <IconSSRProvider icons={icons}>
+    <Icon name="lucide:house" preloadSSR aria-hidden="true" />
+    <Icon name="lucide:search" preloadSSR aria-hidden="true" />
+  </IconSSRProvider>
+);
+```
+
+The complete name list must be known before rendering; `preloadSSR` on an individual icon cannot discover other icons in the tree. The helper deduplicates names and batches icons by provider and collection prefix. Different prefixes require separate API requests, and long lists can require multiple requests due to URL limits. The default provider uses `https://api.iconify.design`; custom providers must be configured with an HTTPS API base URL. Invalid names, missing icon data, invalid API responses, and failed requests reject the preloading call. A `preloadSSR` icon without matching provider data throws during rendering.
+
+Without `preloadSSR`, the component retains its regular Iconify client-loading behavior. `showLoader` provides a visual loading indicator; it is not a substitute for an accessible status message when loading state matters to users.
+
+## Static icon discovery
+
+The `puzzle-icons` command scans application source for static icon names and
+prints a copyable `preloadSSRIcons` call:
+
+```sh
+npx puzzle-icons scan src
+```
+
+It recognizes static string and template-string names on `Icon` components
+imported from `@puzzle-ui/icons`. Dynamic names and spread props are reported
+but cannot be included automatically.
+
+Vite applications can resolve static icon data during the build and provide it
+through the existing `IconSSRProvider`:
+
+```ts
+// vite.config.ts
+import { defineConfig } from "vite";
+import { puzzleIcons } from "@puzzle-ui/icons/vite";
+
+export default defineConfig({
+  plugins: [puzzleIcons()],
+});
+```
+
+```tsx
+import { Icon, IconSSRProvider } from "@puzzle-ui/icons";
+import iconSSRData from "virtual:puzzle-icons/ssr";
+
+export function App() {
+  return (
+    <IconSSRProvider icons={iconSSRData}>
+      <Icon name="lucide:house" preloadSSR aria-hidden="true" />
+    </IconSSRProvider>
+  );
+}
+```
+
+The plugin scans `src` by default. It fetches static icon data from Iconify
+during build, so builds need network access to the configured API providers.
+Configure custom HTTPS providers with the plugin's `apiProviders` option.
+Dynamic names marked `preloadSSR` fail the build; other dynamic usages produce
+a warning and must be handled manually.
 
 For theme-aware colors, see [Design tokens](/docs/theme/tokens). For labeled
 actions that contain decorative icons, use the [Button component](/docs/ui/actions/button).
 
 ## Exports
 
-The package root exports `Icon` and the `IconProps` type. It supports ESM, CommonJS, and TypeScript declarations. Individual icon collection files under the source tree are not public exports.
+The package root exports `Icon`, `IconProps`, `IconSSRProvider`, and `IconSSRData`. The `/server` entry exports `preloadSSRIcons`; the optional `/vite` entry exports `puzzleIcons`. It supports ESM, CommonJS, and TypeScript declarations. The `puzzle-icons` binary scans static icon usages. Individual icon collection files under the source tree are not public exports.
