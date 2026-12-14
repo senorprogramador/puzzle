@@ -32,8 +32,14 @@ export const AUTH_DATABASE_PACKAGES: Record<AuthDatabase, readonly string[]> = {
   custom: ["@puzzle-ui/storage@latest", "@node-rs/argon2@latest"],
 };
 
+const D1_VITE_PACKAGES = [
+  "@cloudflare/vite-plugin@^1.72.2",
+  "wrangler@^4.171.0",
+] as const;
+
 /**
  * Cloudflare tooling required to run D1 locally and deploy to Workers.
+ * The Vite integrations still use Wrangler config, which the plugin v1 reads.
  */
 export const D1_FRAMEWORK_PACKAGES: Record<
   FullStackFramework,
@@ -45,11 +51,11 @@ export const D1_FRAMEWORK_PACKAGES: Record<
   },
   tanstack: {
     dependencies: [],
-    devDependencies: ["@cloudflare/vite-plugin@latest", "wrangler@latest"],
+    devDependencies: [...D1_VITE_PACKAGES],
   },
   "react-router": {
     dependencies: ["reflect-metadata@^0.2.2"],
-    devDependencies: ["@cloudflare/vite-plugin@latest", "wrangler@latest"],
+    devDependencies: [...D1_VITE_PACKAGES],
   },
 };
 
