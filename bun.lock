@@ -163,10 +163,10 @@
     },
     "packages/auth": {
       "name": "@puzzle-ui/auth",
-      "version": "0.25.0",
+      "version": "0.26.0",
       "dependencies": {
-        "@puzzle-ui/session": "^0.25.0",
-        "@puzzle-ui/storage": "^0.25.0",
+        "@puzzle-ui/session": "^0.26.0",
+        "@puzzle-ui/storage": "^0.26.0",
         "@simplewebauthn/server": "^14.1.0",
       },
       "devDependencies": {
@@ -177,9 +177,9 @@
     },
     "packages/cms": {
       "name": "@puzzle-ui/cms",
-      "version": "0.25.0",
+      "version": "0.26.0",
       "dependencies": {
-        "@puzzle-ui/storage": "^0.25.0",
+        "@puzzle-ui/storage": "^0.26.0",
       },
       "devDependencies": {
         "@types/bun": "^1.4.4",
@@ -190,7 +190,7 @@
     },
     "packages/commerce": {
       "name": "@puzzle-ui/commerce",
-      "version": "0.25.0",
+      "version": "0.26.0",
       "devDependencies": {
         "@typescript/native": "npm:typescript@^7.1.1-rc",
         "tsdown": "^0.23.1",
@@ -200,7 +200,7 @@
     },
     "packages/core": {
       "name": "@puzzle-ui/core",
-      "version": "0.25.0",
+      "version": "0.26.0",
       "devDependencies": {
         "@typescript/native": "npm:typescript@^7.1.1-rc",
         "tsdown": "^0.23.1",
@@ -211,7 +211,7 @@
     },
     "packages/create": {
       "name": "@puzzle-ui/create",
-      "version": "0.25.0",
+      "version": "0.26.0",
       "bin": {
         "create-puzzle": "./dist/index.js",
       },
@@ -228,18 +228,18 @@
     },
     "packages/fullstack": {
       "name": "@puzzle-ui/fullstack",
-      "version": "0.25.0",
+      "version": "0.26.0",
       "dependencies": {
-        "@puzzle-ui/auth": "^0.25.0",
-        "@puzzle-ui/cms": "^0.25.0",
-        "@puzzle-ui/commerce": "^0.25.0",
-        "@puzzle-ui/media": "^0.25.0",
-        "@puzzle-ui/session": "^0.25.0",
-        "@puzzle-ui/ui": "^0.25.0",
+        "@puzzle-ui/auth": "^0.26.0",
+        "@puzzle-ui/cms": "^0.26.0",
+        "@puzzle-ui/commerce": "^0.26.0",
+        "@puzzle-ui/media": "^0.26.0",
+        "@puzzle-ui/session": "^0.26.0",
+        "@puzzle-ui/ui": "^0.26.0",
         "@simplewebauthn/browser": "^14.0.0",
       },
       "devDependencies": {
-        "@puzzle-ui/storage": "^0.25.0",
+        "@puzzle-ui/storage": "^0.26.0",
         "@testing-library/jest-dom": "^7.0.1",
         "@testing-library/react": "^16.3.3",
         "@testing-library/user-event": "^14.6.8",
@@ -265,9 +265,9 @@
     },
     "packages/hooks": {
       "name": "@puzzle-ui/hooks",
-      "version": "0.25.0",
+      "version": "0.26.0",
       "dependencies": {
-        "@puzzle-ui/core": "^0.25.0",
+        "@puzzle-ui/core": "^0.26.0",
       },
       "devDependencies": {
         "@types/react": "^19.0.0",
@@ -284,7 +284,7 @@
     },
     "packages/i18n": {
       "name": "@puzzle-ui/i18n",
-      "version": "0.25.0",
+      "version": "0.26.0",
       "bin": {
         "puzzle-i18n": "./dist/cli/bin.js",
       },
@@ -293,7 +293,7 @@
       },
       "devDependencies": {
         "@axe-core/playwright": "^4.14.0",
-        "@puzzle-ui/seo": "^0.25.0",
+        "@puzzle-ui/seo": "^0.26.0",
         "@types/node": "^26.6.6",
         "@types/react": "^19.0.0",
         "@types/react-dom": "^19.3.0",
@@ -306,7 +306,7 @@
         "vitest": "^5.1.0",
       },
       "peerDependencies": {
-        "@puzzle-ui/seo": "^0.25.0",
+        "@puzzle-ui/seo": "^0.26.0",
         "react": "^19.0.0",
         "react-router": "^7.0.0",
         "typescript": "^5.0.0",
@@ -322,7 +322,7 @@
     },
     "packages/icons": {
       "name": "@puzzle-ui/icons",
-      "version": "0.25.0",
+      "version": "0.26.0",
       "bin": {
         "puzzle-icons": "./dist/cli.js",
       },
@@ -330,7 +330,7 @@
         "@babel/parser": "^7.29.13",
         "@iconify/react": "^6.0.3",
         "@iconify/utils": "^3.1.7",
-        "@puzzle-ui/core": "^0.25.0",
+        "@puzzle-ui/core": "^0.26.0",
       },
       "devDependencies": {
         "@types/react": "^19.0.0",
@@ -353,9 +353,9 @@
     },
     "packages/media": {
       "name": "@puzzle-ui/media",
-      "version": "0.25.0",
+      "version": "0.26.0",
       "dependencies": {
-        "@puzzle-ui/storage": "^0.25.0",
+        "@puzzle-ui/storage": "^0.26.0",
       },
       "devDependencies": {
         "@types/bun": "^1.4.4",
@@ -366,9 +366,9 @@
     },
     "packages/media-cloudflare": {
       "name": "@puzzle-ui/media-cloudflare",
-      "version": "0.25.0",
+      "version": "0.26.0",
       "dependencies": {
-        "@puzzle-ui/media": "^0.25.0",
+        "@puzzle-ui/media": "^0.26.0",
       },
       "devDependencies": {
         "@types/bun": "^1.4.4",
@@ -380,9 +380,9 @@
     },
     "packages/payment-providers": {
       "name": "@puzzle-ui/payment-providers",
-      "version": "0.25.0",
+      "version": "0.26.0",
       "dependencies": {
-        "@puzzle-ui/commerce": "^0.25.0",
+        "@puzzle-ui/commerce": "^0.26.0",
       },
       "devDependencies": {
         "@types/node": "^26.6.6",
@@ -394,14 +394,14 @@
     },
     "packages/pieces": {
       "name": "@puzzle-ui/pieces",
-      "version": "0.25.0",
+      "version": "0.26.0",
       "dependencies": {
-        "@puzzle-ui/cms": "^0.25.0",
-        "@puzzle-ui/core": "^0.25.0",
-        "@puzzle-ui/hooks": "^0.25.0",
-        "@puzzle-ui/icons": "^0.25.0",
-        "@puzzle-ui/theme": "^0.25.0",
-        "@puzzle-ui/ui": "^0.25.0",
+        "@puzzle-ui/cms": "^0.26.0",
+        "@puzzle-ui/core": "^0.26.0",
+        "@puzzle-ui/hooks": "^0.26.0",
+        "@puzzle-ui/icons": "^0.26.0",
+        "@puzzle-ui/theme": "^0.26.0",
+        "@puzzle-ui/ui": "^0.26.0",
       },
       "devDependencies": {
         "@testing-library/jest-dom": "^7.0.1",
@@ -431,7 +431,7 @@
     },
     "packages/seo": {
       "name": "@puzzle-ui/seo",
-      "version": "0.25.0",
+      "version": "0.26.0",
       "devDependencies": {
         "@types/node": "^26.6.6",
         "@types/react": "^19.0.0",
@@ -456,9 +456,9 @@
     },
     "packages/session": {
       "name": "@puzzle-ui/session",
-      "version": "0.25.0",
+      "version": "0.26.0",
       "dependencies": {
-        "@puzzle-ui/storage": "^0.25.0",
+        "@puzzle-ui/storage": "^0.26.0",
       },
       "devDependencies": {
         "@typescript/native": "npm:typescript@^7.1.1-rc",
@@ -468,7 +468,7 @@
     },
     "packages/storage": {
       "name": "@puzzle-ui/storage",
-      "version": "0.25.0",
+      "version": "0.26.0",
       "devDependencies": {
         "@types/bun": "^1.4.4",
         "bun": "^1.4.4",
@@ -478,9 +478,9 @@
     },
     "packages/storage-d1": {
       "name": "@puzzle-ui/storage-d1",
-      "version": "0.25.0",
+      "version": "0.26.0",
       "dependencies": {
-        "@puzzle-ui/storage": "^0.25.0",
+        "@puzzle-ui/storage": "^0.26.0",
       },
       "devDependencies": {
         "@types/bun": "^1.4.4",
@@ -494,9 +494,9 @@
     },
     "packages/storage-mongodb": {
       "name": "@puzzle-ui/storage-mongodb",
-      "version": "0.25.0",
+      "version": "0.26.0",
       "dependencies": {
-        "@puzzle-ui/storage": "^0.25.0",
+        "@puzzle-ui/storage": "^0.26.0",
         "mongodb": "^7.8.0",
       },
       "devDependencies": {
@@ -510,12 +510,12 @@
     },
     "packages/theme": {
       "name": "@puzzle-ui/theme",
-      "version": "0.25.0",
+      "version": "0.26.0",
       "bin": {
         "puzzle-theme": "./dist/cli.js",
       },
       "dependencies": {
-        "@puzzle-ui/core": "^0.25.0",
+        "@puzzle-ui/core": "^0.26.0",
       },
       "devDependencies": {
         "@tsdown/css": "^0.23.1",
@@ -534,13 +534,13 @@
     },
     "packages/ui": {
       "name": "@puzzle-ui/ui",
-      "version": "0.25.0",
+      "version": "0.26.0",
       "dependencies": {
-        "@puzzle-ui/core": "^0.25.0",
-        "@puzzle-ui/hooks": "^0.25.0",
-        "@puzzle-ui/icons": "^0.25.0",
-        "@puzzle-ui/media": "^0.25.0",
-        "@puzzle-ui/theme": "^0.25.0",
+        "@puzzle-ui/core": "^0.26.0",
+        "@puzzle-ui/hooks": "^0.26.0",
+        "@puzzle-ui/icons": "^0.26.0",
+        "@puzzle-ui/media": "^0.26.0",
+        "@puzzle-ui/theme": "^0.26.0",
       },
       "devDependencies": {
         "@testing-library/jest-dom": "^7.0.1",

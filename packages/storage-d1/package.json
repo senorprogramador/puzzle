@@ -1,6 +1,6 @@
 {
   "name": "@puzzle-ui/storage-d1",
-  "version": "0.25.0",
+  "version": "0.26.0",
   "description": "Cloudflare D1 adapter for the Puzzle Storage contracts.",
   "homepage": "https://puzzle-ui.com/docs/storage",
   "keywords": [
@@ -58,6 +58,6 @@
     "typescript": "npm:@typescript/typescript6@^6.0.2"
   },
   "dependencies": {
-    "@puzzle-ui/storage": "^0.25.0"
+    "@puzzle-ui/storage": "^0.26.0"
   }
 }

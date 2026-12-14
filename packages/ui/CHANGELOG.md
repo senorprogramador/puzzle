@@ -3,6 +3,10 @@
 All notable changes to `@puzzle-ui/ui` are documented in this file.
 Puzzle packages are released in lockstep; versions without package changes are noted as such.
 
+## 0.26.0 - 2026-12-14
+
+- No changes; version bumped in lockstep.
+
 ## 0.25.0 - 2026-12-05
 
 - Fixed `Button` rendered as a link (with `href`) showing an underline; link-style underlining is now removed except for the `link` variant, which stays underlined.

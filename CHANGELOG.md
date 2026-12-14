@@ -10,6 +10,18 @@ Individual package changelogs contain their own history.
 
 ### Security
 
+## 0.26.0 - 2026-12-14
+
+### `@puzzle-ui/icons`
+
+- Added server-side rendering support: the `preloadSSR` prop on `Icon` renders preloaded SVG data in the initial HTML.
+- Added `IconSSRProvider` and the `IconSSRData` type to the package root to supply preloaded icon data to `Icon`.
+- Added the `@puzzle-ui/icons/server` entry with `preloadSSRIcons`. It deduplicates names, batches requests by provider and collection prefix, supports custom HTTPS API providers, and rejects invalid names, missing icons, invalid responses and failed requests.
+- Added the `puzzle-icons` CLI. `puzzle-icons scan` finds static `Icon` names and prints a copyable `preloadSSRIcons` call. It reports dynamic names and spread props that it cannot resolve.
+- Added the optional `@puzzle-ui/icons/vite` plugin (`puzzleIcons`). It resolves static icon data at build time and exposes it as the `virtual:puzzle-icons/ssr` module. It fails the build on dynamic `preloadSSR` names and warns about other dynamic usages. Vite is an optional peer dependency (v5 to v8).
+- Marked the `Icon` module as a client component with `"use client"`.
+- Documented SSR preloading, the CLI and the Vite plugin in the README, the site docs and the AI guidance.
+
 ## 0.25.0 - 2026-12-05
 
 ### `@puzzle-ui/ui`
